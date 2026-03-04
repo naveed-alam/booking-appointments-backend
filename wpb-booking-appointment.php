@@ -1,0 +1,26 @@
+<?php
+/**
+ * Plugin Name:       Booking And Appointment
+ * Plugin URI:        #
+ * Description:       A WordPress plugin for booking and appointments.
+ * Version:           1.0.0
+ * Requires at least: 5.2
+ * Requires PHP:      7.2
+ * Author:            Naveed
+ * Author URI:        #
+ * License:           GPL v2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       wpb-booking-appointment
+ * Domain Path:       /languages
+ */
+defined( 'ABSPATH' ) || exit;
+if ( ! defined('WPB_DIR_PATH') ) {
+    define('WPB_DIR_PATH', plugin_dir_path(__FILE__));
+}
+if ( ! defined('WPB_DIR_URL') ) {
+    define('WPB_DIR_URL', plugin_dir_url(__FILE__));
+}
+require_once WPB_DIR_PATH . 'includes/class-loader.php';
+
+\WPB_BOOKING\WPB_Loader::init();
+register_activation_hook(__FILE__, ['WPB_BOOKING\WPB_Roles', 'add_booking_provider_role']);

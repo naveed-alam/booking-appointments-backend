@@ -1,0 +1,229 @@
+.toplevel_page_be-booking-calender h5.nav-tab-wrapper a.nav-tab{
+	padding: 16px 16px;
+    margin: 0;
+    background: #fff;
+    border: unset;
+    width: 100%;
+	color: #3e3e3e;
+	border-top: 1px solid #e5e5e5;
+}
+.toplevel_page_be-booking-calender .form-table th{
+	color: #3e3e3e;
+}
+.toplevel_page_be-booking-calender h5.nav-tab-wrapper a.nav-tab:focus {
+	box-shadow: unset;
+}
+.toplevel_page_be-booking-calender h5.nav-tab-wrapper{
+	display: block;
+    width: 146px;
+    height: 100%;
+    float: left;
+    border-right: 1px solid #fff;
+    min-width: 200px;
+    width: 20%;
+    border-right: 1px solid #e5e5e5;
+	overflow: hidden;
+	padding-top: 0;
+}
+.toplevel_page_be-booking-calender form{
+	float: none;
+    overflow: hidden;
+    width: auto;
+    border-left: 1px solid #e1e1e1;
+    left: -1px;
+    position: relative;
+    padding: 15px;
+}
+.toplevel_page_be-booking-calender .wrap{
+    position: relative;
+    border: 1px solid #E2EAED;
+    background: #fff;
+    margin: 20px 0 0 16px;
+    z-index: 2;
+    border: 1px solid #e5e5e5;
+    width: 98.5%;
+    width: calc(100% - 20px);
+    margin-left: 0;
+    max-width: 1300px;
+    min-width: 680px;
+}
+.toplevel_page_be-booking-calender form #submit{
+	background: #0085ba;
+    border-color: #0073aa #006799 #006799;
+    color: #fff;
+    text-shadow: 0 -1px 1px #006799, 1px 0 1px #006799, 0 1px 1px #006799, -1px 0 1px #006799;
+    border-radius: 3px;
+    outline: none;
+    box-shadow: none;
+    font-size: 13px;
+    min-width: 150px;
+    top: 0;
+    line-height: 41px;
+    float: right;
+    padding: 0;
+    text-align: center;
+    position: relative;
+    margin: 0;
+    display: block;
+    height: auto;
+}
+.toplevel_page_be-booking-calender h5.nav-tab-wrapper a.nav-tab-active {
+    background: #3e3e3e;
+    color: #fff;
+}
+.be_quick_help{
+    margin: 15px;
+    overflow: hidden;
+}
+.be_quick_help h3{
+    margin-left: 15px;
+}
+.be_quick_help div{
+    margin: 20px;
+}
+.be_remove_slot, .be_remove_date{
+    color: red;
+    cursor: pointer;
+}
+table.be_single_slot{
+	table-layout:auto;
+}
+table.be_single_slot th{
+	padding-left:5px;
+}
+.be_add_slot, .be_add_date{
+    color: #007cba;
+    cursor: pointer;
+}
+.be_services_weeks, .be_interval_tr, .be_int-date_tr{
+    display: none;
+}
+p.be_table_label{
+    width: 74px;
+    float: left;
+}
+.be_field_options p a {
+    text-decoration: none;
+}
+.be_field_options p a span.dashicons-dismiss{
+	background: #d00;
+	color: #fff;
+	width: 26px;
+    height: 26px;
+	line-height: 26px;
+}
+.be_field_options p a span.dashicons-plus-alt{
+	background: green;
+	color: #fff;
+	width: 26px;
+    height: 26px;
+	line-height: 26px;
+}
+/*form css*/
+.col{float:left;margin:5px;padding:5px;}
+#col1{border:1px solid #999;}
+ul li{list-style:none;}
+.drag-list img{width:80px;vertical-align:middle;cursor:move;}
+.drag-list ul{
+	margin:0;
+	padding:0;
+	display: flex;
+	flex-wrap: wrap;
+}
+.drag-list li{
+	margin:5px;
+	flex: 0 0 21%;
+}
+.remove-drag-hover{background-color:#ED4949!important;}
+.drop-area{background-color:#afd1b2;}
+
+#wpb-droppable > span {
+    position: relative !important;
+    display: block;
+    width: auto !important;
+    inset: unset !important;
+    height: auto !important;
+    padding: 15px;
+    border: 1px solid #999;
+    margin-bottom: 15px;
+    background: #fff;
+	left: auto !important;
+    top: auto !important;
+}
+#wpb-droppable {
+    width: 60%;
+    min-height: 335px;
+    border: 1px solid #999;
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+}
+#wpb-droppable > span .wpb-content{
+    border: 1px dashed #999;
+    padding: 10px;
+    margin-top: 15px;
+    background: #fff4fb;
+    display: none;
+}
+#drag-list ul li .wpb-content {
+    display: none;
+}
+#drag-list ul li .endpoint_header {
+    display: block;
+    background: #f1f1f1;
+    text-align: center;
+    font-size: 16px;
+    padding: 10px;
+    cursor: move;
+    border: 1px solid #999;
+}
+#drag-list ul li .endpoint_header .endpoint_remove {
+    display: none;
+}
+#wpb-droppable > span .wpb-content label {
+    font-size: 16px;
+    display: block;
+    margin: 5px 0;
+    text-transform: capitalize;
+}
+#wpb-droppable .endpoint_header {
+    display: block;
+    overflow: hidden;
+    cursor: pointer;
+}
+#wpb-droppable .wpb_header_text {
+    float: left;
+	font-weight:700;
+}
+#wpb-droppable .endpoint_remove {
+    float: right;
+    background: #d00;
+    color: #fff !important;
+	border-radius: 20px;
+}
+#wpb-droppable .ui-sortable-placeholder {
+    border: 1px dashed #333;
+    visibility: visible !important;
+    display: block;
+}
+#wpb-droppable .wpb-content-box {
+    cursor: move;
+	padding: 5px;
+	border-radius: 10px;
+}
+#wpb-submit-btn {
+    width: 100%;
+    font-size: 16px;
+    padding: 7px;
+}
+#wpb_dragged_fields_key .inside, #wpb_form_fields_key .inside{
+    overflow: hidden;
+}
+.wpb_add_options{
+    cursor: pointer;
+    color: green;
+}
+.wpb_remove_options{
+    cursor: pointer;
+    color: red;
+}
