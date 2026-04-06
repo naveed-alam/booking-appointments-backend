@@ -24,3 +24,11 @@ require_once WPB_DIR_PATH . 'includes/class-loader.php';
 
 \WPB_BOOKING\WPB_Loader::init();
 register_activation_hook(__FILE__, ['WPB_BOOKING\WPB_Roles', 'add_booking_provider_role']);
+register_activation_hook(__FILE__, 'wpb_refresh_rules');
+function wpb_refresh_rules() {
+	add_rewrite_endpoint( 'booking-dashboard', EP_PAGES );
+	add_rewrite_endpoint( 'account-details', EP_PAGES );
+	add_rewrite_endpoint( 'appointments', EP_PAGES );
+	flush_rewrite_rules();
+	create_appointments_table();//create dedicated table for appointments.
+}

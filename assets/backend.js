@@ -81,9 +81,8 @@
         if ( jQuery('select#be_get_time_zone').length > 0 ) {
             jQuery('select#be_get_time_zone').select2();
         }
-        if ( jQuery('.be_date_services').length > 0 ) {
-            jQuery('.be_date_services').select2();
-            jQuery('.be_timing_services').select2();
+        if ( jQuery('.be_choose_services').length > 0 ) {
+            jQuery('.be_choose_services').select2();
         }
         jQuery(document).on('change', '.be_appointment_timing_type', function() {
             be_hide_show_fields();
@@ -100,16 +99,6 @@
         });
         jQuery(document).on('change', '#be_services_appointment_time_types', function() {
             be_hide_show_fields();
-        });
-        jQuery(document).on('change', '.be_date_services', function() {
-            jQuery('.be_timing_services').val('');
-            jQuery('.be_timing_services').select2('destroy');
-            jQuery('.be_timing_services').select2();
-        });
-        jQuery(document).on('change', '.be_timing_services', function() {
-            jQuery('.be_date_services').val('');
-            jQuery('.be_date_services').select2('destroy');
-            jQuery('.be_date_services').select2();
         });
         jQuery(document).on('click', '.be_remove_date', function() {
             if ( jQuery('.be_providers_dates').length > 1 ) {
@@ -145,18 +134,6 @@
                 jQuery('tr.be_custom_field_size').show();
             }
         });
-		jQuery(document).on('click', '.be_upload_email_logo', function( e ) {
-			e.preventDefault();
-			var custom_uploader = wp.media({
-				button: {
-				},
-				multiple: false
-			}).on('select', function() {
-				var img = custom_uploader.state().get('selection').first().toJSON();
-				jQuery('.be_email_logo_wrapper').html('<img src="'+ img.url +'" class="be_view_email_logo">');
-				jQuery('#be_email_logo').val(img.id);
-			}).open();
-		});
 		jQuery(document).on('click', '.be_remove_email_logo', function(e){
 			e.preventDefault();
 			jQuery('.be_email_logo_wrapper').html('');
@@ -187,17 +164,13 @@
 				jQuery("#wpb-droppable").sortable({
 					revert: true,
 					start: function(event, ui) {
-						
 					},
 					change: function(event, ui) {
-						
 					},
 					update: function(event, ui) {
-						
 					},
 					stop: function(event, ui) {
 						wpb_index();
-						
 					}
 				});
 				wpb_index();
@@ -207,17 +180,13 @@
 		jQuery("#wpb-droppable").sortable({
 			revert: true,
 			start: function(event, ui) {
-				
 			},
 			change: function(event, ui) {
-				
 			},
 			update: function(event, ui) {
-				
 			},
 			stop: function(event, ui) {
 				wpb_index();
-			
 			}
 		});
 		jQuery('#post').submit(function(){
@@ -232,5 +201,98 @@
 				jQuery(this).closest('tr').remove();
 			}
 		});
+		function wpb_toggle_timing_field() {
+			if ( jQuery('.be_appointment_timing_type').val() !== 'date' ) {
+				jQuery('.be-timing-fields').show();
+			} else {
+				jQuery('.be-timing-fields').hide();
+			}
+		}
+		wpb_toggle_timing_field();
+		jQuery(document).on('change', '.be_appointment_timing_type', function() {
+			wpb_toggle_timing_field();
+		});
+// 		upload logo
+		jQuery(document).on('click', '.be_upload_email_logo', function( e ) {
+			e.preventDefault();
+			var custom_uploader = wp.media({
+				button: {
+				},
+				multiple: false
+			}).on('select', function() {
+				var img = custom_uploader.state().get('selection').first().toJSON();
+				jQuery('.be_email_logo_wrapper').html('<img src="'+ img.url +'" class="be_view_email_logo">');
+				jQuery('#be_email_logo').val(img.id);
+			}).open();
+		});
+		jQuery(document).on('click', '.be_upload_service_logo', function( e ) {
+			e.preventDefault();
+			var custom_uploader = wp.media({
+				button: {
+				},
+				multiple: false
+			}).on('select', function() {
+				var img = custom_uploader.state().get('selection').first().toJSON();
+				jQuery('.be_service_logo_wrapper').html(`<img src="${img.url}" class="be_view_service_logo" width="100" />`);
+				jQuery('#be_service_logo').val(img.id);
+			}).open();
+		});
+		jQuery(document).on('click', '.be_upload_provider_avatar', function( e ) {
+			e.preventDefault();
+			var custom_uploader = wp.media({
+				button: {
+				},
+				multiple: false
+			}).on('select', function() {
+				var img = custom_uploader.state().get('selection').first().toJSON();
+				jQuery('.be_provider_avatar_wrapper').html(`<img src="${img.url}" class="be_view_provider_avatar" width="100" />`);
+				jQuery('#be_provider_avatar').val(img.id);
+			}).open();
+		});
+// 		appointments
+		jQuery(document).on('click', '.be-delete-row', function() {
+			let obj = jQuery(this);
+			let id = jQuery(this).attr('data-appointment_id');
+			let data = {
+				action : 'be_delete_appointment',
+				id     : id,
+				nonce  : booking_script.ajax_nonce
+			};
+			jQuery.post(booking_script.ajaxurl, data, function( resp ) {
+				obj.closest('tr').remove();
+			});
+		});
+		jQuery(document).on('click', '.be-bulk-select-appointments', function() {
+			let isChecked = jQuery(this).prop('checked');
+    		jQuery('.be-choose-appointment').prop('checked', isChecked);
+// 			check/uncheck both master checkboxes.
+			var isCheck = jQuery(this).prop('checked');
+    		jQuery('.be-bulk-select-appointments').prop('checked', isCheck);
+		});
+		jQuery(document).on('click', '.be-choose-appointment', function() {
+			jQuery('.be-bulk-select-appointments').prop('checked', false);
+		});
+		 jQuery(document).on('submit', '.be-update-appointment', function(e){
+			e.preventDefault();
+			var $form = jQuery(this);
+			var formData = $form.serialize();
+			formData += '&action=be_update_appointment&nonce=' + booking_script.ajax_nonce;
+			jQuery.post(booking_script.ajaxurl, formData, function(response){
+				if(response.success){
+					location.reload();
+				}
+			});
+		});
+		jQuery(document).on('click', '.be-disconnect-google', function() {
+			let obj = jQuery(this);
+			let id = jQuery(this).attr('data-appointment_id');
+			let data = {
+				action : 'be_disconnect_google',
+				nonce  : booking_script.ajax_nonce
+			};
+			jQuery.post(booking_script.ajaxurl, data, function( resp ) {
+				location.reload();
+			});
+		})
     });
 })(jQuery);

@@ -1,19 +1,18 @@
 <?php
-if ( !defined('ABSPATH') ) {
-    exit; 
-}
-if( !class_exists('BE_Booking_Settings') ) {
+defined( 'ABSPATH' ) || exit;
+if( ! class_exists('BE_Booking_Settings') ) {
 	class BE_Booking_Settings {
 		public function __construct() {
-			$current = isset( $_GET['tab']) ? $_GET['tab'] : 'general-settings';
+			$current = isset( $_GET['tab']) ? sanitize_text_field($_GET['tab']) : 'general-settings';
 	        $tabs = array(
-				'general-settings' => esc_html__('General Settings', 'book-easy'),
-				'labels-settings' => esc_html__('Labels', 'book-easy'),
-				'display-settings' => esc_html__('Display Settings', 'book-easy'),
-				'email-template' => esc_html__('Email Template Settings', 'book-easy'),
-				'client-email-settings' => esc_html__('Client Email Settings', 'book-easy'),
+				'general-settings'        => esc_html__('General Settings', 'book-easy'),
+				'labels-settings'         => esc_html__('Labels', 'book-easy'),
+				'display-settings'        => esc_html__('Display Settings', 'book-easy'),
+				'email-template'          => esc_html__('Email Template Settings', 'book-easy'),
+				'client-email-settings'   => esc_html__('Client Email Settings', 'book-easy'),
 				'provider-email-settings' => esc_html__('Provider Email Settings', 'book-easy'),
-				'quick-help' => esc_html__('Quick Help', 'book-easy'),
+				'integrations'            => esc_html__('Integrations', 'book-easy'),
+				'quick-help'              => esc_html__('Quick Help', 'book-easy'),
 	        );
 	        self::be_init_tabs( apply_filters('be_general_settings', $tabs) );
 	        self::be_current_tab( apply_filters('be_current_setting_tab', $current) );
@@ -22,8 +21,9 @@ if( !class_exists('BE_Booking_Settings') ) {
 	        $current = isset($_GET['tab']) ? $_GET['tab'] : 'general-settings';
 	        echo '<h5 class="nav-tab-wrapper">';
 	        foreach( $tabs as $tab => $name ) {
-	        $class = ($tab == $current) ? 'nav-tab-active' : '';
-	        echo '<a class="nav-tab ' . esc_attr($class) . '" href="' . esc_url(admin_url() . 'admin.php?page=be-booking-calender&tab=' . esc_attr( $tab )) . '">' . esc_html( $name ) . '</a>';
+				$class = ($tab === $current) ? 'nav-tab-active' : '';
+				printf('<a class="nav-tab %s" href="%s">%s</a>',
+				esc_attr( $class ), esc_url( admin_url("admin.php?page=be-booking-calender&tab={$tab}") ), esc_html( $name ) );
 	        }
 	        echo '</h5>';
 	    }
@@ -47,6 +47,9 @@ if( !class_exists('BE_Booking_Settings') ) {
 				case 'email-template':
 					self::be_email_template();
 					break;
+				case 'integrations':
+					self::be_integrations();
+					break;
 				case 'quick-help':
 					self::be_quick_help();
 					break;
@@ -62,52 +65,53 @@ if( !class_exists('BE_Booking_Settings') ) {
 				do_settings_sections('be_book_settings');
 				$all_settings = get_option('be_general_settings');
 				?>
-				<h3><?php esc_html_e('Booking Calender Basic Settings', 'book-easy'); ?></h3>
+				<h3><?php esc_html_e( 'Booking Calender Basic Settings', 'book-easy' ); ?></h3>
 				<table class="form-table">
 					<tr>
-					<?php $value = !empty($all_settings['be_week_start']) ? $all_settings['be_week_start'] : ''; ?>
+					<?php $value = ! empty( $all_settings['be_week_start'] ) ? $all_settings['be_week_start'] : ''; ?>
 						<th><label for="be_week_start"><?php esc_html_e('Set Month Starting Week', 'book-easy'); ?></label></th>
 						<td><select name="be_general_settings[be_week_start]" class="regular-text" id="be_week_start">
-							<option value="0" <?php selected(0, $value); ?>><?php esc_html_e('Sunday', 'book-easy'); ?></option>
-                            <option value="1" <?php selected(1, $value); ?>><?php esc_html_e('Monday', 'book-easy'); ?></option>
-                            <option value="2" <?php selected(2, $value); ?>><?php esc_html_e('Tuesday', 'book-easy'); ?></option>
-                            <option value="3" <?php selected(3, $value); ?>><?php esc_html_e('Wednesday', 'book-easy'); ?></option>
-                            <option value="4" <?php selected(4, $value); ?>><?php esc_html_e('Thursday', 'book-easy'); ?></option>
-                            <option value="5" <?php selected(5, $value); ?>><?php esc_html_e('Friday', 'book-easy'); ?></option>
-                            <option value="6" <?php selected(6, $value); ?>><?php esc_html_e('Saturday', 'book-easy'); ?></option>
+							<option value="0" <?php selected( 0, $value ); ?>><?php esc_html_e( 'Sunday', 'book-easy' ); ?></option>
+                            <option value="1" <?php selected( 1, $value ); ?>><?php esc_html_e( 'Monday', 'book-easy' ); ?></option>
+                            <option value="2" <?php selected( 2, $value ); ?>><?php esc_html_e( 'Tuesday', 'book-easy' ); ?></option>
+                            <option value="3" <?php selected( 3, $value ); ?>><?php esc_html_e( 'Wednesday', 'book-easy' ); ?></option>
+                            <option value="4" <?php selected( 4, $value ); ?>><?php esc_html_e( 'Thursday', 'book-easy' ); ?></option>
+                            <option value="5" <?php selected( 5, $value ); ?>><?php esc_html_e( 'Friday', 'book-easy' ); ?></option>
+                            <option value="6" <?php selected( 6, $value ); ?>><?php esc_html_e( 'Saturday', 'book-easy' ); ?></option>
                         </select>
 						</td>
                     </tr>
                     <tr>
-					<?php $value = !empty($all_settings['be_week_labels']) ? $all_settings['be_week_labels'] : ''; ?>
-						<th><label for="be_week_labels"><?php esc_html_e('Calender Header Weeks Labels', 'book-easy'); ?></label></th>
+					<?php $value = ! empty( $all_settings['be_week_labels'] ) ? $all_settings['be_week_labels'] : ''; ?>
+						<th><label for="be_week_labels"><?php esc_html_e( 'Calender Header Weeks Labels', 'book-easy' ); ?></label></th>
 						<td><select name="be_general_settings[be_week_labels]" class="regular-text" id="be_week_labels">
-                            <option value="full-labels" <?php selected('full-labels', $value); ?>><?php esc_html_e('Full Labels', 'book-easy'); ?></option>
-                            <option value="short-labels" <?php selected('short-labels', $value); ?>><?php esc_html_e('Short Labels', 'book-easy'); ?></option>
+                            <option value="full-labels" <?php selected( 'full-labels', $value ); ?>><?php esc_html_e( 'Full Labels', 'book-easy' ); ?></option>
+                            <option value="short-labels" <?php selected( 'short-labels', $value ); ?>><?php esc_html_e( 'Short Labels', 'book-easy' ); ?></option>
                         </select>
 						</td>
 					</tr>
 					<tr>
-					<?php $value = !empty($all_settings['be_month_labels']) ? $all_settings['be_month_labels'] : ''; ?>
-						<th><label for="be_month_labels"><?php esc_html_e('Month Labels', 'book-easy'); ?></label></th>
-						<td><select name="be_general_settings[be_month_labels]" class="regular-text" id="be_month_labels">
-                            <option value="full-labels" <?php selected('full-labels', $value); ?>><?php esc_html_e('Full Labels', 'book-easy'); ?></option>
-                            <option value="short-labels" <?php selected('short-labels', $value); ?>><?php esc_html_e('Short Labels', 'book-easy'); ?></option>
-                        </select>
+					<?php $value = ! empty( $all_settings['be_month_labels'] ) ? $all_settings['be_month_labels'] : ''; ?>
+						<th><label for="be_month_labels"><?php esc_html_e( 'Month Labels', 'book-easy' ); ?></label></th>
+						<td>
+							<select name="be_general_settings[be_month_labels]" class="regular-text" id="be_month_labels">
+								<option value="full-labels" <?php selected( 'full-labels', $value ); ?>><?php esc_html_e( 'Full Labels', 'book-easy' ); ?></option>
+								<option value="short-labels" <?php selected( 'short-labels', $value ); ?>><?php esc_html_e( 'Short Labels', 'book-easy' ); ?></option>
+							</select>
 						</td>
 					</tr>
 					<tr>
-					<?php $value = !empty($all_settings['be_currency_symbol']) ? $all_settings['be_currency_symbol'] : ''; ?>
+					<?php $value = ! empty( $all_settings['be_currency_symbol'] ) ? $all_settings['be_currency_symbol'] : ''; ?>
 						<th><label for="be_currency_symbol"><?php esc_html_e('Set Currency Symbol', 'book-easy'); ?></label></th>
 						<td><select name="be_general_settings[be_currency_symbol]" class="regular-text" id="be_currency_symbol">
 						<?php foreach ( be_currencies() as $key => $currency ) {
-							echo '<option value="' . esc_attr($currency['currency_symbol']) . '" ' . selected($currency['currency_symbol'], $value) . '>' . esc_html($currency['currency_name']) . '</option>';
+							printf( '<option value="%s" %s>%s</option>', esc_attr($currency['currency_symbol']), selected( $currency['currency_symbol'], $value ), esc_html( $currency['currency_name'] ) );
 						} ?>
                         </select>
 						</td>
 					</tr>
 					<tr>
-					<?php $value = !empty($all_settings['be_currency_position']) ? $all_settings['be_currency_position'] : ''; ?>
+					<?php $value = ! empty($all_settings['be_currency_position']) ? $all_settings['be_currency_position'] : ''; ?>
 						<th><label for="be_currency_position"><?php esc_html_e('Set Currency Position', 'book-easy'); ?></label></th>
 						<td><select name="be_general_settings[be_currency_position]" class="regular-text" id="be_currency_position">
 							<option value="left" <?php selected('left', $value); ?>><?php esc_html_e('Left', 'book-easy'); ?></option>
@@ -385,9 +389,9 @@ if( !class_exists('BE_Booking_Settings') ) {
 						</td>
 					</tr>
 					<tr>
-					<?php $value = !empty($all_labels['be_total_price_label']) ? $all_labels['be_total_price_label'] : ''; ?>
-						<th><label for="be_total_price_label"><?php esc_html_e('Tota Price Label', 'book-easy'); ?></label></th>
-						<td><input type="text" name="be_booking_all_labels[be_total_price_label]" class="regular-text" value="<?php echo esc_attr($value); ?>" />
+					<?php $value = !empty($all_labels['be_price_label']) ? $all_labels['be_price_label'] : ''; ?>
+						<th><label for="be_price_label"><?php esc_html_e('Price Label', 'book-easy'); ?></label></th>
+						<td><input type="text" name="be_booking_all_labels[be_price_label]" class="regular-text" value="<?php echo esc_attr($value); ?>" />
 						</td>
 					</tr>
 					<tr>
@@ -1045,6 +1049,38 @@ if( !class_exists('BE_Booking_Settings') ) {
 			</form>
 			<?php
         }
+		public static function be_integrations() {
+			$user_id = get_current_user_id();
+			$connectedEmail = get_option("be_google_connected_email_{$user_id}");
+// 			update_option('google_calendar_refresh_token', '' );
+			$manager = new MeetingManager();
+			$provider = $manager->get_provider( 'google' );
+			$auth_url = $provider->connect_url();
+			$google_connected = $provider->is_connected();
+			?>
+			<form method="post" action="options.php">
+				<h3><?php esc_html_e('Integrations', 'book-easy'); ?></h3>
+				<table class="form-table">
+					<tr>
+						<th><?php esc_html_e('Connect Google', 'book-easy'); ?></th>
+						<td>
+							<?php if ( empty( $google_connected ) ) { ?>
+								<a class="button button-primary" href="<?php echo esc_url($auth_url); ?>" target="_blank"><?php esc_html_e( 'Connect Google', 'book-easy' ); ?></a>
+							<?php
+							} else {
+								if ( ! empty( $connectedEmail ) ) { ?>
+								<span class="button"><?php printf( '%s %s', esc_html__( 'Connected as', 'book-easy' ), $connectedEmail ); ?></span>
+								<?php } else {  ?>
+								<span style="color:green;"><?php esc_html_e( 'Connected', 'book-easy' ); ?></span>
+								<?php } ?>
+								<span class="button be-disconnect-google"><span class="dashicons dashicons-no"></span></span>
+							<?php } ?>
+						</td>
+					</tr>
+				</table>
+			</form>
+				<?php
+		}
 		public static function be_email_template() { 
 			?>
 			<form method="post" action="options.php">
@@ -1176,7 +1212,6 @@ if( !class_exists('BE_Booking_Settings') ) {
 				
 				<div><code>{appointment_link}</code> <?php esc_html_e('Add {appointment_link} in "Provider Email Bodies" to display the submitted appointment link.', 'book-easy'); ?></div>
 				
-				<div><code>{capacity}</code> <?php esc_html_e('Add {capacity} in "Used Capacity Label" to show the total remaining capacity of specific date/time appointment.', 'book-easy'); ?></div>
 			</div>
 
 			<?php

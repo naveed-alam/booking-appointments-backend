@@ -7,7 +7,6 @@ if ( !class_exists('BE_Booking_Calendar_Frontend') ) {
         public function __construct() {
 			add_shortcode('booking_shortcode', array(__CLASS__, 'booking_shortcode'));
 			add_shortcode('booking_profile', array(__CLASS__, 'booking_profile_template'));
-			add_action('init', array(__CLASS__, 'booking_flush_rewrite_rules'));
 			add_filter('query_vars', array(__CLASS__, 'booking_query_vars'), 0 );
 			add_action('wp_ajax_be_edit_profile', array(__CLASS__, 'be_edit_profile'));
 			add_action('wp_ajax_cancel_appointment', array(__CLASS__, 'be_cancel_appointment'));
@@ -61,7 +60,7 @@ if ( !class_exists('BE_Booking_Calendar_Frontend') ) {
                 wp_update_user($args);
             }
             $old_pass = sanitize_text_field($_POST['be_password_current']);
-            $check = wp_check_password( $old_pass, $user->user_pass, $user_id);
+            $check    = wp_check_password( $old_pass, $user->user_pass, $user_id);
             if ( $check ) {
                 $new_password = sanitize_text_field($_POST['be_new_password']);
                 $warning = self::wpb_password_strength( $new_password );
@@ -79,12 +78,6 @@ if ( !class_exists('BE_Booking_Calendar_Frontend') ) {
 			$vars[] = 'appointments';
 			return $vars;
 		}
-		public static function booking_flush_rewrite_rules() {
-            add_rewrite_endpoint('booking-dashboard', EP_ROOT | EP_PAGES);
-			add_rewrite_endpoint('account-details', EP_ROOT | EP_PAGES);
-			add_rewrite_endpoint('appointments', EP_ROOT | EP_PAGES);
-			flush_rewrite_rules( true );
-		}
 		public static function booking_profile_template() {
             if ( !is_user_logged_in() ) {
 				esc_html_e('Login first to access profile', 'book-easy');
@@ -96,26 +89,26 @@ if ( !class_exists('BE_Booking_Calendar_Frontend') ) {
 			echo '<div class="be-profile-page ' . esc_attr($position) . '">';
             global $wp;
             $current_url = get_the_permalink(get_the_ID());
-            $endpoints = array(
+            $endpoints   = array(
                 0 => array(
-                    'label'    => esc_html__('Dashboard', 'book-easy'),
-                    'icon'     => 'fa-tachometer',
-                    'slug'     => esc_url($current_url . 'booking-dashboard'),
+                    'label' => esc_html__('Dashboard', 'book-easy'),
+                    'icon'  => 'fa-tachometer',
+                    'slug'  => esc_url($current_url . 'booking-dashboard'),
                 ),
                 1 => array(
-                    'label'    => esc_html__('Account Detail', 'book-easy'),
-                    'icon'     => 'fa-solid fa-user',
-                    'slug'     => esc_url($current_url . 'account-details'),
+                    'label' => esc_html__('Account Detail', 'book-easy'),
+                    'icon'  => 'fa-solid fa-user',
+                    'slug'  => esc_url($current_url . 'account-details'),
                 ),
 				2 => array(
-                    'label'    => esc_html__('Appointments', 'book-easy'),
-                    'icon'     => 'fa-solid fa-calendar-check',
-                    'slug'     => esc_url($current_url . 'appointments'),
+                    'label' => esc_html__('Appointments', 'book-easy'),
+                    'icon'  => 'fa-solid fa-calendar-check',
+                    'slug'  => esc_url($current_url . 'appointments'),
                 ),
 				3 => array(
-                    'label'    => esc_html__('Logout', 'book-easy'),
-                    'icon'     => 'fa-sign-out',
-                    'slug'     => esc_url(wp_logout_url($wp->request)),
+                    'label' => esc_html__('Logout', 'book-easy'),
+                    'icon'  => 'fa-sign-out',
+                    'slug'  => esc_url(wp_logout_url($wp->request)),
                 ),
             );
             global $current_user;
@@ -131,32 +124,28 @@ if ( !class_exists('BE_Booking_Calendar_Frontend') ) {
                     update_user_meta($user_id, 'be_custom_avatar', $attachment_id);
                 }
             }
-//             if ( 'yes' == get_option('wpb_show_custom_avatar') ) {
-                echo '<div class="be_custom_avatar">';
-                echo '<form method="post" enctype="multipart/form-data">';
-                $attachment_id = get_user_meta($user_id, 'be_custom_avatar', true);
-//                 if ( 'publish' == get_post_status($attachment_id) ) {
-					echo wp_get_attachment_image($attachment_id);
-// 				}
-                    echo '<input type="file" name="be_custom_avatar" id="be_file" />
+			echo '<div class="be_custom_avatar">';
+			echo '<form method="post" enctype="multipart/form-data">';
+			$attachment_id = get_user_meta($user_id, 'be_custom_avatar', true);
+			echo wp_get_attachment_image($attachment_id);
+			echo '<input type="file" name="be_custom_avatar" id="be_file" />
                     <label for="be_file" class="be-button" />' . esc_html__('Upload', 'book-easy') . '</label>';
-                    echo '<button type="submit" class="be_submit be-button" name="be_upload_custom_avatar">' . esc_html__('Submit', 'book-easy') . '</button>';
-                echo '</form>
+			echo '<button type="submit" class="be_submit be-button" name="be_upload_custom_avatar">' . esc_html__('Submit', 'book-easy') . '</button>';
+			echo '</form>
                 </div>';
-//             }
 ?>
             <div class="be_user_profile_page">
                 <div class="be_profile_endpoints">
                     <ul>
                     <?php
-                    if ( !empty($endpoints) ) {
+                    if ( ! empty( $endpoints ) ) {
                         foreach ( $endpoints as $endpoint ) {
                             $slug = $endpoint['slug'];
                             $icon = $endpoint['icon'] ? $endpoint['icon'] : 'welcome-write-blog';
                             ?>
                             <li>
-                                <a href="<?php echo esc_url($slug); ?>"><?php esc_html_e($endpoint['label']); ?>
-                                <i class="fa <?php echo esc_attr($icon); ?>"></i></a>
+                                <a href="<?php echo esc_url($slug); ?>"><?php echo esc_html( $endpoint['label'] ); ?>
+                                <i class="fa <?php echo esc_attr( $icon ); ?>"></i></a>
                             </li>
                         <?php 
                         }
@@ -166,18 +155,18 @@ if ( !class_exists('BE_Booking_Calendar_Frontend') ) {
                 <?php
 			     if ( ! empty( $wp->query_vars ) ) {
                     foreach ( $wp->query_vars as $key => $value ) {
-                        if ( 'pagename' === $key ) {
+                        if ( $key === 'pagename' ) {
                             continue;
-                        } else if ( 'account-details' == $key ) {
-                            require_once WPB_DIR_PATH . 'includes/templates/account-detail.php';
+                        } else if ( $key === 'account-details' ) {
+                            require_once WPB_DIR_PATH . 'templates/account-detail.php';
                             return;
-                        } else if ( 'appointments' == $key ) {
-                            require_once WPB_DIR_PATH . 'includes/templates/appointments.php';
+                        } else if ( $key === 'appointments' ) {
+                            require_once WPB_DIR_PATH . 'templates/appointments.php';
                             return;
                         }
                     }
                 }
-                require_once WPB_DIR_PATH . 'includes/templates/dashboard.php'; ?>
+                require_once WPB_DIR_PATH . 'templates/dashboard.php'; ?>
             </div>
             <?php
 			echo '</div>';
