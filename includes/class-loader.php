@@ -12,6 +12,7 @@ if ( !class_exists( 'WPB_Loader' ) ) {
     		require_once WPB_DIR_PATH . 'includes/class-posttype.php';
             require_once WPB_DIR_PATH . 'includes/class-frontend.php';
             require_once WPB_DIR_PATH . 'includes/class-common.php';
+			require_once WPB_DIR_PATH . 'includes/class-be-cron.php';
             if ( is_admin() ) {
                 require_once WPB_DIR_PATH . 'includes/class-roles.php';
                 require_once WPB_DIR_PATH . 'includes/class-admin.php';

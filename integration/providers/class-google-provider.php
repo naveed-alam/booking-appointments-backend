@@ -4,19 +4,15 @@ if (!defined('ABSPATH')) exit;
 class GoogleProvider implements MeetingProvider {
 
     private $client_id;
-//     private $client_secret;
+    private $client_secret;
     private $redirect_uri;
 
     public function __construct() {
-        $this->client_id = '605810043831-l3ctc0uaa4cg0qja8qq0kvojsp1d2nrl.apps.googleusercontent.com';//get_option('gm_client_id');
-        $this->redirect_uri = 'https://demo.wpmajesty.com';
+        $this->client_id = get_option('be_google_client_id');
+		$this->client_secret = get_option( 'be_google_secret_id' );
+        $this->redirect_uri = site_url();
     }
     public function connect_url() {
-		
-		$state = rtrim(strtr(base64_encode(json_encode(array(
-			'site_url' => site_url(),
-			'user_id'  => get_current_user_id()
-		))), '+/', '-_'), '=');
         return "https://accounts.google.com/o/oauth2/v2/auth?" . http_build_query(array(
             'response_type' => 'code',
             'client_id'     => $this->client_id,
@@ -26,33 +22,72 @@ class GoogleProvider implements MeetingProvider {
 				'https://www.googleapis.com/auth/userinfo.email'
 			)),
             'access_type' => 'offline',
-            'prompt'      => 'consent',
-			'state'       => $state
+            'prompt'      => 'consent'
         ));
     }
+	public function be_get_google_access_token() {
+		$stored = get_option('be_google_access_token');
+		if ( !empty($stored['token']) && $stored['expires'] > time() ) {
+			return $stored['token'];
+		}
+		$refresh_token = get_option( 'be_google_refresh_token' ); // token generated when try to connect to google account.
+		if ( empty($refresh_token) ) {
+			return false;
+		}
+		$response = wp_remote_post('https://oauth2.googleapis.com/token', array(
+			'body' => array(
+				'client_id'     => get_option('be_google_client_id'),
+				'client_secret' => get_option('be_google_secret_id'),
+				'refresh_token' => $refresh_token,
+				'grant_type'    => 'refresh_token',
+			)
+		) );
+		if ( is_wp_error($response) ) {
+			return false;
+		}
+		$body = json_decode(wp_remote_retrieve_body($response), true);
+		if ( empty($body['access_token']) ) {
+			return false;
+		}
+		update_option('be_google_access_token', array(
+			'token'   => $body['access_token'],
+			'expires' => time() + $body['expires_in'] - 60
+		) );
+		return $body['access_token'];
+	}
     public function create_meeting($data) {
-		// In public plugin
+		$site_url = site_url();
 		$user_id = get_post_meta( $data['provider_id'], 'be_provider_user', true );
+		$access_token = $this->be_get_google_access_token();
+		$start = $data['date'] . ' ' . $data['from'];
+		$end   = $data['date'] . ' ' . $data['to'];
 		$event = array(
-			'summary'  => $data['summary'],
-			'date'     => $data['date'],
-			'from'     => $data['from'],
-			'to'       => $data['to'],
-			'timezone' => $data['timezone'],
-			'user_id'  => $user_id,
-			'site_url' => site_url()
+			'summary' => $data['summary'],
+			'start'   => array( 'dateTime' => date('c', strtotime($start)), 'timeZone' => $data['timezone'] ),
+			'end'     => array( 'dateTime' => date('c', strtotime($end)), 'timeZone' => $data['timezone'] ),
+			'conferenceData' => array(
+				'createRequest' => array('requestId' => uniqid(), 'conferenceSolutionKey' => array('type' => 'hangoutsMeet'))
+			)
 		);
-		$response = wp_remote_post('https://demo.wpmajesty.com/wp-json/google-oauth/v1/create-meeting', array(
-			'body'    => wp_json_encode($event),
-			'headers' => array('Content-Type' => 'application/json')
-		));
-		$result = json_decode(wp_remote_retrieve_body($response), true);
-		return $result['hangoutLink'] ?? false;
+		$response = wp_remote_post(
+			'https://www.googleapis.com/calendar/v3/calendars/primary/events?conferenceDataVersion=1',
+			array(
+				'headers' => array(
+					'Authorization' => 'Bearer ' . $access_token,
+					'Content-Type'  => 'application/json'
+				),
+				'body' => wp_json_encode($event)
+			)
+		);
+		$data = json_decode(wp_remote_retrieve_body($response), true);
+		$link = $data['hangoutLink'] ?? false;
+		if (!$link) {
+			return new WP_Error('meeting_failed', 'Could not create Google Meet', array('status' => 500));
+		}
+		return $link;
     }
-
     public function is_connected() {
-		$user_id = get_current_user_id();
 // 		update_option("be_google_connected_{$user_id}", '');
-        return (bool) get_option("be_google_connected_{$user_id}");
+        return (bool) get_option("be_google_refresh_token");
     }
 }

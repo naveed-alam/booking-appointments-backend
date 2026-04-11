@@ -147,10 +147,31 @@ if( !class_exists( 'BE_Booking_Services_Backend' ) ) {
                 <tr class="be_interval_custom">
                 <?php $value = get_post_meta($post_id, 'be_timing_format', true); ?>
                     <th><?php esc_html_e('Time Format', 'book-easy'); ?></th>
-                    <td><select name="be_timing_format" class="regular-text">
-                        <option value="12" <?php selected('12', $value); ?>><?php esc_html_e('12 Hours', 'book-easy'); ?></option>
-                        <option value="24" <?php selected('24', $value); ?>><?php esc_html_e('24 Hours', 'book-easy'); ?></option>
-                    </select></td>
+                    <td>
+						<select name="be_timing_format" class="regular-text">
+                        	<option value="12" <?php selected('12', $value); ?>><?php esc_html_e('12 Hours', 'book-easy'); ?></option>
+                       		<option value="24" <?php selected('24', $value); ?>><?php esc_html_e('24 Hours', 'book-easy'); ?></option>
+                    	</select>
+					</td>
+                </tr>
+				<tr class="be_service_form_id">
+                <?php
+					$value = get_post_meta($post_id, 'be_service_form_id', true);
+					$forms = get_posts( array( 'post_type' => 'wpb-booking-form', 'post_status' => 'publish', 'posts_per_page' => -1 ) );
+					?>
+                    <th><?php esc_html_e('Time Format', 'book-easy'); ?></th>
+                    <td>
+						<select name="be_service_form_id" class="regular-text">
+							<?php
+								printf( '<option value="">%s</option>', esc_html__( 'Choose Form', 'book-easy') );
+							if ( ! empty( $forms ) ) {
+								foreach( $forms as $form ) {
+									printf( '<option value="%s" %s>%s</option>', $form->ID, selected( $form->ID, $value ), $form->post_title );
+								}
+							}
+							?>
+                    	</select>
+					</td>
                 </tr>
 				<tr>
 					<?php 
@@ -229,6 +250,11 @@ if( !class_exists( 'BE_Booking_Services_Backend' ) ) {
 				update_post_meta($post_id, 'be_service_logo', $_POST['be_service_logo']);
 			} else {
 				update_post_meta($post_id, 'be_service_logo', '');
+			}
+			if ( isset($_POST['be_service_form_id']) ) {
+				update_post_meta($post_id, 'be_service_form_id', $_POST['be_service_form_id']);
+			} else {
+				update_post_meta($post_id, 'be_service_form_id', '');
 			}
 			$weeks_data = array();
 			$days       = array('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun' );

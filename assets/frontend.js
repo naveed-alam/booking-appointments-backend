@@ -33,8 +33,8 @@
 			var obj = jQuery(this);
 			obj.closest('td').find('.be_loading').css('display', 'inline-block');
 			var data = {
-				action: 'cancel_appointment',
-				appointment_id: jQuery(this).attr('data-id'),
+				action: 'be_delete_appointment',
+				appointmentIds: jQuery(this).attr('data-id'),
 				nonce: booking_frontend.nonce,
 			};
 			jQuery.post(booking_frontend.ajaxurl, data, function( resp ) {

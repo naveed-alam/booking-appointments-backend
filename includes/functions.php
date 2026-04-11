@@ -1,7 +1,5 @@
 <?php
-if( ! defined( 'ABSPATH' ) ) {
-    die();
-}
+defined( 'ABSPATH' ) || exit;
 if ( ! function_exists('be_currency_format') ) {
 	function be_currency_format( $price = '' ) {
 		$currency_symbol = get_option('be_currency_symbol');
@@ -74,61 +72,114 @@ if ( ! function_exists('be_appointment_meta_query') ) {
 		return $meta;
 	}
 }
-if ( ! function_exists('be_send_email') ) {
-	function be_send_email( $appointment_id, $guest_email ) {
-		$email_template_settings = get_option('be_email_display_all_settings');
-		$client_email_settings   = get_option('be_all_email_settings');
-		$provider_email_settings = get_option('be_all_providers_email_settings');
-		$meta                    = be_appointment_meta_query( $appointment_id );
-		$provider_id             = $meta['be_appointment_provider_id'];
-		$date                    = $meta['be_appointment_booking_date'];
-		$start_time              = $meta['be_appointment_booking_date_slot_from_time'];
-		$end_time                = $meta['be_appointment_booking_date_slot_to_time'];
-		$status                  = $meta['be_appointment_status'];
-		$current_user_id         = $meta['be_appointment_user'];
-		$time                    = sprintf('%s - %s', $start_time, $end_time);
-		$current_user            = get_user_by('id', $current_user_id);
-		$provider_user_id        = get_post_meta($provider_id, 'be_provider_user', true);
-		$provider_user           = get_user_by('id', $provider_user_id);
-		$client_status           = ! empty($client_email_settings["client_appointment_{$status}_email_enable"]) ? $client_email_settings["client_appointment_{$status}_email_enable"] : '';
-		$client_subject          = ! empty($client_email_settings["client_appointment_{$status}_email_subject"]) ? $client_email_settings["client_appointment_{$status}_email_subject"] : '';
-		$client_email_body       = ! empty($client_email_settings["client_appointment_{$status}_email_body"]) ? $client_email_settings["client_appointment_{$status}_email_body"] : '';
-		$provider_status         = ! empty($provider_email_settings["provider_appointment_{$status}_email_enable"]) ? $provider_email_settings["provider_appointment_{$status}_email_enable"] : '';
-		$provider_subject        = ! empty($provider_email_settings["provider_appointment_{$status}_email_subject"]) ? $provider_email_settings["provider_appointment_{$status}_email_subject"] : '';
-		$provider_email_body     = ! empty($provider_email_settings["provider_appointment_{$status}_email_body"]) ? $provider_email_settings["provider_appointment_{$status}_email_body"] : '';
-		$client_name             = ! empty($current_user->display_name) ? $current_user->display_name : $guest_email;
-		$provider_user_name      = ! empty($provider_user->display_name) ? $provider_user->display_name : '';
-// 		headers
-		$headers[]  = 'Content-Type: text/html; charset=UTF-8';
-		$from_name  = ! empty($email_template_settings['be_set_email_from_name']) ? $email_template_settings['be_set_email_from_name'] : ''; 
-		$from_email = ! empty($email_template_settings['be_set_from_email']) ? $email_template_settings['be_set_from_email'] : ''; 
-		$headers[]  = sprintf('From:  %s  < %s >', $from_name, $from_email);
+// if ( ! function_exists('be_send_email') ) {
+// 	function be_send_email( $type, $appointment_id ) {
+// 		$email_template_settings = get_option('be_email_display_all_settings');
+// 		$client_email_settings   = get_option('be_all_email_settings');
+// 		$provider_email_settings = get_option('be_all_providers_email_settings');
+// 		$meta                    = be_appointment_meta_query( $appointment_id );
+// 		$provider_id             = $meta['be_appointment_provider_id'];
+// 		$date                    = $meta['be_appointment_booking_date'];
+// 		$start_time              = $meta['be_appointment_booking_date_slot_from_time'];
+// 		$end_time                = $meta['be_appointment_booking_date_slot_to_time'];
+// 		$status                  = $meta['be_appointment_status'];
+// 		$current_user_id         = $meta['be_appointment_user'];
+// 		$time                    = sprintf('%s - %s', $start_time, $end_time);
+// 		$current_user            = get_user_by('id', $current_user_id);
+// 		$provider_user_id        = get_post_meta($provider_id, 'be_provider_user', true);
+// 		$provider_user           = get_user_by('id', $provider_user_id);
+// 		$client_status           = ! empty($client_email_settings["client_appointment_{$status}_email_enable"]) ? $client_email_settings["client_appointment_{$status}_email_enable"] : '';
+// 		$client_subject          = ! empty($client_email_settings["client_appointment_{$status}_email_subject"]) ? $client_email_settings["client_appointment_{$status}_email_subject"] : '';
+// 		$client_email_body       = ! empty($client_email_settings["client_appointment_{$status}_email_body"]) ? $client_email_settings["client_appointment_{$status}_email_body"] : '';
+// 		$provider_status         = ! empty($provider_email_settings["provider_appointment_{$status}_email_enable"]) ? $provider_email_settings["provider_appointment_{$status}_email_enable"] : '';
+// 		$provider_subject        = ! empty($provider_email_settings["provider_appointment_{$status}_email_subject"]) ? $provider_email_settings["provider_appointment_{$status}_email_subject"] : '';
+// 		$provider_email_body     = ! empty($provider_email_settings["provider_appointment_{$status}_email_body"]) ? $provider_email_settings["provider_appointment_{$status}_email_body"] : '';
+// 		$client_name             = ! empty($current_user->display_name) ? $current_user->display_name : '';
+// 		$provider_user_name      = ! empty($provider_user->display_name) ? $provider_user->display_name : '';
+// // 		headers
+// 		$headers[]  = 'Content-Type: text/html; charset=UTF-8';
+// 		$from_name  = ! empty($email_template_settings['be_set_email_from_name']) ? $email_template_settings['be_set_email_from_name'] : ''; 
+// 		$from_email = ! empty($email_template_settings['be_set_from_email']) ? $email_template_settings['be_set_from_email'] : ''; 
+// 		$headers[]  = sprintf('From:  %s  < %s >', $from_name, $from_email);
 		
-		if ( $client_status === 'yes' ) {
-			$replacements = array(
-				'{appointment_client}' => $client_name,
-				'{appointment_status}' => $appointment_status,
-				'{appointment_date}'   => $date,
-				'{appointment_time}'   => $time,
-			);
-			$body_html = str_replace(array_keys($replacements), array_values($replacements), $client_email_body);
-			$email = !empty($current_user->user_email) ? $current_user->user_email : $guest_email;
-			$client_email_body = require WPB_DIR_PATH . 'templates/notifications/appointment.php';
-			wp_mail($email, $client_subject, $client_email_body, $headers);
-		}
-		if ( $provider_status === 'yes' ) {
-			$provider_replacements = array(
-				'{appointment_provider}' => $provider_user_name,
-				'{appointment_status}'   => $appointment_status,
-				'{appointment_link}'     => get_edit_post_link($appointment_id),
-				'{appointment_date}'     => $date,
-				'{appointment_time}'     => $time,
-			);
-			$body_html = str_replace(array_keys($provider_replacements), array_values($provider_replacements), $provider_email_body);
-			$provider_email_body = require WPB_DIR_PATH . 'templates/notifications/appointment.php';
-			wp_mail($provider_user->user_email, $provider_subject, $provider_email_body, $headers);
+// 		if ( $client_status === 'yes' ) {
+// 			$replacements = array(
+// 				'{appointment_client}' => $client_name,
+// 				'{appointment_status}' => $appointment_status,
+// 				'{appointment_date}'   => $date,
+// 				'{appointment_time}'   => $time,
+// 			);
+// 			$body_html = str_replace(array_keys($replacements), array_values($replacements), $client_email_body);
+// 			$email = !empty($current_user->user_email) ? $current_user->user_email : '';
+// 			$client_email_body = require WPB_DIR_PATH . 'templates/notifications/appointment.php';
+// 			wp_mail($email, $client_subject, $client_email_body, $headers);
+// 		}
+// 		if ( $provider_status === 'yes' ) {
+// 			$provider_replacements = array(
+// 				'{appointment_provider}' => $provider_user_name,
+// 				'{appointment_status}'   => $appointment_status,
+// 				'{appointment_link}'     => get_edit_post_link($appointment_id),
+// 				'{appointment_date}'     => $date,
+// 				'{appointment_time}'     => $time,
+// 			);
+// 			$body_html = str_replace(array_keys($provider_replacements), array_values($provider_replacements), $provider_email_body);
+// 			$provider_email_body = require WPB_DIR_PATH . 'templates/notifications/appointment.php';
+// 			wp_mail($provider_user->user_email, $provider_subject, $provider_email_body, $headers);
+// 		}
+// 	}
+// }
+function be_appointment_notifications( $type, $appointment_id ) {
+	$email_settings = get_option('be_all_email_settings');
+	$status = $email_settings["client_appointment_{$type}_email_enable"] ?? '';
+	if ( empty( $status ) ) {
+		return;
+	}
+	$subject = $email_settings["client_appointment_{$type}_email_subject"] ?? '';
+	$template = $email_settings["client_appointment_{$type}_email_body"] ?? '';
+	$appointment_meta = be_appointment_meta_query( $appointment_id );
+	$email = '';
+	if ( ! empty( $appointment_meta['be_form_data'] ) ) {
+		foreach( $appointment_meta['be_form_data'] as $data ) {
+			if ( $data['type'] === 'email' ) {
+				$email = $data['value'];
+				break;
+			}
 		}
 	}
+	if ( empty( $email ) ) {
+		return;
+	}
+	$template_path = WPB_DIR_PATH . 'templates/notifications/appointment.php';
+	if ( ! file_exists( $template_path ) ) {
+		return;
+	}
+	$name             = $appointment_meta['name'] ?? '';
+	$appointment_date = $appointment_meta['be_appointment_booking_date'] ?? '';
+	$start_time       = $appointment_meta['be_appointment_booking_date_slot_from_time'] ?? '';
+	$end_time         = $appointment_meta['be_appointment_booking_date_slot_to_time'] ?? '';
+	$meeting_link     = $appointment_meta['be_meeting_link'] ?? '';
+	$service_id       = $appointment_meta['be_appointment_service_id'] ?? '';
+	$provider_id      = $appointment_meta['be_appointment_provider_id'] ?? '';
+	$template         = html_entity_decode( $template );
+	$replacements     = array(
+		'{customer_name}' => $name,
+		'{booking_date}'  => $appointment_date,
+		'{start_time}'    => $start_time,
+		'{end_time}'      => $end_time,
+		'{meeting_link}'  => $meeting_link,
+		'{provider}'      => get_the_title( $provider_id ),
+		'{service}'       => get_the_title( $service_id ),
+	);
+	$appointment_data = str_replace(
+		array_keys( $replacements ),
+		array_values( $replacements ),
+		$template
+	);
+	ob_start();
+	include $template_path;
+	$message = ob_get_clean();
+	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
+	wp_mail( $email, $subject, $message, $headers );
 }
 if ( !function_exists('wpb_clean') ) {
     function wpb_clean( $var ) {
@@ -235,7 +286,8 @@ if ( ! function_exists( 'be_services_refresh_rules' ) ) {
 					'multiple_booking'      => $multi_booking,
 					'service_price'         => $price,
 					'timing_format'         => $format,
-					'logo'                  => wp_get_attachment_url( $logo )
+					'logo'                  => wp_get_attachment_url( $logo ),
+					'banner'                => get_the_post_thumbnail_url( $ruleset_id, 'full' )
 				);
 				if ( $type === 'date' ) {
 					unset( $meta_data['timing_format'] );
@@ -245,6 +297,7 @@ if ( ! function_exists( 'be_services_refresh_rules' ) ) {
 				$ruleset[ $ruleset_id ] = array(
 					'id'        => $ruleset_id,
 					'title'     => get_the_title( $ruleset_id ),
+					'exerpt'     => get_the_excerpt( $ruleset_id ),
 					'metadata'  => $meta_data,
 					'providers' => json_encode( $providers )
 				);
@@ -435,7 +488,7 @@ if ( ! function_exists( 'be_add_appointment' ) ) {
 				'name'    => $name,
 				'email'   => $email,
 				'user_id' => $customer_id,
-				'status'  => ( $all_settings['be_autocomplete_appointments'] === 'yes' ) ? 'completed' : 'processing'
+				'status'  => $all_settings['be_autocomplete_appointments'] ?? 'pending'
 			),
 			array('%s', '%s')
 		);
@@ -443,7 +496,7 @@ if ( ! function_exists( 'be_add_appointment' ) ) {
 	}
 }
 if ( ! function_exists( 'be_add_appointment_meta' ) ) {
-	function be_add_appointment_meta( $appointment_id, $service_id, $provider_id, $date_string, $price, $formFields, $meeting_link, $week, $meta_data = array() ) {
+	function be_add_appointment_meta( $appointment_id, $service_id, $provider_id, $date_string, $price, $formFields, $meeting_link, $week, $timezone, $meta_data = array() ) {
 		global $wpdb;
 		$type      = get_post_meta( $service_id, 'be_services_appointment_time_types', true );
 		$meta_data = array_merge( $meta_data, array(
@@ -454,6 +507,7 @@ if ( ! function_exists( 'be_add_appointment_meta' ) ) {
 			'be_form_data'                => $formFields,
 			'be_appointment_booking_date' => $date_string,
 			'be_appointment_booking_week' => $week,
+			'be_appointment_booking_timezone' => $timezone,
 			'be_meeting_link'             => $meeting_link
 		) );
 		foreach( $meta_data as $key => $value ) {
@@ -491,6 +545,23 @@ if ( ! function_exists( 'be_count_appointments' ) ) {
 		global $wpdb;
 		return $wpdb->get_var( $wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}appointments WHERE status = %s AND user_id = %d", $status, $user_id));
 	}
+}
+function update_all_rows_with_link($appointment_ids, $meeting_link) {
+    global $wpdb;
+    if ( empty( $appointment_ids ) ) return;
+    foreach ($appointment_ids as $id) {
+        $exists = $wpdb->get_var($wpdb->prepare("
+            SELECT meta_id FROM {$wpdb->prefix}appointments_meta
+            WHERE ID = %d AND meta_key = 'be_meeting_link'
+        ", $id));
+        if ($exists) {
+            $wpdb->update(
+                $meta_table,
+                array( 'meta_value' => $meeting_link ),
+                array( 'meta_id' => $exists )
+            );
+        }
+    }
 }
 // meeting link
 if ( ! function_exists( 'be_handle_date_meeting_link' ) ) {
@@ -538,10 +609,9 @@ if ( ! function_exists( 'be_handle_time_slots_meeting_link' ) ) {
 		$date_string = $data['date'] ?? '';
 		$from        = $data['from'] ?? '';
 		$to          = $data['to'] ?? '';
-		$similar_date_rows = get_time_slots_rows( $date_string, $from, $to );
-		echo '<pre>';
-		print_r($similar_date_rows);
-		echo '</pre>';
+		$CTfrom        = $data['ctfrom'] ?? ''; // timezone conversion time.
+		$CTto          = $data['ctto'] ?? ''; // timezone conversion time.
+		$similar_date_rows = get_time_slots_rows( $date_string, $from, $to ); // use either CTfrom or from
 		$meeting_link = null;
 		$appointment_ids = array();
 		foreach ($similar_date_rows as $row) {
@@ -561,20 +631,46 @@ if ( ! function_exists( 'be_handle_time_slots_meeting_link' ) ) {
 		return $meeting_link;
 	}
 }
-function update_all_rows_with_link($appointment_ids, $meeting_link) {
-    global $wpdb;
-    if ( empty( $appointment_ids ) ) return;
-    foreach ($appointment_ids as $id) {
-        $exists = $wpdb->get_var($wpdb->prepare("
-            SELECT meta_id FROM {$wpdb->prefix}appointments_meta
-            WHERE ID = %d AND meta_key = 'be_meeting_link'
-        ", $id));
-        if ($exists) {
-            $wpdb->update(
-                $meta_table,
-                array( 'meta_value' => $meeting_link ),
-                array( 'meta_id' => $exists )
-            );
-        }
+function convert_and_validate_time($startDate, $endDate, $time, $toTZ) {
+    // clone to avoid modifying original objects
+    $dt = clone $startDate;
+    // set custom time (HH:MM)
+    list($h, $m) = explode(':', $time);
+    $dt->setTime($h, $m);
+    // convert timezone
+    $dt->setTimezone(new DateTimeZone($toTZ));
+    $end = clone $endDate;
+    $end->setTimezone(new DateTimeZone($toTZ));
+    // validation
+    if ($dt > $end) {
+        return false; // exceeds end time
     }
+    return $dt->format('H:i'); // valid converted time
+}
+function be_parse_id( $id ) {
+	$id = wp_unslash( $id );
+	if ( is_string( $id ) && str_starts_with($id, '[')) {
+		$ids = json_decode($id, true);
+	} else {
+		$ids = $id;
+	}
+	// Ensure array
+	$ids = (array) $ids;
+	// Sanitize properly (IDs = integers)
+	$ids = array_map('intval', $ids);
+	return $ids;
+}
+
+function be_update_meta( $table, $id, $key, $value ) {
+	global $wpdb;
+	$exists = $wpdb->get_var( $wpdb->prepare("SELECT meta_id FROM {$table} WHERE ID = %d AND meta_key = %s", $id, $key));
+	if ($exists) {
+		$wpdb->update( $table, array( 'meta_value' => $value ),
+			array( 'ID' => $id, 'meta_key' => $key ),
+			array( '%s' ),
+			array( '%d', '%s' )
+		);
+	} else {
+		$wpdb->insert( $table, array( 'ID' => $id, 'meta_key' => $key, 'meta_value' => $value ), array( '%d', '%s', '%s' ) );
+	}
 }

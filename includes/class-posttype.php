@@ -35,6 +35,7 @@ if( !class_exists( 'BE_Booking_Post_Types' ) ) {
 				'add_new_item'       => esc_html__( 'Add New Service', 'book-easy'),
 				'new_item'           => esc_html__( 'New Service', 'book-easy'),
                 'view_item'          => esc_html__( 'View Service', 'book-easy'),
+				'view_items'         => esc_html__( 'View Services', 'book-easy'),
                 'all_items'          => esc_html__( 'Services', 'book-easy'),
                 'search_item'        => esc_html__( 'Search Service', 'book-easy'),
                 'edit_item'          => esc_html__( 'Edit Service', 'book-easy'),
@@ -47,7 +48,9 @@ if( !class_exists( 'BE_Booking_Post_Types' ) ) {
                 'description'        => esc_html__( 'Description.', 'book-easy' ),
                 'public'             => true,
 				'show_in_rest'       => true,
-                'publicly_queryable' => false,
+                'publicly_queryable' => true,
+				'has_archive' => true,
+				'rewrite' => ['slug' => 'services'],
                 'show_ui'            => true,
                 'show_in_menu'       => 'be-booking-calender',
                 'query_var'          => true,
@@ -55,7 +58,7 @@ if( !class_exists( 'BE_Booking_Post_Types' ) ) {
                 'has_archive'        => true,
                 'hierarchical'       => false,
                 'menu_position'      => null,
-                'supports'           => array('title'),
+                'supports'           => array( 'title', 'excerpt', 'thumbnail'),
             );
             register_post_type( 'be_services', $args);
             $labels = array(
@@ -77,7 +80,7 @@ if( !class_exists( 'BE_Booking_Post_Types' ) ) {
                 'description'        => esc_html__( 'Description.', 'book-easy' ),
                 'public'             => true,
                 'publicly_queryable' => false,
-				 'capability_type' => ['be_provider', 'be_providers'],//remove if useless for providers role users
+// 				 'capability_type' => ['be_provider', 'be_providers'],//remove if useless for providers role users
                 'show_ui'            => true,
                 'show_in_menu'       => 'be-booking-calender',
 				'show_in_rest'		 => true,

@@ -255,7 +255,7 @@
 			let id = jQuery(this).attr('data-appointment_id');
 			let data = {
 				action : 'be_delete_appointment',
-				id     : id,
+				appointmentIds     : id,
 				nonce  : booking_script.ajax_nonce
 			};
 			jQuery.post(booking_script.ajaxurl, data, function( resp ) {

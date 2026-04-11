@@ -7,6 +7,7 @@ if ( !class_exists('WPB_Enqueue_Scripts') ) {
 		public function __construct() {
             add_action('admin_enqueue_scripts', array(__CLASS__,'be_admin_enqueue') );
             add_action('wp_enqueue_scripts', array(__CLASS__, 'booking_frontend_enqueue') );
+			add_action( 'wp_head', array( __CLASS__, 'be_frontend_colors' ) );
 		}
         public static function be_admin_enqueue() {
 			global $post_type;
@@ -28,15 +29,14 @@ if ( !class_exists('WPB_Enqueue_Scripts') ) {
 			);
 		}
 		public static function booking_frontend_enqueue() {
-			wp_register_style( 'be-react-css', WPB_DIR_URL . 'assets/dist/assets/index-BHgQAZK-.css', '', '1.0.0' );
-			wp_register_script( 'be-react-js', WPB_DIR_URL . 'assets/dist/assets/index-Cqpfvfg3.js', array('jquery'), '1.0.0', true );
+			wp_enqueue_style( 'be-react-css', WPB_DIR_URL . 'assets/dist/assets/index-BHgQAZK-.css', '', '1.0.0' );
+			wp_enqueue_script( 'be-react-js', WPB_DIR_URL . 'assets/dist/assets/index-Cqpfvfg3.js', array('jquery'), '1.0.0', true );
 			wp_enqueue_script( 'frontend-script', WPB_DIR_URL . 'assets/frontend.js', array('jquery'), '1.0.0' );
 			wp_enqueue_style('fontawesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css', '', '1.0.0');
 			wp_enqueue_style('frontend', WPB_DIR_URL . 'assets/css/frontend.css', '', '1.0.0');
-			$general_settings     = get_option('be_general_settings');
-			$booking_all_labels   = get_option('be_booking_all_labels');
-			$all_display_settings = get_option('be_all_display_settings');
-			$weekStart            = ! empty($general_settings['be_week_start']) ? $general_settings['be_week_start'] : 0;
+			$general_settings   = get_option('be_general_settings');
+			$booking_all_labels = get_option('be_booking_all_labels');
+			$weekStart          = ! empty($general_settings['be_week_start']) ? $general_settings['be_week_start'] : 0;
             if ( $general_settings['be_week_labels'] === 'short-labels' ) {
                 $sun = ! empty($booking_all_labels['be_short_sun_label']) ? $booking_all_labels['be_short_sun_label'] : 'Sun';
                 $mon = ! empty($booking_all_labels['be_short_mon_label']) ? $booking_all_labels['be_short_mon_label'] : 'Mon';
@@ -106,46 +106,104 @@ if ( !class_exists('WPB_Enqueue_Scripts') ) {
                 $nov = ! empty($booking_all_labels['be_short_nov_label']) ? $booking_all_labels['be_short_nov_label'] : 'Nov';
                 $dec = ! empty($booking_all_labels['be_short_dec_label']) ? $booking_all_labels['be_short_dec_label'] : 'Dec';
             }
-            $monthlabels                           = array( $jan, $feb, $mar, $apr, $may, $jun, $jul, $aug, $sep, $oct, $nov, $dec );
-            $colors['header_bg']                   = ! empty($all_display_settings['be_display_header_bg_color']) ? $all_display_settings['be_display_header_bg_color'] : '';
-            $colors['header_text']                 = ! empty($all_display_settings['be_display_header_text_color']) ? $all_display_settings['be_display_header_text_color'] : '';
-            $colors['border']                      = ! empty($all_display_settings['be_display_border_color']) ? $all_display_settings['be_display_border_color'] : '';
-            $colors['avail_date_bg']               = ! empty($all_display_settings['be_display_available_date_bg_color']) ? $all_display_settings['be_display_available_date_bg_color'] : '';
-            $colors['avail_date_text']             = ! empty($all_display_settings['be_display_available_date_text_color']) ? $all_display_settings['be_display_available_date_text_color'] : '';
-            $colors['avail_date_hover_bg']         = ! empty($all_display_settings['be_display_available_date_hover_color']) ? $all_display_settings['be_display_available_date_hover_color'] : '';
-            $colors['avail_date_hover_text']       = ! empty($all_display_settings['be_display_available_date_hover_text_color']) ? $all_display_settings['be_display_available_date_hover_text_color'] : '';
-            $colors['unavail_bg']                  = ! empty($all_display_settings['be_display_unavailable_bg_color']) ? $all_display_settings['be_display_unavailable_bg_color'] : '';
-            $colors['unavail_text']                = ! empty($all_display_settings['be_display_unavailable_text_color']) ? $all_display_settings['be_display_unavailable_text_color'] : '';
-            $colors['current_date_bg']             = ! empty($all_display_settings['be_display_current_date_color']) ? $all_display_settings['be_display_current_date_color'] : '';
-            $colors['current_date_text']           = ! empty($all_display_settings['be_display_current_date_text_color']) ? $all_display_settings['be_display_current_date_text_color'] : '';
-            $colors['selected_date_bg']            = ! empty($all_display_settings['be_display_selected_date_bg_color']) ? $all_display_settings['be_display_selected_date_bg_color'] : '';
-            $colors['selected_date_text']          = ! empty($all_display_settings['be_display_selected_date_text_color']) ? $all_display_settings['be_display_selected_date_text_color'] : '';
-            $colors['slot_selection_bg']           = ! empty($all_display_settings['be_display_slot_selection_bg_color']) ? $all_display_settings['be_display_slot_selection_bg_color'] : '';
-            $colors['slot_selection_text']         = ! empty($all_display_settings['be_display_slot_selection_text_color']) ? $all_display_settings['be_display_slot_selection_text_color'] : '';
-            $colors['slot_init_bg']                = ! empty($all_display_settings['be_display_slot_init_bg_color']) ? $all_display_settings['be_display_slot_init_bg_color'] : '';
-            $colors['slot_init_text']              = ! empty($all_display_settings['be_display_slot_init_text_color']) ? $all_display_settings['be_display_slot_init_text_color'] : '';
-            $colors['slot_hover_bg']               = ! empty($all_display_settings['be_display_timing_slot_hover_bg_color']) ? $all_display_settings['be_display_timing_slot_hover_bg_color'] : '';
-            $colors['slot_hover_text']             = ! empty($all_display_settings['be_display_timing_slot_hover_text_color']) ? $all_display_settings['be_display_timing_slot_hover_text_color'] : '';
-            $colors['submit_btn_bg']               = ! empty($all_display_settings['be_display_submit_button_bg_color']) ? $all_display_settings['be_display_submit_button_bg_color'] : '';
-            $colors['submit_btn_text']             = ! empty($all_display_settings['be_display_submit_button_text_color']) ? $all_display_settings['be_display_submit_button_text_color'] : '';
-            $colors['loader']                      = ! empty($all_display_settings['be_display_loader_color']) ? $all_display_settings['be_display_loader_color'] : '';
-            $colors['navigation']                  = ! empty($all_display_settings['be_display_navigation_color']) ? $all_display_settings['be_display_navigation_color'] : '';
-            $colors['navigation_hover']            = ! empty($all_display_settings['be_display_navigation_hover_color']) ? $all_display_settings['be_display_navigation_hover_color'] : '';
-            $colors['popup_header_bg_color']       = ! empty($all_display_settings['be_display_popup_header_bg_color']) ? $all_display_settings['be_display_popup_header_bg_color'] : '';
-            $colors['popup_header_text_color']     = ! empty($all_display_settings['be_display_popup_header_text_color']) ? $all_display_settings['be_display_popup_header_text_color'] : '';
-            $colors['popup_body_bg_color']         = ! empty($all_display_settings['be_display_popup_body_bg_color']) ? $all_display_settings['be_display_popup_body_bg_color'] : '';
-            $colors['popup_body_text_color']       = ! empty($all_display_settings['be_display_popup_body_text_color']) ? $all_display_settings['be_display_popup_body_text_color'] : '';
-            $colors['popup_add_btn_color']         = ! empty($all_display_settings['be_display_popup_add_btn_color']) ? $all_display_settings['be_display_popup_add_btn_color'] : '';
-            $colors['popup_add_btn_text_color']    = ! empty($all_display_settings['be_display_popup_add_btn_text_color']) ? $all_display_settings['be_display_popup_add_btn_text_color'] : '';
-            $colors['popup_remove_btn_color']      = ! empty($all_display_settings['be_display_popup_remove_btn_color']) ? $all_display_settings['be_display_popup_remove_btn_color'] : '';
-            $colors['popup_remove_btn_text_color'] = ! empty($all_display_settings['be_display_popup_remove_btn_text_color']) ? $all_display_settings['be_display_popup_remove_btn_text_color'] : '';
-            $settings = array('weeklabels' => $weekLabels, 'monthlabels' => $monthlabels, 'colors' => $colors, 'otherlabels' => $labels, 'general_settings' => $general_settings);
+            $monthlabels = array( $jan, $feb, $mar, $apr, $may, $jun, $jul, $aug, $sep, $oct, $nov, $dec );
+            $settings = array('weeklabels' => $weekLabels, 'monthlabels' => $monthlabels, 'otherlabels' => $labels, 'general_settings' => $general_settings);
     		wp_localize_script('frontend-script', 'booking_frontend', array(
     			'ajaxurl'  => admin_url('admin-ajax.php'),
-    			'nonce'    => wp_create_nonce('booking-nonce'),
+    			'nonce'    => wp_create_nonce('booking_nonce'),
     			'settings' => $settings
     			)
 		    );
+		}
+		public static function be_frontend_colors() {
+			$all_display_settings  = get_option('be_all_display_settings');
+            $header_bg             = ! empty($all_display_settings['be_display_header_bg_color']) ? $all_display_settings['be_display_header_bg_color'] : '';
+            $header_text           = ! empty($all_display_settings['be_display_header_text_color']) ? $all_display_settings['be_display_header_text_color'] : '';
+			$navigation            = ! empty($all_display_settings['be_display_navigation_color']) ? $all_display_settings['be_display_navigation_color'] : '';
+            $navigation_hover      = ! empty($all_display_settings['be_display_navigation_hover_color']) ? $all_display_settings['be_display_navigation_hover_color'] : '';
+            $avail_date_bg         = ! empty($all_display_settings['be_display_available_date_bg_color']) ? $all_display_settings['be_display_available_date_bg_color'] : '';
+            $avail_date_text       = ! empty($all_display_settings['be_display_available_date_text_color']) ? $all_display_settings['be_display_available_date_text_color'] : '';
+            $avail_date_hover_bg   = ! empty($all_display_settings['be_display_available_date_hover_color']) ? $all_display_settings['be_display_available_date_hover_color'] : '';
+			$avail_date_hover_text = ! empty($all_display_settings['be_display_available_date_hover_text_color']) ? $all_display_settings['be_display_available_date_hover_text_color'] : '';
+            $unavail_bg            = ! empty($all_display_settings['be_display_unavailable_bg_color']) ? $all_display_settings['be_display_unavailable_bg_color'] : '';
+            $unavail_text          = ! empty($all_display_settings['be_display_unavailable_text_color']) ? $all_display_settings['be_display_unavailable_text_color'] : '';
+            $current_date_bg       = ! empty($all_display_settings['be_display_current_date_color']) ? $all_display_settings['be_display_current_date_color'] : '';
+            $current_date_text     = ! empty($all_display_settings['be_display_current_date_text_color']) ? $all_display_settings['be_display_current_date_text_color'] : '';
+            $selected_date_bg      = ! empty($all_display_settings['be_display_selected_date_bg_color']) ? $all_display_settings['be_display_selected_date_bg_color'] : '';
+            $selected_date_text    = ! empty($all_display_settings['be_display_selected_date_text_color']) ? $all_display_settings['be_display_selected_date_text_color'] : '';
+            $slot_selection_bg     = ! empty($all_display_settings['be_display_slot_selection_bg_color']) ? $all_display_settings['be_display_slot_selection_bg_color'] : '';
+            $slot_selection_text   = ! empty($all_display_settings['be_display_slot_selection_text_color']) ? $all_display_settings['be_display_slot_selection_text_color'] : '';
+			$slot_init_bg          = ! empty($all_display_settings['be_display_slot_init_bg_color']) ? $all_display_settings['be_display_slot_init_bg_color'] : '';
+            $slot_init_text        = ! empty($all_display_settings['be_display_slot_init_text_color']) ? $all_display_settings['be_display_slot_init_text_color'] : '';
+			$slot_hover_bg         = ! empty($all_display_settings['be_display_timing_slot_hover_bg_color']) ? $all_display_settings['be_display_timing_slot_hover_bg_color'] : '';
+            $slot_hover_text       = ! empty($all_display_settings['be_display_timing_slot_hover_text_color']) ? $all_display_settings['be_display_timing_slot_hover_text_color'] : '';
+			$submit_btn_bg         = ! empty($all_display_settings['be_display_submit_button_bg_color']) ? $all_display_settings['be_display_submit_button_bg_color'] : '';
+            $submit_btn_text       = ! empty($all_display_settings['be_display_submit_button_text_color']) ? $all_display_settings['be_display_submit_button_text_color'] : '';
+            $loader                = ! empty($all_display_settings['be_display_loader_color']) ? $all_display_settings['be_display_loader_color'] : '';
+		?>
+			<style>
+				/* Calendar Header */
+				thead.be-calendar-header th{
+					background: <?php echo esc_attr( $header_bg ); ?>;
+					color: <?php echo esc_attr( $header_text ); ?>;
+				}
+				.be-navigation-btns {
+					color: <?php echo esc_attr( $navigation ); ?>;
+				}
+				.be-navigation-btns:hover {
+					color: <?php echo esc_attr( $navigation_hover ); ?>;
+				}
+				/* Calendar body CSS */
+				.be-calendar-container table tr.slots_row .be_choose_date {
+					background: <?php echo esc_attr( $avail_date_bg ); ?>;
+					color: <?php echo esc_attr( $avail_date_text ); ?>;
+				}
+				.be-calendar-container table tr.slots_row .be_choose_date:hover {
+					background: <?php echo esc_attr( $avail_date_hover_bg ); ?>;
+					color: <?php echo esc_attr( $avail_date_hover_text ); ?>;
+				}
+
+				.be_previous_date, .disabled {
+					background: <?php echo esc_attr( $unavail_bg ); ?>;
+					color: <?php echo esc_attr( $unavail_text ); ?>;
+				}
+
+				.be_booking_table .be_current_date .be_date_content{
+					background: <?php echo esc_attr( $current_date_bg ); ?>;
+					color: <?php echo esc_attr( $current_date_text ); ?>;
+				}
+
+				.be_choose_date.dateSelected .be_date_content{
+					background: <?php echo esc_attr( $selected_date_bg ); ?>;
+					color: <?php echo esc_attr( $slot_selection_text ); ?>;
+				}
+				/* Calendar Footer */
+				.be-button{
+					color: <?php echo esc_attr( $submit_btn_text ); ?>;
+					background: <?php echo esc_attr( $submit_btn_bg ); ?>;
+					border: 1px solid <?php echo esc_attr( $submit_btn_text ); ?>;
+				}
+				.loaer::after{
+    				border-color: <?php echo esc_attr( $loader ); ?>!important;
+				}
+				/* Time Slots */
+				.single_slot_data {
+					background: <?php echo esc_attr( $slot_init_bg ); ?>;
+					color: <?php echo esc_attr( $slot_init_text ); ?>;
+					padding: 3px;
+				}
+
+				.single_slot_data:hover {
+					background: <?php echo esc_attr( $slot_hover_bg ); ?>;
+					color: <?php echo esc_attr( $slot_hover_text ); ?>;
+				}
+
+				.be-selected-slot {
+					background: <?php echo esc_attr( $slot_selection_bg ); ?>;
+					color: <?php echo esc_attr( $slot_selection_text ); ?>;
+				}
+			</style>
+		<?php
 		}
 	}
 	new WPB_Enqueue_Scripts();

@@ -5,73 +5,37 @@ if ( ! defined('ABSPATH') ) {
 if ( !class_exists('BE_Booking_Calendar_Frontend') ) {
     class BE_Booking_Calendar_Frontend {
         public function __construct() {
-			add_shortcode('booking_shortcode', array(__CLASS__, 'booking_shortcode'));
-			add_shortcode('booking_profile', array(__CLASS__, 'booking_profile_template'));
-			add_filter('query_vars', array(__CLASS__, 'booking_query_vars'), 0 );
-			add_action('wp_ajax_be_edit_profile', array(__CLASS__, 'be_edit_profile'));
-			add_action('wp_ajax_cancel_appointment', array(__CLASS__, 'be_cancel_appointment'));
+			add_shortcode( 'booking_calendar', array( __CLASS__, 'booking_shortcode' ) );
+			add_shortcode( 'booking_profile', array( __CLASS__, 'booking_profile_template' ) );
+			add_filter( 'query_vars', array( __CLASS__, 'booking_query_vars' ), 0 );
+			add_filter('template_include', array( __CLASS__, 'be_load_templates' ) );
         }
+		public static function be_load_templates( $template ) {
+			if ( is_singular( 'be_services' ) ) {
+				$custom = WPB_DIR_PATH . 'templates/single-be_services.php';
+				if ( file_exists( $custom ) ) {
+					return $custom;
+				}
+			}
+			if (is_post_type_archive('be_services')) {
+				$custom = WPB_DIR_PATH . 'templates/archive-be_services.php';
+				if ( file_exists( $custom ) ) {
+					return $custom;
+				}
+			}
+			return $template;
+		}
 		public static function booking_shortcode( $atts ) {
 			$atts = shortcode_atts( array(
-				'form_id' => ''
+				'form_id' => '',
+				'service_id' => ''
 			), $atts, 'booking_shortcode' );
-			wp_enqueue_style('be-react-css');
-			wp_enqueue_script('be-react-js');
+// 			wp_enqueue_style('be-react-css');
+// 			wp_enqueue_script('be-react-js');
 			ob_start();
-			printf('<div id="be_booking_section" data-current_user="%s" data-form_id="%s"></div>', get_current_user_id(), $atts['form_id']);
+			printf('<div id="be-booking-root" data-current_user="%s" data-form_id="%s" data-service_id="%s"></div>', get_current_user_id(), $atts['form_id'], $atts['service_id'] );
 			return ob_get_clean();
 		}
-		public static function be_cancel_appointment() {
-			check_ajax_referer('booking-nonce', 'nonce');
-			if ( empty($_POST['appointment_id']) ) {
-				wp_send_json_error();
-			}
-			$appointment_id = sanitize_text_field($_POST['appointment_id']);
-			update_post_meta($appointment_id, 'be_appointment_status', 'cancelled');
-			be_send_email( $appointment_id );
-			wp_send_json_success();
-		}
-		public static function be_edit_profile() {
-            check_ajax_referer('booking-nonce', 'nonce');
-            $user_id = get_current_user_id();
-            if ( !empty($_POST['be_account_first_name']) ) {
-                update_user_meta($user_id, 'first_name', sanitize_text_field($_POST['be_account_first_name']));
-            } else {
-               update_user_meta($user_id, 'first_name', '');
-            }
-            if ( !empty($_POST['be_account_last_name']) ) {
-                update_user_meta($user_id, 'last_name', sanitize_text_field($_POST['be_account_last_name']));
-            } else {
-                update_user_meta($user_id, 'last_name', '');
-            }
-            if ( !empty($_POST['be_account_nick_name']) ) {
-                update_user_meta($user_id, 'nickname', sanitize_text_field($_POST['be_account_nick_name']));
-            } else {
-                update_user_meta($user_id, 'nickname', '');
-            }
-            if ( !empty($_POST['be-description']) ) {
-                update_user_meta($user_id, 'description', sanitize_text_field($_POST['be-description']));
-            }
-            if ( !empty($_POST['be_account_url']) ) {
-                $args = array(
-                    'ID'         => $user_id,
-                    'user_url' => sanitize_text_field( $_POST['be_account_url'] )
-                );
-                wp_update_user($args);
-            }
-            $old_pass = sanitize_text_field($_POST['be_password_current']);
-            $check    = wp_check_password( $old_pass, $user->user_pass, $user_id);
-            if ( $check ) {
-                $new_password = sanitize_text_field($_POST['be_new_password']);
-                $warning = self::wpb_password_strength( $new_password );
-                if ( !empty($warning) ) {
-                    wp_send_json_error($warning);
-                } else {
-                    wp_set_password($new_password, $user_id);
-                }
-            }
-            wp_send_json_success(esc_html__('Profile successfully updated', 'book-easy'));
-        }
 		public static function booking_query_vars( $vars ) {
 			$vars[] = 'booking-dashboard';
 			$vars[] = 'account-details';

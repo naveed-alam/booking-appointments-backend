@@ -14,7 +14,7 @@ if ( ! class_exists( 'Booking_Create_Forms' ) ) {
         public static function wpb_booking_column_data( $column_name, $post_id ) {
             switch( $column_name ) {
                 case 'shortcode':
-                    printf( '[booking_form form_id="%s"]', esc_attr( $post_id ) );
+                    printf( '[booking_calendar form_id="%s"]', esc_attr( $post_id ) );
                     break;
             }
         }
@@ -25,7 +25,7 @@ if ( ! class_exists( 'Booking_Create_Forms' ) ) {
         public static function wpb_general_fields() {
 			$all_fields = array(
 				'text'     => esc_html__( 'Text', 'book-easy' ),
-				'email'     => esc_html__( 'Email', 'book-easy' ),
+				'email'    => esc_html__( 'Email', 'book-easy' ),
 				'textarea' => esc_html__( 'Textarea', 'book-easy' ),
 				'select'   => esc_html__( 'Select', 'book-easy' ),
 				'number'   => esc_html__( 'Number', 'book-easy' ),
@@ -194,7 +194,7 @@ if ( ! class_exists( 'Booking_Create_Forms' ) ) {
 		public static function wpb_shotrcode( $post ) {
 		?>
 			<div>
-                <span>[booking_shortcode form_id="<?php echo esc_attr( $post->ID ); ?>"]</span>
+                <span>[booking_calendar form_id="<?php echo esc_attr( $post->ID ); ?>"]</span>
             </div>
 		<?php
 		}

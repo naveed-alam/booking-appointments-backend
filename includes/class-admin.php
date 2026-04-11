@@ -3,8 +3,8 @@ defined( 'ABSPATH' ) || exit;
 if ( !class_exists('BE_Booking_Admin') ) {
 	class BE_Booking_Admin {
 		public function __construct() {
-			add_action('admin_menu', array(__CLASS__, 'be_book_menu') );
-            add_action('admin_init', array(__CLASS__, 'be_book_menu_settings') );
+			add_action( 'admin_menu', array( __CLASS__, 'be_book_menu' ) );
+            add_action( 'admin_init', array( __CLASS__, 'be_book_menu_settings' ) );
 		}
 		public static function be_book_menu() {
 			add_menu_page( esc_html__('Booking', 'book-easy'), esc_html__('Booking', 'book-easy'), 'manage_options', 'be-booking-calender', array( __CLASS__, 'be_book_settings_page' ), 'dashicons-calendar-alt', 57 );
@@ -28,10 +28,10 @@ if ( !class_exists('BE_Booking_Admin') ) {
 						<div id="post-body-content">
 							<div class="meta-box-sortables ui-sortable">
 								<form method="post">
-								<?php
-								$list_table->prepare_items();
-								$list_table->display(); 
-								?>
+									<?php
+									$list_table->prepare_items();
+									$list_table->display(); 
+									?>
 								</form>
 							</div>
 						</div>
@@ -47,14 +47,8 @@ if ( !class_exists('BE_Booking_Admin') ) {
 			register_setting( 'be_display_settings', 'be_all_display_settings' );
 			register_setting( 'be_email_display_settings', 'be_email_display_all_settings' );
 			register_setting( 'be_client_email_settings', 'be_all_email_settings' );
-			register_setting( 'be_provider_email_settings', 'be_all_providers_email_settings' );
-// 			$user_id = get_current_user_id();
-// 			if ( isset( $_GET['connected'] ) ) {
-// 				update_option( "be_google_connected_{$user_id}", true );
-// 			}
-// 			if ( isset( $_GET['email'] ) ) {
-// 				update_option( "be_google_connected_email_{$user_id}", sanitize_email( $_GET['email'] ) );
-// 			}
+			register_setting( 'be_google_settings', 'be_google_client_id' );
+			register_setting( 'be_google_settings', 'be_google_secret_id' );
         }
 	}
 	new BE_Booking_Admin();

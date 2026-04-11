@@ -14,12 +14,17 @@ $status           = $appointment['status'];
 $appointment_date = $appointment['appointment_date'];
 $from             = $meta['be_appointment_booking_date_slot_from_time'] ?? '';
 $to               = $meta['be_appointment_booking_date_slot_to_time'] ?? '';
+$CTfrom           = $meta['timezone_converted_from_time'] ?? ''; // timezone conversion time.
+$CTto             = $meta['timezone_converted_to_time'] ?? ''; // timezone conversion time.
 $service_id       = $meta['be_appointment_service_id'] ?? '';
 $provider_id      = $meta['be_appointment_provider_id'] ?? '';
 $type             = $meta['be_appointment_timing_type'] ?? '';
 $price            = $meta['be_appointment_price'] ?? '';
 $meeting_link     = $meta['be_meeting_link'] ?? '';
 $formdata         = $meta['be_form_data'] ?? '';
+$reminder1         = $meta['be_reminder_24_sent'] ?? '';
+$reminder2         = $meta['be_reminder_1_sent'] ?? '';
+$timezone         = $meta['be_appointment_booking_timezone'] ?? '';
 $date             = $meta['be_appointment_booking_date'] ?? '';
 $services         = get_posts( array( 'post_type' => 'be_services', 'post_status' => 'publish', 'posts_per_page' => -1 ) );
 $providers        = get_posts( array( 'post_type' => 'be_providers', 'post_status' => 'publish', 'posts_per_page' => -1 ) );
@@ -36,6 +41,23 @@ $roles                     = ( array ) $user->roles;
 			<tr>
 				<th><?php esc_html_e('ID', 'book-easy'); ?></th>
 				<td><?php echo esc_html( $appointment_id ); ?></td>
+			</tr>
+			<tr>
+				<th><?php esc_html_e('Reminder 1', 'book-easy'); ?></th>
+				<td>
+					<?php echo !empty($reminder1) 
+						? esc_html__('Reminder sent.', 'book-easy') 
+						: esc_html__('No Reminder sent.', 'book-easy'); ?>
+				</td>
+			</tr>
+
+			<tr>
+				<th><?php esc_html_e('Reminder 2', 'book-easy'); ?></th>
+				<td>
+					<?php echo !empty($reminder2) 
+						? esc_html__('Reminder sent.', 'book-easy') 
+						: esc_html__('No Reminder sent.', 'book-easy'); ?>
+				</td>
 			</tr>
 			<tr>
 				<th><?php esc_html_e('Name', 'book-easy'); ?></th>
@@ -89,13 +111,28 @@ $roles                     = ( array ) $user->roles;
 				<th><?php printf('%s (%s)', esc_html_e('Price', 'book-easy'), be_currency_format()); ?></th>
 				<td><input type="number" name="be_appointment_price" class="regular-text" step="any" value="<?php echo esc_attr($price); ?>" /></td>
 			</tr>
+			<?php $server_timezone = get_option( 'timezone_string' ); ?>
 			<tr class="be-timing-fields">
-				<th><?php esc_html_e('Start Time', 'book-easy'); ?></th>
+				<th><?php printf( '%s (%s)', esc_html_e('Start Time', 'book-easy'), esc_html( $server_timezone ) ); ?></th>
 				<td><input type="time" name="be_appointment_booking_date_slot_from_time" value="<?php echo esc_attr($from); ?>" /></td>
 			</tr>
 			<tr class="be-timing-fields">
-				<th><?php esc_html_e('End Time', 'book-easy'); ?></th>
+				<th><?php printf( '%s (%s)', esc_html_e('Start Time', 'book-easy'), esc_html( $server_timezone ) ); ?></th>
 				<td><input type="time" name="be_appointment_booking_date_slot_to_time" value="<?php echo esc_attr($to); ?>" /></td>
+			</tr>
+			
+			<tr class="be-timing-fields">
+				<th><?php printf( '%s (%s)', esc_html_e('Start Time', 'book-easy'), esc_html( $timezone ) ); ?></th>
+				<td><input type="time" name="timezone_converted_from_time" value="<?php echo esc_attr($CTfrom); ?>" /></td>
+			</tr>
+			<tr class="be-timing-fields">
+				<th><?php printf( '%s (%s)', esc_html_e('End Time', 'book-easy'), esc_html( $timezone ) ); ?></th>
+				<td><input type="time" name="timezone_converted_to_time" value="<?php echo esc_attr($CTto); ?>" /></td>
+			</tr>
+			
+			<tr class="be-timing-fields">
+				<th><?php esc_html_e('Timezone', 'book-easy'); ?></th>
+				<td><?php echo esc_html($timezone); ?></td>
 			</tr>
 			<?php
 			if ( !empty($user_id) ) {
@@ -112,15 +149,10 @@ $roles                     = ( array ) $user->roles;
 				<td><select name="be_status" class="regular-text">
 					<option value="pending" <?php selected('pending', $status); ?>><?php esc_html_e('Pending', 'book-easy'); ?></option>
 					<option value="processing" <?php selected('processing', $status); ?>><?php esc_html_e('Processing', 'book-easy'); ?></option>
-					<option value="confirmation" <?php selected('confirmation', $status); ?>><?php esc_html_e('Confirmation', 'book-easy'); ?></option>
+					<option value="confirmed" <?php selected('confirmed', $status); ?>><?php esc_html_e('Confirmed', 'book-easy'); ?></option>
 					<?php if ( in_array('administrator', $roles) || ('provider-complete' == $auto_complete_appointment && in_array('booking-provider', $roles)) ) { ?>
 					<option value="completed" <?php selected('completed', $status); ?>><?php esc_html_e('Completed', 'book-easy'); ?></option>
-					<?php }
-					if ( in_array('administrator', $roles) || ('anytime' == $cancellation_appointment && in_array('booking-provider', $roles)) ) { ?>
-					<option value="cancelled" <?php selected('cancelled', $status); ?>><?php esc_html_e('Cancelled', 'book-easy'); ?></option>
 					<?php } ?>
-					<option value="refunded" <?php selected('refunded', $status); ?>><?php esc_html_e('Refunded', 'book-easy'); ?></option>
-					<option value="failed" <?php selected('failed', $status); ?>><?php esc_html_e('Failed', 'book-easy'); ?></option>
 					</select></td>
 			</tr>
 			<tr><th colspan="2"><?php esc_html_e('Form Data', 'book-easy') ?></th></tr>

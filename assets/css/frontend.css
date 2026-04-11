@@ -207,3 +207,126 @@ p.be_fields:nth-child(odd) {
 	background:#eba3a3;
 	color:#761919;
 }
+/* services template */
+.be-all-services {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.be-all-services h1 {
+  font-size: 26px;
+  margin-bottom: 25px;
+}
+
+/* 🔥 Grid */
+.be-service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+/* Tablet */
+@media (max-width: 1024px) {
+  .be-service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .be-service-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* card */
+.be-booking-card {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eee;
+  transition: 0.3s;
+}
+
+.be-booking-card:hover {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Banner */
+/* .be-card-banner {
+  position: relative;
+  height: 140px;
+  overflow: hidden;
+}
+.be-card-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.be-card-logo {
+  position: absolute;
+  bottom: -25px;
+  left: 20px;
+  background: #fff;
+  padding: 5px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+.be-card-logo img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+} */
+
+/* Body */
+.be-card-body {
+  padding: 35px 20px 20px;
+}
+
+.be-service-title {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.be-provider {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+/* Meta */
+.be-meta {
+  font-size: 13px;
+  color: #555;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+/* Footer */
+.be-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.be-price {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.be-btn {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.be-btn:hover {
+  background: #0056b3;
+}
