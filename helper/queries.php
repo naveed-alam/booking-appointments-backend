@@ -1,0 +1,259 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+if ( ! function_exists('be_appointment_meta_query') ) {
+	function be_appointment_meta_query( $appointment_id ) {
+		global $wpdb;
+		$meta_rows = $wpdb->get_results(
+			$wpdb->prepare("SELECT meta_key, meta_value FROM {$wpdb->prefix}appointments_meta WHERE ID = %d", $appointment_id), ARRAY_A
+		);
+		$meta = array();
+		if ( ! empty( $meta_rows ) ) {
+			foreach($meta_rows as $row) {
+				$value   = $row['meta_value'];
+				$decoded = json_decode($value, true);
+				$meta[$row['meta_key']] = ($decoded !== null) ? $decoded : $value;
+			}
+		}
+		return $meta;
+	}
+}
+
+if ( ! function_exists( 'create_appointments_table' ) ) {
+	function create_appointments_table() {
+		global $wpdb;
+		$charset_collate = $wpdb->get_charset_collate();
+		$prefix = $wpdb->prefix;
+		require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+		$sql = "CREATE TABLE {$prefix}appointments (
+				ID BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+				name VARCHAR(100),
+				email VARCHAR(100),
+				user_id BIGINT(20),
+				status VARCHAR(50),
+				appointment_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+				PRIMARY KEY (ID)
+			) $charset_collate;";
+		dbDelta( $sql );
+		$sql = "CREATE TABLE {$prefix}appointments_meta (
+				meta_id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
+				ID BIGINT(20) UNSIGNED NOT NULL,
+				meta_key VARCHAR(255),
+				meta_value LONGTEXT,
+				PRIMARY KEY (meta_id),
+				KEY ID (ID),
+				KEY meta_key (meta_key)
+			) $charset_collate;";
+		dbDelta( $sql );
+	}
+}
+if ( ! function_exists( 'get_dates_capacity' ) ) {
+	function get_dates_capacity( $date ) {
+		global $wpdb;
+		$capacity = $wpdb->get_var(
+			$wpdb->prepare("
+				SELECT COUNT(*)
+				FROM {$wpdb->prefix}appointments p
+				INNER JOIN {$wpdb->prefix}appointments_meta d 
+					ON p.ID = d.ID 
+					AND d.meta_key = 'be_appointment_booking_date'
+				INNER JOIN {$wpdb->prefix}appointments_meta tt
+					ON p.ID = tt.ID
+					AND tt.meta_key = 'be_appointment_timing_type'
+				WHERE p.status != 'cancelled'
+				  AND d.meta_value = %s
+				  AND tt.meta_value = 'date'
+			", $date)
+		);
+		return $capacity;
+	}
+}
+if ( ! function_exists( 'get_date_rows' ) ) { // return date slot rows.
+	function get_date_rows( $date ) {
+		global $wpdb;
+		$rows = $wpdb->get_results(
+			$wpdb->prepare("
+				SELECT *
+				FROM {$wpdb->prefix}appointments p
+				INNER JOIN {$wpdb->prefix}appointments_meta d 
+					ON p.ID = d.ID 
+					AND d.meta_key = 'be_appointment_booking_date'
+				INNER JOIN {$wpdb->prefix}appointments_meta tt
+					ON p.ID = tt.ID
+					AND tt.meta_key = 'be_appointment_timing_type'
+				WHERE p.status != 'cancelled'
+				  AND d.meta_value = %s
+				  AND tt.meta_value = 'date'
+			", $date)
+		);
+		return $rows;
+	}
+}
+if ( ! function_exists( 'get_time_slots_capacity' ) ) {
+	function get_time_slots_capacity( $year, $month, $date, $start_time, $end_time ) {
+		$dateString = sprintf('%04d-%02d-%02d', $year, $month, $date);
+		global $wpdb;
+// 		$capacity = $wpdb->get_var(
+// 			$wpdb->prepare("
+// 				SELECT COUNT(*)
+// 				FROM {$wpdb->prefix}appointments p
+// 				INNER JOIN {$wpdb->prefix}appointments_meta d 
+// 					ON p.ID = d.ID 
+// 					AND d.meta_key = 'be_appointment_booking_date'
+// 				INNER JOIN {$wpdb->prefix}appointments_meta f 
+// 					ON p.ID = f.ID 
+// 					AND f.meta_key = 'be_appointment_booking_date_slot_from_time'
+// 				INNER JOIN {$wpdb->prefix}appointments_meta t 
+// 					ON p.ID = t.ID 
+// 					AND t.meta_key = 'be_appointment_booking_date_slot_to_time'
+// 				WHERE p.status != 'cancelled'
+// 				  AND d.meta_value = %s
+// 				  AND f.meta_value = %s
+// 				  AND t.meta_value = %s
+// 			", $dateString, $start_time, $end_time)
+// 		);
+		
+		
+		$capacity = $wpdb->get_var(
+			$wpdb->prepare("
+				SELECT COUNT(*)
+				FROM {$wpdb->prefix}appointments p
+				WHERE p.status != 'cancelled'
+
+				AND EXISTS (
+					SELECT 1
+					FROM {$wpdb->prefix}appointments_meta d
+					WHERE d.ID = p.ID
+					AND d.meta_key = 'be_appointment_booking_date'
+					AND d.meta_value = %s
+				)
+
+				AND EXISTS (
+					SELECT 1
+					FROM {$wpdb->prefix}appointments_meta f
+					WHERE f.ID = p.ID
+					AND f.meta_key = 'be_appointment_booking_date_slot_from_time'
+					AND f.meta_value = %s
+				)
+
+				AND EXISTS (
+					SELECT 1
+					FROM {$wpdb->prefix}appointments_meta t
+					WHERE t.ID = p.ID
+					AND t.meta_key = 'be_appointment_booking_date_slot_to_time'
+					AND t.meta_value = %s
+				)
+			",
+			$dateString,
+			$start_time,
+			$end_time
+		));
+		
+		
+		$capacity = !empty($capacity) ? $capacity : 0;
+		return $capacity;
+	}
+}
+if ( ! function_exists( 'get_time_slots_rows' ) ) {
+	function get_time_slots_rows( $date, $start_time, $end_time ) { // return slot rows
+// 		$dateString = sprintf('%04d-%02d-%02d', $year, $month, $date);
+		global $wpdb;
+		$rows = $wpdb->get_results(
+			$wpdb->prepare("
+				SELECT *
+				FROM {$wpdb->prefix}appointments p
+				INNER JOIN {$wpdb->prefix}appointments_meta d 
+					ON p.ID = d.ID 
+					AND d.meta_key = 'be_appointment_booking_date'
+				INNER JOIN {$wpdb->prefix}appointments_meta f 
+					ON p.ID = f.ID 
+					AND f.meta_key = 'be_appointment_booking_date_slot_from_time'
+				INNER JOIN {$wpdb->prefix}appointments_meta t 
+					ON p.ID = t.ID 
+					AND t.meta_key = 'be_appointment_booking_date_slot_to_time'
+				WHERE p.status != 'cancelled'
+				  AND d.meta_value = %s
+				  AND f.meta_value = %s
+				  AND t.meta_value = %s
+			", $date, $start_time, $end_time)
+		);
+		return $rows;
+	}
+}
+if ( ! function_exists( 'be_add_appointment' ) ) {
+	function be_add_appointment( $customer_id ) {
+		$name  = esc_html__( 'guest', 'book-easy' );
+		$email = esc_html__( 'guest', 'book-easy' );
+		if ( ! empty( $customer_id ) ) {
+			$customer = get_user_by( 'id', $customer_id );
+			$name     = $customer->display_name;
+			$email    = $customer->user_email;
+		}
+		global $wpdb;
+		$all_settings = get_option( 'be_general_settings' );
+		$wpdb->insert(
+			"{$wpdb->prefix}appointments",
+			array(
+				'name'    => $name,
+				'email'   => $email,
+				'user_id' => $customer_id,
+				'status'  => $all_settings['be_autocomplete_appointments'] ?? 'pending'
+			),
+			array('%s', '%s')
+		);
+		return $wpdb->insert_id;
+	}
+}
+function be_update_meta( $id, $key, $value ) {
+	global $wpdb;
+	$table = "{$wpdb->prefix}appointments_meta";
+	$exists = $wpdb->get_var( $wpdb->prepare("SELECT meta_id FROM {$table} WHERE ID = %d AND meta_key = %s", $id, $key));
+	if ($exists) {
+		$wpdb->update( $table, array( 'meta_value' => $value ),
+			array( 'ID' => $id, 'meta_key' => $key ),
+			array( '%s' ),
+			array( '%d', '%s' )
+		);
+	} else {
+		$wpdb->insert( $table, array( 'ID' => $id, 'meta_key' => $key, 'meta_value' => $value ), array( '%d', '%s', '%s' ) );
+	}
+}
+if ( ! function_exists( 'be_delete_appointment_record' ) ) {
+	function be_delete_appointment_record( $id ) {
+		global $wpdb;
+		$deleted = $wpdb->delete("{$wpdb->prefix}appointments", ['ID' => $id]);
+		if ($deleted !== false ) {
+			$wpdb->delete( "{$wpdb->prefix}appointments_meta", array('ID' => $id ) );
+			return true;;
+		}
+		return false;
+	}
+}
+if ( ! function_exists( 'be_get_single_appointment' ) ) {
+	function be_get_single_appointment( $id ) {
+		global $wpdb;
+		return $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wpdb->prefix}appointments WHERE ID = %d", $id), ARRAY_A );
+	}
+}
+if ( ! function_exists( 'be_count_appointments' ) ) {
+	function be_count_appointments( $user_id, $status ) {
+		global $wpdb;
+		return $wpdb->get_var( $wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}appointments WHERE status = %s AND user_id = %d", $status, $user_id));
+	}
+}
+function update_all_rows_with_link($appointment_ids, $meeting_link) {
+    global $wpdb;
+    if ( empty( $appointment_ids ) ) return;
+    foreach ($appointment_ids as $id) {
+        $exists = $wpdb->get_var($wpdb->prepare("
+            SELECT meta_id FROM {$wpdb->prefix}appointments_meta
+            WHERE ID = %d AND meta_key = 'be_meeting_link'
+        ", $id));
+        if ($exists) {
+            $wpdb->update(
+                $meta_table,
+                array( 'meta_value' => $meeting_link ),
+                array( 'meta_id' => $exists )
+            );
+        }
+    }
+}

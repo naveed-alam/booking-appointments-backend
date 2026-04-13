@@ -26,6 +26,11 @@ $reminder1         = $meta['be_reminder_24_sent'] ?? '';
 $reminder2         = $meta['be_reminder_1_sent'] ?? '';
 $timezone         = $meta['be_appointment_booking_timezone'] ?? '';
 $date             = $meta['be_appointment_booking_date'] ?? '';
+
+$payment_order_id             = $meta['payment_order_id'] ?? '';
+$payment_status             = $meta['payment_status'] ?? '';
+	$payment_method             = $meta['payment_method'] ?? '';
+
 $services         = get_posts( array( 'post_type' => 'be_services', 'post_status' => 'publish', 'posts_per_page' => -1 ) );
 $providers        = get_posts( array( 'post_type' => 'be_providers', 'post_status' => 'publish', 'posts_per_page' => -1 ) );
 $all_settings              = get_option('be_general_settings');
@@ -50,7 +55,6 @@ $roles                     = ( array ) $user->roles;
 						: esc_html__('No Reminder sent.', 'book-easy'); ?>
 				</td>
 			</tr>
-
 			<tr>
 				<th><?php esc_html_e('Reminder 2', 'book-easy'); ?></th>
 				<td>
@@ -59,6 +63,19 @@ $roles                     = ( array ) $user->roles;
 						: esc_html__('No Reminder sent.', 'book-easy'); ?>
 				</td>
 			</tr>
+			<tr>
+				<th><?php esc_html_e('Payment Method', 'book-easy'); ?></th>
+				<td><?php echo esc_html( $payment_method); ?></td>
+			</tr>
+			<tr>
+				<th><?php esc_html_e('Payment Status', 'book-easy'); ?></th>
+				<td><?php echo esc_html( $payment_status ); ?></td>
+			</tr>
+			<tr>
+				<th><?php esc_html_e('Payment Order ID', 'book-easy'); ?></th>
+				<td><?php echo esc_html( $payment_order_id ); ?></td>
+			</tr>
+
 			<tr>
 				<th><?php esc_html_e('Name', 'book-easy'); ?></th>
 				<td><input type="text" name="be_name" class="regular-text" step="any" value="<?php echo esc_attr( $name ); ?>" /></td>
@@ -170,7 +187,7 @@ $roles                     = ( array ) $user->roles;
 				?>
 				<tr>
 					<th><?php echo esc_html( $label ); ?></th>
-					<td><?php printf( '%s', $value ); ?></td>
+					<td><?php printf( '%s', is_array( $value ) ? implode( ',', $value) : $value ); ?></td>
 				</tr>
 				<?php } else if ( $type === 'checkbox' ) { ?>
 				<tr>
@@ -188,6 +205,9 @@ $roles                     = ( array ) $user->roles;
 				</tr>
 				<?php
 				} else if ( $type === 'file' ) {
+					if ( empty( $value ) ) {
+						continue;
+					}
 					$atachment = wp_get_attachment_url( $value );
 					?>
 					<tr>

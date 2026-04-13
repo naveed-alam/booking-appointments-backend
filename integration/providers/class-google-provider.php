@@ -81,8 +81,8 @@ class GoogleProvider implements MeetingProvider {
 		);
 		$data = json_decode(wp_remote_retrieve_body($response), true);
 		$link = $data['hangoutLink'] ?? false;
-		if (!$link) {
-			return new WP_Error('meeting_failed', 'Could not create Google Meet', array('status' => 500));
+		if ( ! $link ) {
+			return false;
 		}
 		return $link;
     }

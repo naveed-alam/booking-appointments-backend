@@ -49,7 +49,14 @@ if ( !class_exists('BE_Booking_Admin') ) {
 			register_setting( 'be_client_email_settings', 'be_all_email_settings' );
 			register_setting( 'be_google_settings', 'be_google_client_id' );
 			register_setting( 'be_google_settings', 'be_google_secret_id' );
+			register_setting( 'be_payment_settings', 'be_payment_settings', array( 'sanitize_callback' => array(__CLASS__, 'be_merge_payment_settings') ) );
         }
+		public static function be_merge_payment_settings($new) {
+			$old = get_option('be_payment_settings', array());
+			// merge recursively
+			$merged = array_replace_recursive($old, $new);
+			return $merged;
+		}
 	}
 	new BE_Booking_Admin();
 }

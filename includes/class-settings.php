@@ -8,8 +8,9 @@ if( ! class_exists('BE_Booking_Settings') ) {
 				'general-settings'     => esc_html__('General Settings', 'book-easy'),
 				'labels-settings'      => esc_html__('Labels', 'book-easy'),
 				'display-settings'     => esc_html__('Display Settings', 'book-easy'),
-				'notification-settings' => esc_html__('Notification Settings', 'book-easy'),
-				'integrations'         => esc_html__('Integrations', 'book-easy'),
+				'app-integrations' => esc_html__('App Integrations', 'book-easy'),
+				'payment-integrations' => esc_html__('Payment Integrations', 'book-easy'),
+				'notification-settings'         => esc_html__('Notification Settings', 'book-easy'),
 				'quick-help'           => esc_html__('Quick Help', 'book-easy'),
 	        );
 	        self::be_init_tabs( apply_filters('be_general_settings', $tabs) );
@@ -22,12 +23,18 @@ if( ! class_exists('BE_Booking_Settings') ) {
 					'notifications'   => esc_html__( 'Notification Settings', 'book-easy' ),
 					'email-template' => esc_html__( 'Email Template', 'book-easy' )
 				),
-				'integrations' => array(
+				'app-integrations' => array(
 					'google'   => esc_html__( 'Google', 'book-easy' ),
 					'zoom' => esc_html__( 'Zoom', 'book-easy' ),
-					'microsoft' => esc_html__( 'Microsoft', 'book-easy' ),
+					'microsoft' => esc_html__( 'Microsoft', 'book-easy' )
+				),
+				'payment-integrations' => array(
 					'paypal' => esc_html__( 'Paypal', 'book-easy' ),
-					'stripe' => esc_html__( 'Stripe', 'book-easy' )
+					'stripe' => esc_html__( 'Stripe', 'book-easy' ),
+					'bank' => esc_html__( 'Bank Transfer', 'book-easy' ),
+					'cash' => esc_html__( 'Cash on Arrival', 'book-easy' ),
+					'jazzcash' => esc_html__( 'Jazz Cash', 'book-easy' ),
+					'easypaisa' => esc_html__( 'Easy Paisa', 'book-easy' ),
 				),
 			);
 			if ( empty( $sub_tabs[$parent_tab] ) ) {
@@ -86,7 +93,7 @@ if( ! class_exists('BE_Booking_Settings') ) {
 							break;
 					}
 					break;
-				case 'integrations':
+				case 'app-integrations':
 					switch ( $current_section ) {
 						case 'google':
 							self::be_google_integration();
@@ -99,6 +106,33 @@ if( ! class_exists('BE_Booking_Settings') ) {
 							break;
 						default:
 							self::be_google_integration();
+							break;
+					}
+					break;
+				case 'payment-integrations':
+					settings_fields('be_payment_settings');
+					do_settings_sections('be_payment_settings');
+					switch ( $current_section ) {
+						case 'paypal':
+							self::be_paypal_integration();
+							break;
+						case 'stripe':
+							self::be_stripe_integration();
+							break;
+						case 'bank':
+							self::be_bank_integration();
+							break;
+						case 'cash':
+							self::be_cash_integration();
+							break;
+						case 'jazzcash':
+							self::be_jazzcash_integration();
+							break;
+						case 'easypaisa':
+							self::be_easypaisa_integration();
+							break;
+						default:
+							self::be_paypal_integration();
 							break;
 					}
 					break;
@@ -157,7 +191,7 @@ if( ! class_exists('BE_Booking_Settings') ) {
 					<th><label for="be_currency_symbol"><?php esc_html_e('Set Currency Symbol', 'book-easy'); ?></label></th>
 					<td><select name="be_general_settings[be_currency_symbol]" class="regular-text" id="be_currency_symbol">
 						<?php foreach ( be_currencies() as $key => $currency ) {
-							printf( '<option value="%s" %s>%s</option>', esc_attr($currency['currency_symbol']), selected( $currency['currency_symbol'], $value ), esc_html( $currency['currency_name'] ) );
+							printf( '<option value="%s" %s>%s</option>', esc_attr( $key ), selected( $key, $value, false ), esc_html( $currency['name'] ) );
 						} ?>
 						</select>
 					</td>
@@ -765,7 +799,7 @@ if( ! class_exists('BE_Booking_Settings') ) {
 			<?php
 		}
 		public static function be_zoom_integration() {
-			$user_id        = get_current_user_id();
+			$user_id = get_current_user_id();
 			?>
 			<h3><?php esc_html_e('Zoom Settings', 'book-easy'); ?></h3>
 			<table class="form-table">
@@ -790,11 +824,310 @@ if( ! class_exists('BE_Booking_Settings') ) {
 			</table>
 			<?php
 		}
+		public static function be_paypal_integration() {
+			$settings        = get_option( 'be_payment_settings' );
+			$paypal_settings = $settings['paypal'] ?? array();
+			?>
+			<h3><?php esc_html_e('Paypal Settings', 'book-easy'); ?></h3>
+			<table class="form-table">
+				<tr>
+					<?php $value = $paypal_settings['enable'] ?? ''; ?>
+					<th><label for="be_paypal_enable"><?php esc_html_e( 'Enable', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[paypal][enable]" id="be_paypal_enable" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $paypal_settings['title'] ?? ''; ?>
+					<th><label for="be_paypal_title"><?php esc_html_e( 'Title', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[paypal][title]" id="be_paypal_title" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $paypal_settings['client_id'] ?? ''; ?>
+					<th><label for="be_paypal_client_id"><?php esc_html_e( 'Client ID', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[paypal][client_id]" id="be_paypal_client_id" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $paypal_settings['secret_id'] ?? ''; ?>
+					<th><label for="be_paypal_client_secret_id"><?php esc_html_e( 'Client Secret', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="password" name="be_payment_settings[paypal][secret_id]" id="be_paypal_client_secret_id" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $paypal_settings['mode'] ?? ''; ?>
+					<th><label for="be_paypal_mode"><?php esc_html_e( 'Mode', 'book-easy' ); ?></label></th>
+					<td>
+						<select name="be_payment_settings[paypal][mode]" id="be_paypal_mode" class="regular-text">
+							<option value="sandbox" <?php selected( 'sandbox', $value ); ?>><?php esc_html_e( 'Sandbox', 'book-easy' ); ?></option>
+							<option value="live" <?php selected( 'live', $value ); ?>><?php esc_html_e( 'Live', 'book-easy' ); ?></option>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $paypal_settings['recommended'] ?? ''; ?>
+					<th><label for="be_paypal_recommended"><?php esc_html_e( 'is Recommended?', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[paypal][recommended]" id="be_paypal_recommended" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+			</table>
+			<?php
+		}
+		public static function be_stripe_integration() {
+			$settings        = get_option( 'be_payment_settings' );
+			$stripe_settings = $settings['stripe'] ?? array();
+			?>
+			<h3><?php esc_html_e('Stripe Settings', 'book-easy'); ?></h3>
+			<table class="form-table">
+				<tr>
+					<?php $value = $stripe_settings['enable'] ?? ''; ?>
+					<th><label for="be_stripe_enable"><?php esc_html_e( 'Enable', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[stripe][enable]" id="be_stripe_enable" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $stripe_settings['title'] ?? ''; ?>
+					<th><label for="be_stripe_title"><?php esc_html_e( 'Title', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[stripe][title]" id="be_stripe_title" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $stripe_settings['secret_key'] ?? ''; ?>
+					<th><label for="be_stripe_secret_key"><?php esc_html_e( 'Secret Key', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="password" name="be_payment_settings[stripe][secret_key]" id="be_stripe_secret_key" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $stripe_settings['publishable_key'] ?? ''; ?>
+					<th><label for="be_stripe_publishable_key"><?php esc_html_e( 'Publishable Key', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="password" name="be_payment_settings[stripe][publishable_key]" id="be_stripe_publishable_key" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $stripe_settings['recommended'] ?? ''; ?>
+					<th><label for="be_stripe_recommended"><?php esc_html_e( 'is Recommended?', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[stripe][recommended]" id="be_stripe_recommended" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+			</table>
+			<?php
+		}
+		public static function be_bank_integration() {
+			$settings      = get_option( 'be_payment_settings' );
+			$bank_settings = $settings['bank'] ?? array();
+			?>
+			<h3><?php esc_html_e('Bank Transfer', 'book-easy'); ?></h3>
+			<table class="form-table">
+				<tr>
+					<?php $value = $bank_settings['enable'] ?? ''; ?>
+					<th><label for="be_bank_payment_enable"><?php esc_html_e( 'Enable', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[bank][enable]" id="be_bank_payment_enable" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $bank_settings['title'] ?? ''; ?>
+					<th><label for="be_bank_payment_title"><?php esc_html_e( 'Title', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[bank][title]" id="be_bank_payment_title" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $bank_settings['instructions'] ?? ''; ?>
+					<th><label for="be_bank_payment_instructions"><?php esc_html_e( 'Instructions', 'book-easy' ); ?></label></th>
+					<td>
+						<textarea name="be_payment_settings[bank][instructions]" id="be_bank_payment_instructions" class="regular-text"><?php echo esc_html($value); ?></textarea>
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $bank_settings['name'] ?? ''; ?>
+					<th><label for="be_bank_payment_name"><?php esc_html_e( 'Bank Name', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[bank][name]" id="be_bank_payment_name" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $bank_settings['account_number'] ?? ''; ?>
+					<th><label for="be_bank_payment_account_number"><?php esc_html_e( 'Account Number', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="number" name="be_payment_settings[bank][account_number]" id="be_bank_payment_account_number" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $bank_settings['iban'] ?? ''; ?>
+					<th><label for="be_bank_payment_iban"><?php esc_html_e( 'IBAN', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[bank][iban]" id="be_bank_payment_iban" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $bank_settings['swift'] ?? ''; ?>
+					<th><label for="be_bank_payment_swift"><?php esc_html_e( 'SWIFT', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[bank][swift]" id="be_bank_payment_swift" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $bank_settings['country'] ?? ''; ?>
+					<th><label for="be_bank_payment_country"><?php esc_html_e( 'Country', 'book-easy' ); ?></label></th>
+					<td>
+						<select name="be_payment_settings[bank][country]" id="be_bank_payment_country" class="regular-text">
+							<?php foreach( be_get_countries() as $key => $country ) { ?>
+								<option value="<?php echo esc_attr( $key ) ?>" <?php selected( $key, $value ) ?>><?php echo esc_html( $country ); ?></option>
+							<?php } ?>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $bank_settings['recommended'] ?? ''; ?>
+					<th><label for="be_bank_recommended"><?php esc_html_e( 'is Recommended?', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[bank][recommended]" id="be_bank_recommended" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+			</table>
+			<?php
+		}
+		public static function be_cash_integration() {
+			$settings      = get_option( 'be_payment_settings' );
+			$cash_settings = $settings['cash'] ?? array();
+			?>
+			<h3><?php esc_html_e('Cash Payment', 'book-easy'); ?></h3>
+			<table class="form-table">
+				<tr>
+					<?php $value = $cash_settings['enable'] ?? ''; ?>
+					<th><label for="be_cash_payment_enable"><?php esc_html_e( 'Enable', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[cash][enable]" id="be_cash_payment_enable" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $cash_settings['title'] ?? ''; ?>
+					<th><label for="be_cash_payment_title"><?php esc_html_e( 'Title', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[cash][title]" id="be_cash_payment_title" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $cash_settings['instructions'] ?? ''; ?>
+					<th><label for="be_cash_payment_instructions"><?php esc_html_e( 'Instructions', 'book-easy' ); ?></label></th>
+					<td>
+						<textarea name="be_payment_settings[cash][instructions]" id="be_cash_payment_instructions" class="regular-text"><?php echo esc_html($value); ?></textarea>
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $cash_settings['recommended'] ?? ''; ?>
+					<th><label for="be_cash_recommended"><?php esc_html_e( 'is Recommended?', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[cash][recommended]" id="be_cash_recommended" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+			</table>
+			<?php
+		}
+		public static function be_jazzcash_integration() {
+			$settings          = get_option( 'be_payment_settings' );
+			$jazzcash_settings = $settings['jazzcash'] ?? array();
+			?>
+			<h3><?php esc_html_e('Jazz Cash', 'book-easy'); ?></h3>
+			<table class="form-table">
+				<tr>
+					<?php $value = $jazzcash_settings['enable'] ?? ''; ?>
+					<th><label for="be_jazzcash_enable"><?php esc_html_e( 'Enable', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[jazzcash][enable]" id="be_jazzcash_enable" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $jazzcash_settings['title'] ?? ''; ?>
+					<th><label for="be_jazzcash_title"><?php esc_html_e( 'Title', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[jazzcash][title]" id="be_jazzcash_title" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $jazzcash_settings['account_number'] ?? ''; ?>
+					<th><label for="be_jazzcash_account_number"><?php esc_html_e( 'Account Number', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="number" name="be_payment_settings[jazzcash][account_number]" id="be_jazzcash_account_number" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $jazzcash_settings['instructions'] ?? ''; ?>
+					<th><label for="be_jazzcash_instructions"><?php esc_html_e( 'Instructions', 'book-easy' ); ?></label></th>
+					<td>
+						<textarea name="be_payment_settings[jazzcash][instructions]" id="be_jazzcash_instructions" class="regular-text"><?php echo esc_html($value); ?></textarea>
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $jazzcash_settings['recommended'] ?? ''; ?>
+					<th><label for="be_jazzcash_recommended"><?php esc_html_e( 'is Recommended?', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[jazzcash][recommended]" id="be_jazzcash_recommended" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+			</table>
+			<?php
+		}
+		public static function be_easypaisa_integration() {
+			$settings           = get_option( 'be_payment_settings' );
+			$easypaisa_settings = $settings['easypaisa'] ?? array();
+			?>
+			<h3><?php esc_html_e('Easy Paisa', 'book-easy'); ?></h3>
+			<table class="form-table">
+				<tr>
+					<?php $value = $easypaisa_settings['enable'] ?? ''; ?>
+					<th><label for="be_easypaisa_enable"><?php esc_html_e( 'Enable', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[easypaisa][enable]" id="be_easypaisa_enable" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $easypaisa_settings['title'] ?? ''; ?>
+					<th><label for="be_easypaisa_title"><?php esc_html_e( 'Title', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[easypaisa][title]" id="be_easypaisa_title" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $easypaisa_settings['account_number'] ?? ''; ?>
+					<th><label for="be_easypaisa_account_number"><?php esc_html_e( 'Account Number', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="number" name="be_payment_settings[easypaisa][account_number]" id="be_easypaisa_account_number" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $easypaisa_settings['instructions'] ?? ''; ?>
+					<th><label for="be_easypaisa_instructions"><?php esc_html_e( 'Instructions', 'book-easy' ); ?></label></th>
+					<td>
+						<textarea name="be_payment_settings[easypaisa][instructions]" id="be_easypaisa_instructions" class="regular-text"><?php echo esc_html($value); ?></textarea>
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $easypaisa_settings['recommended'] ?? ''; ?>
+					<th><label for="be_easypaisa_recommended"><?php esc_html_e( 'is Recommended?', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="checkbox" name="be_payment_settings[easypaisa][recommended]" id="be_easypaisa_recommended" value="yes" <?php checked( 'yes', $value ); ?> />
+					</td>
+				</tr>
+			</table>
+			<?php
+		}
 		public static function be_email_template() { 
 			settings_fields('be_email_display_settings');
 			do_settings_sections('be_email_display_settings');
 			$settings = get_option('be_email_display_all_settings');
-				?>
+			?>
 				<h3><?php esc_html_e('Email Settings', 'book-easy'); ?></h3>
 				<table class="form-table">
 					<tr>

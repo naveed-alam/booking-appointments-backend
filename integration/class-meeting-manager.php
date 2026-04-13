@@ -59,7 +59,6 @@ class MeetingManager {
                 return false;
         }
     }
-
     public static function create_meeting($type, $data) {
         $provider = self::get_provider($type);
         if (!$provider) return false;

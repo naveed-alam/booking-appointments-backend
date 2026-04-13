@@ -107,11 +107,18 @@ if ( !class_exists('WPB_Enqueue_Scripts') ) {
                 $dec = ! empty($booking_all_labels['be_short_dec_label']) ? $booking_all_labels['be_short_dec_label'] : 'Dec';
             }
             $monthlabels = array( $jan, $feb, $mar, $apr, $may, $jun, $jul, $aug, $sep, $oct, $nov, $dec );
-            $settings = array('weeklabels' => $weekLabels, 'monthlabels' => $monthlabels, 'otherlabels' => $labels, 'general_settings' => $general_settings);
-    		wp_localize_script('frontend-script', 'booking_frontend', array(
-    			'ajaxurl'  => admin_url('admin-ajax.php'),
-    			'nonce'    => wp_create_nonce('booking_nonce'),
-    			'settings' => $settings
+            $settings = array(
+				'weeklabels'       => $weekLabels,
+				'monthlabels'      => $monthlabels,
+				'otherlabels'      => $labels,
+				'general_settings' => $general_settings,
+				'payment_settings' => get_option( ' be_payment_settings' )
+			);
+    		wp_localize_script('frontend-script', 'booking_frontend',
+				array(
+					'ajaxurl'  => admin_url('admin-ajax.php'),
+					'nonce'    => wp_create_nonce('booking_nonce'),
+					'settings' => $settings
     			)
 		    );
 		}

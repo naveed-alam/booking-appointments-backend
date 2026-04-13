@@ -62,14 +62,14 @@ class BE_Cron {
             if ($diff <= 86400 && $diff > 82800) {
 				if ( empty( $meta['be_reminder_24_sent'] ) ) {
 					be_appointment_notifications('reminder', $appt->ID);
-					be_update_meta( "{$wpdb->prefix}appointments_meta", $appt->ID, 'be_reminder_24_sent', 1 );
+					be_update_meta( $appt->ID, 'be_reminder_24_sent', 1 );
 				}
             }
             // 🔥 1 hour reminder
             if ($diff <= 3600 && $diff > 3300) {
 				if ( empty( $meta['be_reminder_1_sent'] ) ) {
                     be_appointment_notifications('reminder', $appt->ID);
-					be_update_meta( "{$wpdb->prefix}appointments_meta", $appt->ID, 'be_reminder_1_sent', 1 );
+					be_update_meta( $appt->ID, 'be_reminder_1_sent', 1 );
                 }
             }
         }

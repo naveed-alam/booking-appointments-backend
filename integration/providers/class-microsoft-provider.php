@@ -1,3 +1,4 @@
+<?php
 class MicrosoftProvider implements MeetingProvider {
     public function connect_url() { return ''; }
     public function handle_callback($code) {}
