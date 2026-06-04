@@ -47,12 +47,33 @@ if ( !class_exists('BE_Booking_Admin') ) {
 			register_setting( 'be_display_settings', 'be_all_display_settings' );
 			register_setting( 'be_email_display_settings', 'be_email_display_all_settings' );
 			register_setting( 'be_client_email_settings', 'be_all_email_settings' );
+			register_setting( 'be_integration_settings', 'be_settings_integration_provider' );
 			register_setting( 'be_google_settings', 'be_google_client_id' );
 			register_setting( 'be_google_settings', 'be_google_secret_id' );
+			register_setting( 'be_zoom_settings', 'be_zoom_client_id' );
+			register_setting( 'be_zoom_settings', 'be_zoom_secret_id' );
 			register_setting( 'be_payment_settings', 'be_payment_settings', array( 'sanitize_callback' => array(__CLASS__, 'be_merge_payment_settings') ) );
         }
 		public static function be_merge_payment_settings($new) {
-			$old = get_option('be_payment_settings', array());
+			$old = get_option('be_payment_settings');
+			$old = ! empty( $old ) ? $old : array();
+// 			$new['paypal']['enable'] = isset($new['paypal']['enable']) ? 'yes' : '';
+// 			$new['paypal']['recommended'] = isset($new['paypal']['recommended']) ? 'yes' : '';
+			
+// 			$new['stripe']['enable'] = isset($new['stripe']['enable']) ? 'yes' : '';
+// 			$new['stripe']['recommended'] = isset($new['stripe']['recommended']) ? 'yes' : '';
+			
+// 			$new['bank']['enable'] = isset($new['bank']['enable']) ? 'yes' : '';
+// 			$new['bank']['recommended'] = isset($new['bank']['recommended']) ? 'yes' : '';
+			
+// 			$new['cash']['enable'] = isset($new['cash']['enable']) ? 'yes' : '';
+// 			$new['cash']['recommended'] = isset($new['cash']['recommended']) ? 'yes' : '';
+			
+// 			$new['easypaisa']['enable'] = isset($new['easypaisa']['enable']) ? 'yes' : '';
+// 			$new['easypaisa']['recommended'] = isset($new['easypaisa']['recommended']) ? 'yes' : '';
+			
+// 			$new['jazzcash']['enable'] = isset($new['jazzcash']['enable']) ? 'yes' : '';
+// 			$new['jazzcash']['recommended'] = isset($new['jazzcash']['recommended']) ? 'yes' : '';
 			// merge recursively
 			$merged = array_replace_recursive($old, $new);
 			return $merged;

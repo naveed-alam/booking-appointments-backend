@@ -238,7 +238,10 @@ if ( ! function_exists( 'be_handle_date_meeting_link' ) ) {
 		$service_id = $data['service_id'] ?? '';
 		$max_booking = get_post_meta( $service_id, 'be_interval_max_capacity', true );
 		$max_booking = ! empty( $max_booking ) ? $max_booking : 1;
-		$provider = $data['meeting_provider'];
+		$meeting_provider = get_option( 'be_settings_integration_provider' );
+		$meeting_provider = $meeting_provider ?? 'google';
+		$provider = \WPB_BOOKING\MeetingManager::get_provider( $meeting_provider );
+// 		$provider = $data['meeting_provider'];
 // 		for one-on-one meeting
 		if ( $max_booking === 1 ) {
 			return $provider->create_meeting( $data );
@@ -269,7 +272,9 @@ if ( ! function_exists( 'be_handle_time_slots_meeting_link' ) ) {
 	function be_handle_time_slots_meeting_link( $data ) {
 		$max_booking = $data['max_booking'];
 		$max_booking = ! empty( $max_booking ) ? $max_booking : 1;
-		$provider = $data['meeting_provider'];
+		$meeting_provider = get_option( 'be_settings_integration_provider' );
+		$meeting_provider = $meeting_provider ?? 'google';
+		$provider = \WPB_BOOKING\MeetingManager::get_provider($meeting_provider);
 // 		for one-on-one meeting
 		if ( $max_booking === 1 ) {
 			return $provider->create_meeting( $data );

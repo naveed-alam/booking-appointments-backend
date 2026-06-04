@@ -76,6 +76,11 @@ class BE_Appointments extends WP_List_Table {
 		$id = $item['ID'] ?? '';
         return sprintf('<input type="checkbox" name="be_choose_appointment[%s]" class="be-choose-appointment" value="%s" />', $id, $id );
     }
+	public function column_provider( $item ) {
+		$meta     = be_appointment_meta_query( $item['ID'] );
+		$provider = $meta['be_appointment_meeting_provider'] ?? '';
+        return $provider;
+    }
     public function get_columns() {
         $columns = array(
             'select' => '<input type="checkbox" class="be-bulk-select-appointments">',
@@ -83,6 +88,7 @@ class BE_Appointments extends WP_List_Table {
             'email'  => esc_html__( 'Email', 'book-easy' ),
 			'status' => esc_html__( 'Status', 'book-easy' ),
 			'type'   => esc_html__( 'Type', 'book-easy' ),
+			'provider'   => esc_html__( 'Provider', 'book-easy' ),
             'date'   => esc_html__( 'Date', 'book-easy' ),
         );
         return $columns;

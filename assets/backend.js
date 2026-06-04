@@ -285,7 +285,6 @@
 		});
 		jQuery(document).on('click', '.be-disconnect-google', function() {
 			let obj = jQuery(this);
-			let id = jQuery(this).attr('data-appointment_id');
 			let data = {
 				action : 'be_disconnect_google',
 				nonce  : booking_script.ajax_nonce
@@ -293,6 +292,16 @@
 			jQuery.post(booking_script.ajaxurl, data, function( resp ) {
 				location.reload();
 			});
-		})
+		});
+		jQuery(document).on('click', '.be-disconnect-zoom', function() {
+			let obj = jQuery(this);
+			let data = {
+				action : 'be_disconnect_zoom',
+				nonce  : booking_script.ajax_nonce
+			};
+			jQuery.post(booking_script.ajaxurl, data, function( resp ) {
+				location.reload();
+			});
+		});
     });
 })(jQuery);

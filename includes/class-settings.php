@@ -1,4 +1,5 @@
 <?php
+namespace WPB_BOOKING;
 defined( 'ABSPATH' ) || exit;
 if( ! class_exists('BE_Booking_Settings') ) {
 	class BE_Booking_Settings {
@@ -8,10 +9,10 @@ if( ! class_exists('BE_Booking_Settings') ) {
 				'general-settings'     => esc_html__('General Settings', 'book-easy'),
 				'labels-settings'      => esc_html__('Labels', 'book-easy'),
 				'display-settings'     => esc_html__('Display Settings', 'book-easy'),
-				'app-integrations' => esc_html__('App Integrations', 'book-easy'),
-				'payment-integrations' => esc_html__('Payment Integrations', 'book-easy'),
-				'notification-settings'         => esc_html__('Notification Settings', 'book-easy'),
-				'quick-help'           => esc_html__('Quick Help', 'book-easy'),
+				'app-integrations'      => esc_html__('App Integrations', 'book-easy'),
+				'payment-integrations'  => esc_html__('Payment Integrations', 'book-easy'),
+				'notification-settings' => esc_html__('Notification Settings', 'book-easy'),
+				'quick-help'            => esc_html__('Quick Help', 'book-easy'),
 	        );
 	        self::be_init_tabs( apply_filters('be_general_settings', $tabs) );
 			self::be_render_sub_tabs( $current );
@@ -24,8 +25,9 @@ if( ! class_exists('BE_Booking_Settings') ) {
 					'email-template' => esc_html__( 'Email Template', 'book-easy' )
 				),
 				'app-integrations' => array(
-					'google'   => esc_html__( 'Google', 'book-easy' ),
-					'zoom' => esc_html__( 'Zoom', 'book-easy' ),
+					'settings'  => esc_html__( 'Settings', 'book-easy' ),
+					'google'    => esc_html__( 'Google', 'book-easy' ),
+					'zoom'      => esc_html__( 'Zoom', 'book-easy' ),
 					'microsoft' => esc_html__( 'Microsoft', 'book-easy' )
 				),
 				'payment-integrations' => array(
@@ -105,7 +107,7 @@ if( ! class_exists('BE_Booking_Settings') ) {
 							self::be_microsoft_integration();
 							break;
 						default:
-							self::be_google_integration();
+							self::be_settings_integration();
 							break;
 					}
 					break;
@@ -754,12 +756,31 @@ if( ! class_exists('BE_Booking_Settings') ) {
 			</table>
 			<?php
         }
+		public static function be_settings_integration() {
+			settings_fields('be_integration_settings');
+			do_settings_sections('be_integration_settings');
+			?>
+			<h3><?php esc_html_e('Settings', 'book-easy'); ?></h3>
+			<table class="form-table">
+				<tr>
+					<?php $value = get_option( 'be_settings_integration_provider' ); ?>
+					<th><label for="be_settings_integration_provider"><?php esc_html_e( 'Choose Provider', 'book-easy' ); ?></label></th>
+					<td>
+						<select name="be_settings_integration_provider" id="be_settings_integration_provider" class="regular-text">
+							<option value="google" <?php selected( 'google', $value ); ?>><?php esc_html_e( 'Google', 'book-easy' ); ?></option>
+							<option value="zoom" <?php selected( 'zoom', $value ); ?>><?php esc_html_e( 'Zoom', 'book-easy' ); ?></option>
+						</select>
+					</td>
+				</tr>
+			</table>
+			<?php
+		}
 		public static function be_google_integration() {
 			settings_fields('be_google_settings');
 			do_settings_sections('be_google_settings');
 			$connectedEmail = get_option("be_google_user_email");
-			$manager        = new MeetingManager();
-			$provider       = $manager->get_provider( 'google' );
+// 			$manager        = new MeetingManager();
+			$provider       = MeetingManager::get_provider( 'google' );
 			$auth_url       = $provider->connect_url();
 			$google_connected = $provider->is_connected();
 			?>
@@ -799,13 +820,39 @@ if( ! class_exists('BE_Booking_Settings') ) {
 			<?php
 		}
 		public static function be_zoom_integration() {
-			$user_id = get_current_user_id();
+			settings_fields('be_zoom_settings');
+			do_settings_sections('be_zoom_settings');
+			$connectedEmail = get_option("be_zoom_user_email");
+			$provider       = MeetingManager::get_provider( 'zoom' );
+// 			$test = $provider->create_meeting(array('from' => '10:00', 'to' => '12:00', 'date' => '12-05-2026'));
+			$auth_url       = $provider->connect_url();
+			$connected = $provider->is_connected();
 			?>
 			<h3><?php esc_html_e('Zoom Settings', 'book-easy'); ?></h3>
 			<table class="form-table">
 				<tr>
-					<th><?php esc_html_e('Connect Google', 'book-easy'); ?></th>
+					<?php $value = get_option( 'be_zoom_client_id' ); ?>
+					<th><label for="be_zoom_client_id"><?php esc_html_e( 'Client ID', 'book-easy' ); ?></label></th>
 					<td>
+						<input type="text" name="be_zoom_client_id" id="be_zoom_client_id" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = get_option( 'be_zoom_secret_id' ); ?>
+					<th><label for="be_zoom_secret_id"><?php esc_html_e( 'Client Secret', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="password" name="be_zoom_secret_id" id="be_zoom_secret_id" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<th><?php esc_html_e('Connect Zoom', 'book-easy'); ?></th>
+					<td>
+						<?php if ( empty( $connected ) ) { ?>
+						<a class="button button-primary" href="<?php echo esc_url($auth_url); ?>" target="_blank"><?php esc_html_e( 'Connect Zoom', 'book-easy' ); ?></a>
+						<?php } else { ?>
+						<span style="color:green;" class="button"><?php esc_html_e( 'Connected', 'book-easy' ); ?></span>
+						<span class="button be-disconnect-zoom"><span class="dashicons dashicons-no"></span></span>
+						<?php } ?>
 					</td>
 				</tr>
 			</table>
@@ -859,6 +906,13 @@ if( ! class_exists('BE_Booking_Settings') ) {
 					</td>
 				</tr>
 				<tr>
+					<?php $value = $paypal_settings['instructions'] ?? ''; ?>
+					<th><label for="be_cpaypal_instructions"><?php esc_html_e( 'Instructions', 'book-easy' ); ?></label></th>
+					<td>
+						<textarea name="be_payment_settings[paypal][instructions]" id="be_paypal_instructions" class="regular-text"><?php echo esc_html($value); ?></textarea>
+					</td>
+				</tr>
+				<tr>
 					<?php $value = $paypal_settings['mode'] ?? ''; ?>
 					<th><label for="be_paypal_mode"><?php esc_html_e( 'Mode', 'book-easy' ); ?></label></th>
 					<td>
@@ -909,7 +963,14 @@ if( ! class_exists('BE_Booking_Settings') ) {
 					<?php $value = $stripe_settings['publishable_key'] ?? ''; ?>
 					<th><label for="be_stripe_publishable_key"><?php esc_html_e( 'Publishable Key', 'book-easy' ); ?></label></th>
 					<td>
-						<input type="password" name="be_payment_settings[stripe][publishable_key]" id="be_stripe_publishable_key" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+						<input type="text" name="be_payment_settings[stripe][publishable_key]" id="be_stripe_publishable_key" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $stripe_settings['instructions'] ?? ''; ?>
+					<th><label for="be_stripe_instructions"><?php esc_html_e( 'Instructions', 'book-easy' ); ?></label></th>
+					<td>
+						<textarea name="be_payment_settings[stripe][instructions]" id="be_stripe_instructions" class="regular-text"><?php echo esc_html($value); ?></textarea>
 					</td>
 				</tr>
 				<tr>

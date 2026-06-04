@@ -65,12 +65,12 @@ p.be_table_label{
     height: 26px;
 	line-height: 26px;
 }
-.be-disconnect-google{
+.be-disconnect-google, .be-disconnect-zoom{
 	background:#dc3545 !important;
 	color:#fff !important;
 	border:none !important;
 }
-.be-disconnect-google span{
+.be-disconnect-google span, .be-disconnect-zoom span{
 	line-height:1.5;
 }
 /*form css*/

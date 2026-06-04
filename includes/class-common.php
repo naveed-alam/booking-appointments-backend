@@ -26,6 +26,7 @@ if ( !class_exists( 'WPB_Common' ) ) {
 // 			backend ajax
 			add_action( 'wp_ajax_be_update_appointment', array( __CLASS__, 'be_update_appointment' ) ); // at backend update complete data
 			add_action( 'wp_ajax_be_disconnect_google', array( __CLASS__, 'be_disconnect_google' ) );
+			add_action( 'wp_ajax_be_disconnect_zoom', array( __CLASS__, 'be_disconnect_zoom' ) );
 // 			frontend ajax
 			add_action( 'wp_ajax_be_edit_profile', array( __CLASS__, 'be_edit_profile' ) );
 			
@@ -103,6 +104,14 @@ if ( !class_exists( 'WPB_Common' ) ) {
 			update_option('be_google_user_email', '');
 			wp_send_json_success();
 		}
+		public static function be_disconnect_zoom() {
+			check_ajax_referer( 'booking_nonce', 'nonce' );
+			update_option('zoom_access_token', '');
+			update_option('zoom_refresh_token', '');
+			update_option('zoom_token_time', '');
+			update_option('zoom_expires_in', '');
+			wp_send_json_success();
+		}
 		public static function be_update_appointment() {
 			check_ajax_referer( 'booking_nonce', 'nonce' );
 			global $wpdb;
@@ -164,10 +173,12 @@ if ( !class_exists( 'WPB_Common' ) ) {
 			$month        = ($month < 10) ? '0' . $month : $month;
 			$slotsData    = ! empty( $booking_slot['slotsData'] ) ? $booking_slot['slotsData'] : array();
 			$customer_id  = sanitize_text_field( wp_unslash( $_POST['current_user'] ?? '' ) );
-			$manager      = new MeetingManager();
-			$provider     = $manager->get_provider( 'google' );
+// 			$provider     = MeetingManager::get_provider( 'google' );
 			$meeting_link = null;
 			$appointment_ids = array();
+			
+			$meeting_provider = get_option( 'be_settings_integration_provider' );
+			$meeting_provider = $meeting_provider ?? 'google';
 			if ( $type === 'date' ) {
     			if ( !empty($slotsData) ) {
     				foreach ( $slotsData as $index => $data ) {
@@ -183,11 +194,15 @@ if ( !class_exists( 'WPB_Common' ) ) {
     					$date = ($date < 10) ? '0' . $date : $date;
     					$date_string = $year . "-" . $month . "-" . $date;
 						
-						$data = array('meeting_provider' => $provider, 'summary' => 'testing meeting', 'date' => $date_string, 'from' => '00:00', 'to' => '23:59', 'timezone' => $time_zone, 'provider_id' => $provider_id, 'service_id' => $service_id);
+						$data = array(
+// 							'meeting_provider' => $provider,
+									  'summary' => 'testing meeting',
+							'date' => $date_string, 'from' => '00:00', 'to' => '23:59', 'timezone' => $time_zone, 'provider_id' => $provider_id, 'service_id' => $service_id);
 						$meeting_link = be_handle_date_meeting_link( $data );
 // 						be_add_appointment_meta( $appointment_id, $service_id, $provider_id, $date_string, $price, $formFields, $meeting_link, $week, $time_zone, $payment_order_id, $payment_status, $payment_method );//add appointment meta.
 // 						
 						be_update_meta( $appointment_id, 'be_appointment_service_id', $service_id );
+						be_update_meta( $appointment_id, 'be_appointment_meeting_provider', $meeting_provider );
 						be_update_meta( $appointment_id, 'be_appointment_provider_id', $provider_id );
 						be_update_meta( $appointment_id, 'be_appointment_booking_date', $date_string );
 						be_update_meta( $appointment_id, 'be_form_data', $formFields );
@@ -238,7 +253,7 @@ if ( !class_exists( 'WPB_Common' ) ) {
 							'timezone_converted_to_time'   => sanitize_text_field( $CTto ),
 						);
 						$data = array(
-							'meeting_provider' => $provider,
+// 							'meeting_provider' => $provider,
 							'summary'          => 'testing meeting',
 							'date'           => $date_string,
 							'from' => $from,

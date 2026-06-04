@@ -21,8 +21,10 @@ class BE_Paypal_Gateway {
 				]
 			]],
 			'application_context' => [
-				'return_url' => 'http://localhost:5173/?payment-status=paid',//home_url('/paypal-success?booking_id='.$booking_id),
-				'cancel_url' => 'http://localhost:5173/?payment-status=cancel'//home_url('/paypal-cancel')
+				'return_url' => home_url('test/?payment-status=paid'),
+				'cancel_url' => home_url('test/?payment-status=cancel')
+// 				'return_url' => 'http://localhost:5173/?payment-status=paid',
+// 				'cancel_url' => 'http://localhost:5173/?payment-status=cancel'
 			]
 		];
 		$url = ($mode === 'live')

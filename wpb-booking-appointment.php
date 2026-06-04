@@ -22,7 +22,7 @@ if ( ! defined('WPB_DIR_URL') ) {
 }
 require_once WPB_DIR_PATH . 'includes/class-loader.php';
 
-\WPB_BOOKING\WPB_Loader::init();
+// \WPB_BOOKING\WPB_Loader::init();
 register_activation_hook(__FILE__, array( 'WPB_BOOKING\WPB_Roles', 'add_booking_provider_role' ) );
 register_activation_hook(__FILE__, 'wpb_refresh_rules');
 function wpb_refresh_rules() {

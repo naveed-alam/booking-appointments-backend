@@ -92,13 +92,12 @@ if( !class_exists( 'BE_Booking_Post_Types' ) ) {
 				'menu_icon'          => 'dashicons-calendar-alt',
                 'supports'           => array('title'),
             );
-            register_post_type( 'be_providers', $args);
-			 $user = wp_get_current_user();
+			$user = wp_get_current_user();
 			if ( in_array('booking-provider', $user->roles) ) {
-				$args2['capability_type'] = array('be_providers', 'be_providerss');
-				$args2['show_in_menu']    = true;
-				$args3['show_in_menu']    = true;
+				$args['capability_type'] = array('be_providers', 'be_providerss');
+				$args['show_in_menu']    = true;
 			}
+            register_post_type( 'be_providers', $args);
             $labels = array(
                 'name'               => esc_html_x('Booking Form', 'Custom post type name', 'book-easy'),
                 'singular_name'      => esc_html_x('Booking Form', 'Custom post type name', 'book-easy'),
