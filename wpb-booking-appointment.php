@@ -20,11 +20,15 @@ if ( ! defined('WPB_DIR_PATH') ) {
 if ( ! defined('WPB_DIR_URL') ) {
     define('WPB_DIR_URL', plugin_dir_url(__FILE__));
 }
+require_once WPB_DIR_PATH . 'helper/queries.php';
 require_once WPB_DIR_PATH . 'includes/class-loader.php';
 
+require_once WPB_DIR_PATH . 'includes/class-roles.php';
+require_once WPB_DIR_PATH . 'includes/class-be-cron.php';
+
 // \WPB_BOOKING\WPB_Loader::init();
-register_activation_hook(__FILE__, array( 'WPB_BOOKING\WPB_Roles', 'add_booking_provider_role' ) );
-register_activation_hook(__FILE__, 'wpb_refresh_rules');
+// register_activation_hook(__FILE__, array( 'WPB_BOOKING\WPB_Roles', 'add_booking_provider_role' ) );
+// register_activation_hook(__FILE__, 'wpb_refresh_rules');
 function wpb_refresh_rules() {
 	add_rewrite_endpoint( 'booking-dashboard', EP_PAGES );
 	add_rewrite_endpoint( 'account-details', EP_PAGES );
@@ -33,6 +37,15 @@ function wpb_refresh_rules() {
 	create_appointments_table();//create dedicated tables for appointments.
 }
 
-register_activation_hook(__FILE__, array('BE_Cron', 'activate'));
+// register_activation_hook(__FILE__, array('BE_Cron', 'activate'));
 
 register_deactivation_hook(__FILE__, array('BE_Cron', 'deactivate'));
+
+
+
+register_activation_hook(__FILE__, 'wpb_plugin_activate');
+function wpb_plugin_activate() {
+    \WPB_BOOKING\WPB_Roles::add_booking_provider_role();
+    wpb_refresh_rules();
+    \BE_Cron::activate();
+}

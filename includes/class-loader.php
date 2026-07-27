@@ -28,12 +28,13 @@ if ( !class_exists( 'WPB_Loader' ) ) {
 		private function load_dependencies() {
 			// helper functions
             require_once WPB_DIR_PATH . 'helper/functions.php';
-            require_once WPB_DIR_PATH . 'helper/queries.php';
+//             require_once WPB_DIR_PATH . 'helper/queries.php';
             require_once WPB_DIR_PATH . 'helper/data.php';
             require_once WPB_DIR_PATH . 'integration/interfaces.php';
 //             payment gateways
             require_once WPB_DIR_PATH . 'integration/payment-gateways/class-be-payment-manager.php';
             require_once WPB_DIR_PATH . 'integration/payment-gateways/class-be-paypal-gateway.php';
+			require_once WPB_DIR_PATH . 'integration/payment-gateways/class-be-stripe-gateway.php';
 // 			app integration
 			require_once WPB_DIR_PATH . 'integration/apps/class-meeting-manager.php';
 			
@@ -46,9 +47,9 @@ if ( !class_exists( 'WPB_Loader' ) ) {
     		require_once WPB_DIR_PATH . 'includes/class-posttype.php';
             require_once WPB_DIR_PATH . 'includes/class-frontend.php';
             require_once WPB_DIR_PATH . 'includes/class-common.php';
-			require_once WPB_DIR_PATH . 'includes/class-be-cron.php';
+// 			require_once WPB_DIR_PATH . 'includes/class-be-cron.php';
             if ( is_admin() ) {
-                require_once WPB_DIR_PATH . 'includes/class-roles.php';
+//                 require_once WPB_DIR_PATH . 'includes/class-roles.php';
                 require_once WPB_DIR_PATH . 'includes/class-admin.php';
                 require_once WPB_DIR_PATH . 'includes/class-booking-form-backend.php';
                 require_once WPB_DIR_PATH . 'includes/class-services-backend.php';
@@ -71,7 +72,7 @@ if ( !class_exists( 'WPB_Loader' ) ) {
 				MeetingManager::register($key, $provider);
 			}
 			
-// 			new GoogleOAuthHandler();
+			new GoogleOAuthHandler();
 			new ZoomOAuthHandler();
 		}
     }

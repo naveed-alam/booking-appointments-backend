@@ -119,7 +119,7 @@ class ZoomOAuthHandler {
     }
 
     public function zoom_maybe_handle() {
-         if ( isset( $_GET['code'] ) ) {
+         if ( isset( $_GET['code'] ) && $_GET['state'] === 'zoom' ) {
 			$client_id = get_option( 'be_zoom_client_id' );
 			$client_secret = get_option( 'be_zoom_secret_id' );
 			$code  = sanitize_text_field($_GET['code']);
@@ -160,6 +160,7 @@ class ZoomOAuthHandler {
             'response_type' => 'code',
             'client_id'     => get_option( 'be_zoom_client_id' ),
             'redirect_uri'  => site_url(),
+			'state' => 'zoom'
         ));
     }
 }

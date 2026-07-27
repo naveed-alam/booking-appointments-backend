@@ -93,7 +93,7 @@ class GoogleOAuthHandler {
     }
 
     public function maybe_handle() {
-        if ( isset( $_GET['code'] ) ) {
+        if ( isset( $_GET['code'] ) && $_GET['state'] === 'google' ) {
 			$client_id = get_option( 'be_google_client_id' );
 			$client_secret = get_option( 'be_google_secret_id' );
 			$code  = sanitize_text_field($_GET['code']);
@@ -124,8 +124,9 @@ class GoogleOAuthHandler {
 				update_option( 'be_google_user_email', sanitize_text_field( $user_data['email'] ) );
 			}
 			$redirect_back = add_query_arg(array(
-				'page'          => 'be-booking-calender',
-				'tab'           => 'app-integrations'
+				'page'    => 'be-booking-calender',
+				'tab'     => 'app-integrations',
+				'section' => 'google'
 			), admin_url( 'admin.php' ) );
 			wp_redirect($redirect_back);
 			exit();
@@ -141,7 +142,8 @@ class GoogleOAuthHandler {
 				'https://www.googleapis.com/auth/userinfo.email'
 			)),
             'access_type' => 'offline',
-            'prompt'      => 'consent'
+            'prompt'      => 'consent',
+			'state' => 'google'
         ));
     }
 }

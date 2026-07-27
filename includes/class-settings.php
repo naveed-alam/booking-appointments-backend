@@ -942,7 +942,18 @@ if( ! class_exists('BE_Booking_Settings') ) {
 					<?php $value = $stripe_settings['enable'] ?? ''; ?>
 					<th><label for="be_stripe_enable"><?php esc_html_e( 'Enable', 'book-easy' ); ?></label></th>
 					<td>
-						<input type="checkbox" name="be_payment_settings[stripe][enable]" id="be_stripe_enable" value="yes" <?php checked( 'yes', $value ); ?> />
+						<label><input type="checkbox" name="be_payment_settings[stripe][enable]" id="be_stripe_enable" value="yes" <?php checked( 'yes', $value ); ?> />
+							<span><?php esc_html_e( 'Enable stripe payment.', 'book-easy' ); ?></span></label>
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $stripe_settings['mode'] ?? ''; ?>
+					<th><label for="be_stripe_enable"><?php esc_html_e( 'Mode', 'book-easy' ); ?></label></th>
+					<td>
+						<select name="be_payment_settings[stripe][mode]" id="be_stripe_mode" class="regular-text">
+							<option value="test" <?php selected( 'test', $value ); ?>><?php esc_html_e( 'Test', 'book-easy'); ?></option>
+							<option value="live" <?php selected( 'live', $value ); ?>><?php esc_html_e( 'Live', 'book-easy'); ?></option>
+						</select>
 					</td>
 				</tr>
 				<tr>
@@ -953,17 +964,45 @@ if( ! class_exists('BE_Booking_Settings') ) {
 					</td>
 				</tr>
 				<tr>
+					<?php $value = $stripe_settings['test_secret_key'] ?? ''; ?>
+					<th><label for="be_stripe_secret_key"><?php esc_html_e( 'Test Secret Key', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="password" name="be_payment_settings[stripe][test_secret_key]" id="be_stripe_test_secret_key" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $stripe_settings['test_publishable_key'] ?? ''; ?>
+					<th><label for="be_stripe_publishable_key"><?php esc_html_e( 'Test Publishable Key', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[stripe][test_publishable_key]" id="be_stripe_test_publishable_key" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
 					<?php $value = $stripe_settings['secret_key'] ?? ''; ?>
-					<th><label for="be_stripe_secret_key"><?php esc_html_e( 'Secret Key', 'book-easy' ); ?></label></th>
+					<th><label for="be_stripe_secret_key"><?php esc_html_e( 'Live Secret Key', 'book-easy' ); ?></label></th>
 					<td>
 						<input type="password" name="be_payment_settings[stripe][secret_key]" id="be_stripe_secret_key" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
 					</td>
 				</tr>
 				<tr>
 					<?php $value = $stripe_settings['publishable_key'] ?? ''; ?>
-					<th><label for="be_stripe_publishable_key"><?php esc_html_e( 'Publishable Key', 'book-easy' ); ?></label></th>
+					<th><label for="be_stripe_publishable_key"><?php esc_html_e( 'Live Publishable Key', 'book-easy' ); ?></label></th>
 					<td>
 						<input type="text" name="be_payment_settings[stripe][publishable_key]" id="be_stripe_publishable_key" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $stripe_settings['success_url'] ?? ''; ?>
+					<th><label for="be_stripe_success_url"><?php esc_html_e( 'Success URL', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[stripe][success_url]" id="be_stripe_success_url" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<?php $value = $stripe_settings['cancel_url'] ?? ''; ?>
+					<th><label for="be_stripe_cancel_url"><?php esc_html_e( 'Cancel URL', 'book-easy' ); ?></label></th>
+					<td>
+						<input type="text" name="be_payment_settings[stripe][cancel_url]" id="be_stripe_cancel_url" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
 					</td>
 				</tr>
 				<tr>
@@ -977,7 +1016,8 @@ if( ! class_exists('BE_Booking_Settings') ) {
 					<?php $value = $stripe_settings['recommended'] ?? ''; ?>
 					<th><label for="be_stripe_recommended"><?php esc_html_e( 'is Recommended?', 'book-easy' ); ?></label></th>
 					<td>
-						<input type="checkbox" name="be_payment_settings[stripe][recommended]" id="be_stripe_recommended" value="yes" <?php checked( 'yes', $value ); ?> />
+						<label><input type="checkbox" name="be_payment_settings[stripe][recommended]" id="be_stripe_recommended" value="yes" <?php checked( 'yes', $value ); ?> />
+							<span><?php esc_html_e( 'Is this payment gateway recommended?', 'book-easy' ); ?></span></label>
 					</td>
 				</tr>
 			</table>

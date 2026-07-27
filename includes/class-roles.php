@@ -40,10 +40,10 @@ if ( !class_exists('WPB_Roles') ) {
             $role->add_cap('delete_published_be_appointments');
 			
 			$role->add_cap('read');
-$role->add_cap('edit_posts');
-$role->add_cap('publish_posts');
-$role->add_cap('read_private_posts');
-$role->add_cap('manage_options');
+			$role->add_cap('edit_posts');
+			$role->add_cap('publish_posts');
+			$role->add_cap('read_private_posts');
+			$role->add_cap('manage_options');
         }
     }
 }

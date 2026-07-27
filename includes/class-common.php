@@ -3,7 +3,9 @@ defined( 'ABSPATH' ) || exit;
 if ( !class_exists( 'WPB_Common' ) ) {
     class WPB_Common {
         public function __construct() {
-            add_action( 'init', array( __CLASS__, 'wpb_cross_browser_script' ) );
+//             add_action( 'rest_pre_serve_request', array( __CLASS__, 'wpb_cross_browser_script' ) );
+//             add_action( 'send_headers', array( __CLASS__, 'wpb_cross_browser_script' ) );
+            add_action( 'init', array( __CLASS__, 'wpb_cross_browser_script' ) );//remove when deployed, just for react purposes
 			add_filter( 'upload_mimes', array( __CLASS__, 'wpb_allowed_file_uploads' ) );
 // 			calendar ajax
             add_action('wp_ajax_wpb_get_all_services', array(__CLASS__, 'wpb_get_all_services'));
@@ -30,15 +32,28 @@ if ( !class_exists( 'WPB_Common' ) ) {
 // 			frontend ajax
 			add_action( 'wp_ajax_be_edit_profile', array( __CLASS__, 'be_edit_profile' ) );
 			
-			
+// 			paypal payment
 			add_action('wp_ajax_be_create_paypal_order', array(__CLASS__, 'be_create_paypal_order'));
 			add_action('wp_ajax_nopriv_be_create_paypal_order', array(__CLASS__, 'be_create_paypal_order'));
 			
 			add_action('wp_ajax_be_capture_paypal_order', array( __CLASS__, 'be_capture_paypal_order' ) );
 			add_action('wp_ajax_nopriv_be_capture_paypal_order', array( __CLASS__, 'be_capture_paypal_order' ) );
+// 			stripe payment
+			add_action('wp_ajax_be_create_stripe_order', array( __CLASS__, 'be_create_stripe_order' ) );
+        	add_action('wp_ajax_nopriv_be_create_stripe_order', array( __CLASS__, 'be_create_stripe_order' ) );
+			
+			add_action('wp_ajax_be_capture_stripe_order', array( __CLASS__, 'be_capture_stripe_order' ) );
+        	add_action('wp_ajax_nopriv_be_capture_stripe_order', array( __CLASS__, 'be_capture_stripe_order' ) );
         }
+		 public static function be_create_stripe_order() {
+// 			check_ajax_referer( 'booking_nonce', 'nonce' );
+			$amount = isset($_POST['amount']) ? absint($_POST['amount']) : 0; 
+			$obj    = BE_Payment_Manager::payments('stripe');
+			$data = $obj->create($amount);
+			wp_send_json_success(['approve_link' => esc_url_raw($data['url']), 'id' => sanitize_text_field($data['id'] ?? '')]);
+		}
 		public static function be_capture_paypal_order() {
-
+// 			check_ajax_referer('booking_nonce', 'nonce');
 			$paypalOBJ = BE_Payment_Manager::payments('paypal');
 			$order_id = sanitize_text_field($_POST['order_id']);
 			$result = $paypalOBJ->be_paypal_capture_order($order_id);
@@ -48,6 +63,22 @@ if ( !class_exists( 'WPB_Common' ) ) {
 
 			} else {
 				wp_send_json(['success' => false, 'order_id' => $order_id]);
+			}
+		}
+		public static function be_capture_stripe_order() {
+// 			check_ajax_referer('booking_nonce', 'nonce');
+			$obj = BE_Payment_Manager::payments('stripe');
+			$session_id = sanitize_text_field($_POST['session_id']);
+			$result = $obj->be_stripe_capture_order($session_id);
+// 			echo '<pre>';
+// 			print_r($result);
+// 			echo '</pre>';
+			if ($result['payment_status'] === 'paid') {
+// 				update_post_meta($booking_id, 'payment_status', 'paid');
+				wp_send_json(['success' => true, 'session_id' => $session_id]);
+
+			} else {
+				wp_send_json(['success' => false, 'session_id' => $session_id]);
 			}
 		}
 		public static function be_create_paypal_order() {
@@ -99,13 +130,13 @@ if ( !class_exists( 'WPB_Common' ) ) {
             wp_send_json_success(esc_html__('Profile successfully updated', 'book-easy'));
         }
 		public static function be_disconnect_google() {
-			check_ajax_referer( 'booking_nonce', 'nonce' );
+// 			check_ajax_referer( 'booking_nonce', 'nonce' );
 			update_option('be_google_refresh_token', '');
 			update_option('be_google_user_email', '');
 			wp_send_json_success();
 		}
 		public static function be_disconnect_zoom() {
-			check_ajax_referer( 'booking_nonce', 'nonce' );
+// 			check_ajax_referer( 'booking_nonce', 'nonce' );
 			update_option('zoom_access_token', '');
 			update_option('zoom_refresh_token', '');
 			update_option('zoom_token_time', '');
@@ -113,7 +144,7 @@ if ( !class_exists( 'WPB_Common' ) ) {
 			wp_send_json_success();
 		}
 		public static function be_update_appointment() {
-			check_ajax_referer( 'booking_nonce', 'nonce' );
+// 			check_ajax_referer( 'booking_nonce', 'nonce' );
 			global $wpdb;
 			$id = intval($_POST['appointment_id'] ?? 0);
 			if ( ! $id ) wp_send_json_error('Invalid appointment ID');
