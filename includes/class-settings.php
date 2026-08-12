@@ -208,17 +208,6 @@ if( ! class_exists('BE_Booking_Settings') ) {
 					</td>
 				</tr>
 				<tr>
-					<?php $value = $all_settings['be_autocomplete_appointments'] ?? ''; ?>
-					<th><label for="be_autocomplete_appointments"><?php esc_html_e('Autocomplete Appointments', 'book-easy'); ?></label></th>
-					<td><select name="be_general_settings[be_autocomplete_appointments]" class="regular-text" id="be_autocomplete_appointments">
-						<option value="pending" <?php selected('pending', $value); ?>><?php esc_html_e('Pending', 'book-easy'); ?></option>
-						<option value="processing" <?php selected('processing', $value); ?>><?php esc_html_e('Processing', 'book-easy'); ?></option>
-						<option value="confirmed" <?php selected( 'confirmed', $value ); ?>><?php esc_html_e('Confirmed', 'book-easy'); ?></option>
-						<option value="completed" <?php selected('completed', $value); ?>><?php esc_html_e('Completed', 'book-easy'); ?></option>
-						</select>
-					</td>
-				</tr>
-				<tr>
 					<?php $value = $all_settings['be_booking_cancellation'] ?? ''; ?>
 					<th><label for="be_booking_cancellation"><?php esc_html_e('Allow Cancellation', 'book-easy'); ?></label></th>
 					<td><input type="checkbox" name="be_general_settings[be_booking_cancellation]" value="yes" id="be_booking_cancellation" <?php checked( 'yes', $value ); ?> />
@@ -998,13 +987,13 @@ if( ! class_exists('BE_Booking_Settings') ) {
 						<input type="text" name="be_payment_settings[stripe][success_url]" id="be_stripe_success_url" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
 					</td>
 				</tr>
-				<tr>
-					<?php $value = $stripe_settings['cancel_url'] ?? ''; ?>
-					<th><label for="be_stripe_cancel_url"><?php esc_html_e( 'Cancel URL', 'book-easy' ); ?></label></th>
+<!-- 				<tr>
+					<?php //$value = $stripe_settings['cancel_url'] ?? ''; ?>
+					<th><label for="be_stripe_cancel_url"><?php //esc_html_e( 'Cancel URL', 'book-easy' ); ?></label></th>
 					<td>
-						<input type="text" name="be_payment_settings[stripe][cancel_url]" id="be_stripe_cancel_url" class="regular-text" value="<?php echo esc_attr( $value ); ?>" />
+						<input type="text" name="be_payment_settings[stripe][cancel_url]" id="be_stripe_cancel_url" class="regular-text" value="<?php //echo esc_attr( $value ); ?>" />
 					</td>
-				</tr>
+				</tr> -->
 				<tr>
 					<?php $value = $stripe_settings['instructions'] ?? ''; ?>
 					<th><label for="be_stripe_instructions"><?php esc_html_e( 'Instructions', 'book-easy' ); ?></label></th>

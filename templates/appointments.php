@@ -3,9 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
-global $wpdb;
-$sql = "SELECT COUNT(*) FROM {$wpdb->prefix}appointments";
-$appointments = $wpdb->get_var( $sql );
+$appointments = get_all_appointments();
 ?>
 <div class="be_user_profile_endpoints">
 	<?php if ( !empty($appointments) ) {
@@ -28,7 +26,8 @@ $appointments = $wpdb->get_var( $sql );
 		$provider_id      = $meta['be_appointment_provider_id'] ?? '';
 		$type             = $meta['be_appointment_timing_type'] ?? '';
 		$date             = $meta['be_appointment_booking_date'] ?? '';
-		$status           = $meta['be_appointment_status'] ?? '';
+		$status           = $appointment['status'] ?? '';
+// 		$status           = $meta['be_appointment_status'] ?? '';
 		$price            = $meta['be_appointment_price'] ?? '';
 		$from_time        = $meta['be_appointment_booking_date_slot_from_time'] ?? '';
 		$to_time          = $meta['be_appointment_booking_date_slot_to_time'] ?? '';

@@ -29,7 +29,7 @@ if ( ! function_exists( 'create_appointments_table' ) ) {
 				name VARCHAR(100),
 				email VARCHAR(100),
 				user_id BIGINT(20),
-				status VARCHAR(50),
+				appointment_status VARCHAR(50),
 				appointment_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 				PRIMARY KEY (ID)
 			) $charset_collate;";
@@ -92,27 +92,6 @@ if ( ! function_exists( 'get_time_slots_capacity' ) ) {
 	function get_time_slots_capacity( $year, $month, $date, $start_time, $end_time ) {
 		$dateString = sprintf('%04d-%02d-%02d', $year, $month, $date);
 		global $wpdb;
-// 		$capacity = $wpdb->get_var(
-// 			$wpdb->prepare("
-// 				SELECT COUNT(*)
-// 				FROM {$wpdb->prefix}appointments p
-// 				INNER JOIN {$wpdb->prefix}appointments_meta d 
-// 					ON p.ID = d.ID 
-// 					AND d.meta_key = 'be_appointment_booking_date'
-// 				INNER JOIN {$wpdb->prefix}appointments_meta f 
-// 					ON p.ID = f.ID 
-// 					AND f.meta_key = 'be_appointment_booking_date_slot_from_time'
-// 				INNER JOIN {$wpdb->prefix}appointments_meta t 
-// 					ON p.ID = t.ID 
-// 					AND t.meta_key = 'be_appointment_booking_date_slot_to_time'
-// 				WHERE p.status != 'cancelled'
-// 				  AND d.meta_value = %s
-// 				  AND f.meta_value = %s
-// 				  AND t.meta_value = %s
-// 			", $dateString, $start_time, $end_time)
-// 		);
-		
-		
 		$capacity = $wpdb->get_var(
 			$wpdb->prepare("
 				SELECT COUNT(*)
@@ -147,15 +126,12 @@ if ( ! function_exists( 'get_time_slots_capacity' ) ) {
 			$start_time,
 			$end_time
 		));
-		
-		
 		$capacity = !empty($capacity) ? $capacity : 0;
 		return $capacity;
 	}
 }
 if ( ! function_exists( 'get_time_slots_rows' ) ) {
 	function get_time_slots_rows( $date, $start_time, $end_time ) { // return slot rows
-// 		$dateString = sprintf('%04d-%02d-%02d', $year, $month, $date);
 		global $wpdb;
 		$rows = $wpdb->get_results(
 			$wpdb->prepare("
@@ -181,27 +157,58 @@ if ( ! function_exists( 'get_time_slots_rows' ) ) {
 }
 if ( ! function_exists( 'be_add_appointment' ) ) {
 	function be_add_appointment( $customer_id ) {
+// 		if ( in_array( $payment_method, array( 'cash', 'easypaisa', 'jazzcash', 'bank' ) ) ) {
+// 			$status = 'pending';
+// 		} else {
+// 			$obj = BE_Payment_Manager::payments('stripe');
+// 			$result = $obj->be_stripe_capture_order($payment_order_id);
+// 			if ($result['payment_status'] === 'paid') {
+// 				$status = 'processing';
+// 			} else {
+// 				$status = 'pending';
+// 			}
+// 		}
+		$status = 'pending';
 		$name  = esc_html__( 'guest', 'book-easy' );
-		$email = esc_html__( 'guest', 'book-easy' );
+		$email = esc_html__( 'guest@gmail.com', 'book-easy' );
 		if ( ! empty( $customer_id ) ) {
 			$customer = get_user_by( 'id', $customer_id );
 			$name     = $customer->display_name;
 			$email    = $customer->user_email;
 		}
 		global $wpdb;
-		$all_settings = get_option( 'be_general_settings' );
 		$wpdb->insert(
 			"{$wpdb->prefix}appointments",
 			array(
 				'name'    => $name,
 				'email'   => $email,
 				'user_id' => $customer_id,
-				'status'  => $all_settings['be_autocomplete_appointments'] ?? 'pending'
+				'appointment_status'  => $status
 			),
 			array('%s', '%s')
 		);
 		return $wpdb->insert_id;
 	}
+}
+function be_update_appointment_data( $data ) {
+	global $wpdb;
+// 	array(
+// 			'name'   => sanitize_text_field( $data['be_name'] ?? '' ),
+// 			'email'  => sanitize_email( $data['be_email'] ?? '' ),
+// 			'appointment_status' => sanitize_text_field( $data['appointment_status'] ?? '' ),
+// 		)
+	if ( ! empty( $data['be_name'] ) ) {
+		$args['name'] = sanitize_text_field( $data['be_name'] );
+	}
+	if ( ! empty( $data['be_email'] ) ) {
+		$args['email'] = sanitize_text_field( $data['be_email'] );
+	}
+	$args['appointment_status'] = sanitize_text_field( $data['appointment_status'] );
+	$wpdb->update(
+		"{$wpdb->prefix}appointments",
+		$args,
+		array('ID' => $data['appointment_id'])
+	);
 }
 function be_update_meta( $id, $key, $value ) {
 	global $wpdb;
@@ -256,4 +263,9 @@ function update_all_rows_with_link($appointment_ids, $meeting_link) {
             );
         }
     }
+}
+function get_all_appointments() {
+	global $wpdb;
+	$sql = "SELECT COUNT(*) FROM {$wpdb->prefix}appointments";
+	return $wpdb->get_var( $sql );
 }

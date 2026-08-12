@@ -10,30 +10,31 @@ $appointment_id   = $appointment['ID'];
 $name             = $appointment['name'];
 $user_id          = $appointment['user_id'];
 $email            = $appointment['email'];
-$status           = $appointment['status'];
+$appointment_status   = $appointment['appointment_status'];
 $appointment_date = $appointment['appointment_date'];
-$from             = $meta['be_appointment_booking_date_slot_from_time'] ?? '';
-$to               = $meta['be_appointment_booking_date_slot_to_time'] ?? '';
-$CTfrom           = $meta['timezone_converted_from_time'] ?? ''; // timezone conversion time.
-$CTto             = $meta['timezone_converted_to_time'] ?? ''; // timezone conversion time.
-$service_id       = $meta['be_appointment_service_id'] ?? '';
-$provider_id      = $meta['be_appointment_provider_id'] ?? '';
-$type             = $meta['be_appointment_timing_type'] ?? '';
-$price            = $meta['be_appointment_price'] ?? '';
+
+$appointment_data = $meta['be_appointment_data'];
+
+$from             = $appointment_data['slot_from_time'] ?? '';
+$to               = $appointment_data['slot_to_time'] ?? '';
+$CTfrom           = $appointment_data['timezone_converted_from_time'] ?? ''; // timezone conversion time.
+$CTto             = $appointment_data['timezone_converted_to_time'] ?? ''; // timezone conversion time.
+$service_id       = $appointment_data['service_id'] ?? '';
+$provider_id      = $appointment_data['provider_id'] ?? '';
+$type             = $appointment_data['timing_type'] ?? '';
+$price            = $appointment_data['price'] ?? '';
 $meeting_link     = $meta['be_meeting_link'] ?? '';
-$formdata         = $meta['be_form_data'] ?? '';
-$reminder1         = $meta['be_reminder_24_sent'] ?? '';
-$reminder2         = $meta['be_reminder_1_sent'] ?? '';
-$timezone         = $meta['be_appointment_booking_timezone'] ?? '';
-$date             = $meta['be_appointment_booking_date'] ?? '';
-
-$payment_order_id             = $meta['payment_order_id'] ?? '';
-$payment_status             = $meta['payment_status'] ?? '';
-	$payment_method             = $meta['payment_method'] ?? '';
-
+$formdata         = json_decode( $appointment_data['form_data'] ?? '', true );
+$reminder1        = $meta['be_reminder_24_sent'] ?? '';
+$reminder2        = $meta['be_reminder_1_sent'] ?? '';
+$timezone         = $appointment_data['booking_timezone'] ?? '';
+$date             = $appointment_data['booking_date'] ?? '';
+$payment_order_id = $meta['payment_order_id'] ?? '';
+$payment_status   = $meta['payment_status'] ?? '';
+$payment_method   = $meta['payment_method'] ?? '';
 $services         = get_posts( array( 'post_type' => 'be_services', 'post_status' => 'publish', 'posts_per_page' => -1 ) );
 $providers        = get_posts( array( 'post_type' => 'be_providers', 'post_status' => 'publish', 'posts_per_page' => -1 ) );
-$all_settings              = get_option('be_general_settings');
+$all_settings     = get_option('be_general_settings');
 $auto_complete_appointment = !empty($all_settings['be_autocomplete_appointments']) ? $all_settings['be_autocomplete_appointments'] : ''; 
 $cancellation_appointment  = !empty($all_settings['be_booking_cancellation_by_provider']) ? $all_settings['be_booking_cancellation_by_provider'] : '';
 $user                      = wp_get_current_user();
@@ -50,32 +51,32 @@ $roles                     = ( array ) $user->roles;
 			<tr>
 				<th><?php esc_html_e('Reminder 1', 'book-easy'); ?></th>
 				<td>
-					<?php echo !empty($reminder1) 
-						? esc_html__('Reminder sent.', 'book-easy') 
-						: esc_html__('No Reminder sent.', 'book-easy'); ?>
+					<?php echo !empty($reminder1) ? esc_html__('Reminder sent.', 'book-easy') : esc_html__('No Reminder sent.', 'book-easy'); ?>
 				</td>
 			</tr>
 			<tr>
 				<th><?php esc_html_e('Reminder 2', 'book-easy'); ?></th>
 				<td>
-					<?php echo !empty($reminder2) 
-						? esc_html__('Reminder sent.', 'book-easy') 
-						: esc_html__('No Reminder sent.', 'book-easy'); ?>
+					<?php echo !empty($reminder2) ? esc_html__('Reminder sent.', 'book-easy') : esc_html__('No Reminder sent.', 'book-easy'); ?>
 				</td>
 			</tr>
 			<tr>
 				<th><?php esc_html_e('Payment Method', 'book-easy'); ?></th>
-				<td><?php echo esc_html( $payment_method); ?></td>
+				<td><?php echo esc_html( $payment_method ); ?></td>
 			</tr>
 			<tr>
 				<th><?php esc_html_e('Payment Status', 'book-easy'); ?></th>
-				<td><?php echo esc_html( $payment_status ); ?></td>
+				<td>
+					<select class="regular-text" name="payment_status">
+						<option value="pending" <?php selected( 'pending', $payment_status ); ?>><?php esc_html_e( 'Pending', 'book-easy'); ?></option>
+						<option value="paid" <?php selected( 'paid', $payment_status ); ?>><?php esc_html_e( 'Paid', 'book-easy'); ?></option>
+					</select>
+				</td>
 			</tr>
 			<tr>
 				<th><?php esc_html_e('Payment Order ID', 'book-easy'); ?></th>
 				<td><?php echo esc_html( $payment_order_id ); ?></td>
 			</tr>
-
 			<tr>
 				<th><?php esc_html_e('Name', 'book-easy'); ?></th>
 				<td><input type="text" name="be_name" class="regular-text" step="any" value="<?php echo esc_attr( $name ); ?>" /></td>
@@ -94,31 +95,39 @@ $roles                     = ( array ) $user->roles;
 			</tr>
 			<tr>
 				<th><?php esc_html_e('Date Type', 'book-easy'); ?></th>
-				<td><select name="be_appointment_timing_type" class="regular-text be_appointment_timing_type">
-					<option value="custom" <?php selected('custom', $type); ?>><?php esc_html_e('Custom Time Slot', 'book-easy'); ?></option>
-					<option value="interval" <?php selected('interval', $type); ?>><?php esc_html_e('Interval Time Slot', 'book-easy'); ?></option>
-					<option value="date" <?php selected('date', $type); ?>><?php esc_html_e('Date', 'book-easy'); ?></option>
-					</select></td>
+				<td>
+					<select name="be_appointment_timing_type" class="regular-text be_appointment_timing_type">
+						<option value="custom" <?php selected('custom', $type); ?>><?php esc_html_e('Custom Time Slot', 'book-easy'); ?></option>
+						<option value="interval" <?php selected('interval', $type); ?>><?php esc_html_e('Interval Time Slot', 'book-easy'); ?></option>
+						<option value="date" <?php selected('date', $type); ?>><?php esc_html_e('Date', 'book-easy'); ?></option>
+					</select>
+				</td>
 			</tr>
 			<tr>
 				<th><?php esc_html_e('Service ID', 'book-easy'); ?></th>
-				<td><select name="be_appointment_service_id" class="regular-text">
-					<?php if ( !empty($services) ) {
-						foreach ( $services as $service ) { ?>
-					<option value="<?php echo esc_attr($service->ID) ?>" <?php selected($service->ID, $service_id); ?>><?php echo esc_html($service->post_title); ?></option>
-					<?php }
-					} ?>
-					</select></td>
+				<td>
+					<select name="be_appointment_service_id" class="regular-text">
+						<?php if ( !empty($services) ) {
+							foreach ( $services as $service ) { ?>
+						<option value="<?php echo esc_attr($service->ID) ?>" <?php selected($service->ID, $service_id); ?>><?php echo esc_html($service->post_title); ?></option>
+						<?php }
+						} ?>
+					</select>
+				</td>
 			</tr>
 			<tr>
 				<th><?php esc_html_e('Provider ID', 'book-easy'); ?></th>
-				<td><select name="be_appointment_provider_id" class="regular-text">
-					<?php if ( !empty($providers) ) {
-						foreach ( $providers as $provider ) { ?>
-					<option value="<?php echo esc_attr($provider->ID) ?>" <?php selected($provider->ID, $provider_id); ?>><?php echo esc_html($provider->post_title); ?></option>
-					<?php }
+				<td>
+					<select name="be_appointment_provider_id" class="regular-text">
+						<?php
+						if ( !empty($providers) ) {
+							foreach ( $providers as $provider ) { ?>
+								<option value="<?php echo esc_attr($provider->ID) ?>" <?php selected($provider->ID, $provider_id); ?>><?php echo esc_html($provider->post_title); ?></option>
+							<?php
+							}
 						} ?>
-					</select></td>
+					</select>
+				</td>
 			</tr>
 			<tr>
 				<th><?php esc_html_e('Date', 'book-easy'); ?></th>
@@ -151,84 +160,86 @@ $roles                     = ( array ) $user->roles;
 				<th><?php esc_html_e('Timezone', 'book-easy'); ?></th>
 				<td><?php echo esc_html($timezone); ?></td>
 			</tr>
-			<?php
-			if ( !empty($user_id) ) {
-			?>
-			<tr>
-				<th><?php esc_html_e('Appointment User', 'book-easy'); ?></th>
-				<td>
-					<?php echo esc_html( get_user_by( 'id', $user_id )->display_name ); ?>
-				</td>
-			</tr>
+			<?php if ( !empty($user_id) ) { ?>
+				<tr>
+					<th><?php esc_html_e('Appointment User', 'book-easy'); ?></th>
+					<td>
+						<?php echo esc_html( get_user_by( 'id', $user_id )->display_name ); ?>
+					</td>
+				</tr>
 			<?php } ?>
 			<tr>
 				<th><?php esc_html_e('Appointment Status', 'book-easy'); ?></th>
-				<td><select name="be_status" class="regular-text">
-					<option value="pending" <?php selected('pending', $status); ?>><?php esc_html_e('Pending', 'book-easy'); ?></option>
-					<option value="processing" <?php selected('processing', $status); ?>><?php esc_html_e('Processing', 'book-easy'); ?></option>
-					<option value="confirmed" <?php selected('confirmed', $status); ?>><?php esc_html_e('Confirmed', 'book-easy'); ?></option>
-					<?php if ( in_array('administrator', $roles) || ('provider-complete' == $auto_complete_appointment && in_array('booking-provider', $roles)) ) { ?>
-					<option value="completed" <?php selected('completed', $status); ?>><?php esc_html_e('Completed', 'book-easy'); ?></option>
-					<?php } ?>
-					</select></td>
+				<td>
+					<select name="appointment_status" class="regular-text">
+						<option value="pending" <?php selected('pending', $appointment_status); ?>><?php esc_html_e('Pending', 'book-easy'); ?></option>
+						<option value="processing" <?php selected('processing', $appointment_status); ?>><?php esc_html_e('Processing', 'book-easy'); ?></option>
+						<option value="confirmed" <?php selected('confirmed', $appointment_status); ?>><?php esc_html_e('Confirmed', 'book-easy'); ?></option>
+						<?php if ( in_array('administrator', $roles) || ('provider-complete' == $auto_complete_appointment && in_array('booking-provider', $roles)) ) { ?>
+							<option value="completed" <?php selected('completed', $appointment_status); ?>><?php esc_html_e('Completed', 'book-easy'); ?></option>
+						<?php } ?>
+					</select>
+				</td>
 			</tr>
 			<tr><th colspan="2"><?php esc_html_e('Form Data', 'book-easy') ?></th></tr>
 			<?php
-		if ( !empty($formdata) ) {
-			foreach ( $formdata as $data ) {
-				$type           = ! empty( $data['type'] ) ? $data['type'] : '';
-				$label          = ! empty( $data['label'] ) ? $data['label'] : '';
-				$value          = ! empty( $data['value'] ) ? $data['value'] : '';
-				$checkboxesData = ! empty( $data['checkboxesData'] ) ? $data['checkboxesData'] : array();
-				if ( $type === 'select' || $type === 'radio' ) {
-					if ( empty($value) ) {
-						continue;
-					}
-				?>
-				<tr>
-					<th><?php echo esc_html( $label ); ?></th>
-					<td><?php printf( '%s', is_array( $value ) ? implode( ',', $value) : $value ); ?></td>
-				</tr>
-				<?php } else if ( $type === 'checkbox' ) { ?>
-				<tr>
-					<th><?php echo esc_html( $label ); ?></th>
-					<td>
-						<?php if ( ! empty( $value ) ) {
-						$checkboxesData = array_filter( $value );
-						foreach ( $checkboxesData as $checkbox ) {
+			if ( !empty($formdata) ) {
+				foreach ( $formdata as $data ) {
+					$type           = ! empty( $data['type'] ) ? $data['type'] : '';
+					$label          = ! empty( $data['label'] ) ? $data['label'] : '';
+					$value          = ! empty( $data['value'] ) ? $data['value'] : '';
+					$checkboxesData = ! empty( $data['checkboxesData'] ) ? $data['checkboxesData'] : array();
+					if ( $type === 'select' || $type === 'radio' ) {
+						if ( empty($value) ) {
+							continue;
+						}
+					?>
+					<tr>
+						<th><?php echo esc_html( $label ); ?></th>
+						<td><?php printf( '%s', is_array( $value ) ? implode( ',', $value) : $value ); ?></td>
+					</tr>
+					<?php } else if ( $type === 'checkbox' ) { ?>
+					<tr>
+						<th><?php echo esc_html( $label ); ?></th>
+						<td>
+							<?php
+							if ( ! empty( $value ) ) {
+								$checkboxesData = array_filter( $value );
+								foreach ( $checkboxesData as $checkbox ) {
+								?>
+									<p><?php echo esc_html( $checkbox ); ?></p>
+								<?php
+								}
+							}
 						?>
-						<p><?php echo esc_html( $checkbox ); ?></p>
-						<?php }
-					}
-					?>
-					</td>
-				</tr>
-				<?php
-				} else if ( $type === 'file' ) {
-					if ( empty( $value ) ) {
-						continue;
-					}
-					$atachment = wp_get_attachment_url( $value );
-					?>
-					<tr>
-						<th><?php echo esc_html( $label ); ?></th>
-						<td><a href="<?php echo esc_url( $atachment ); ?>" target="_blank"><?php esc_html_e( 'View', 'book-easy' ); ?></a></td>
+						</td>
 					</tr>
 					<?php
-				} else {
-					if ( empty($value) ) {
-						continue;
+					} else if ( $type === 'file' ) {
+						if ( empty( $value ) ) {
+							continue;
+						}
+						$atachment = wp_get_attachment_url( $value );
+						?>
+						<tr>
+							<th><?php echo esc_html( $label ); ?></th>
+							<td><a href="<?php echo esc_url( $atachment ); ?>" target="_blank"><?php esc_html_e( 'View', 'book-easy' ); ?></a></td>
+						</tr>
+						<?php
+					} else {
+						if ( empty($value) ) {
+							continue;
+						}
+						?>
+						<tr>
+							<th><?php echo esc_html( $label ); ?></th>
+							<td><?php printf( '%s', $value ); ?></td>
+						</tr>
+						<?php
 					}
-					?>
-					<tr>
-						<th><?php echo esc_html( $label ); ?></th>
-						<td><?php printf( '%s', $value ); ?></td>
-					</tr>
-					<?php
 				}
 			}
-		}
-	?>
+		?>
 		</table>
 			<button type="submit" name="be_update_appointment" class="button button-primary"><?php esc_html_e( 'Save', 'book-easy' ); ?></button>
 			<input type="hidden" name="appointment_id" value="<?php echo esc_attr( $appointment_id ); ?>" />

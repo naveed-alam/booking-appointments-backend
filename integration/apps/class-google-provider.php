@@ -13,14 +13,35 @@ class GoogleProvider implements MeetingProvider {
         return GoogleOAuthHandler::get_connect_url();
     }
     public function create_meeting($data) {
-// 		$site_url = $this->redirect_uri;
-// 		$user_id = get_post_meta( $data['provider_id'], 'be_provider_user', true );
-		$start = $data['date'] . ' ' . $data['from'];
-		$end   = $data['date'] . ' ' . $data['to'];
+		try {
+			$tz = new \DateTimeZone( $data['booking_timezone'] );
+
+			$start = new \DateTime(
+				$data['booking_date'] . ' ' . $data['timezone_converted_from_time'],
+				$tz
+			);
+			$end = new \DateTime(
+				$data['booking_date'] . ' ' . $data['timezone_converted_to_time'],
+				$tz
+			);
+		} catch ( \Throwable $e ) {
+// 			echo '<pre>';
+// 			print_r($e->getMessage());
+// 			print_r($e->getTraceAsString());
+// 			echo '</pre>';
+		}
 		$event = array(
 			'summary' => $data['summary'],
-			'start'   => array( 'dateTime' => date('c', strtotime($start)), 'timeZone' => $data['timezone'] ),
-			'end'     => array( 'dateTime' => date('c', strtotime($end)), 'timeZone' => $data['timezone'] ),
+			 'start' => array(
+				'dateTime' => $start->format('c'),
+				'timeZone' => $data['booking_timezone'],
+			),
+			'end' => array(
+				'dateTime' => $end->format('c'),
+				'timeZone' => $data['booking_timezone'],
+			),
+// 			'start'   => array( 'dateTime' => date('c', strtotime($start)), 'timeZone' => $data['timezone'] ),
+// 			'end'     => array( 'dateTime' => date('c', strtotime($end)), 'timeZone' => $data['timezone'] ),
 			'conferenceData' => array(
 				'createRequest' => array('requestId' => uniqid(), 'conferenceSolutionKey' => array('type' => 'hangoutsMeet'))
 			)

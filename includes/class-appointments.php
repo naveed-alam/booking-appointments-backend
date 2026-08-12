@@ -44,21 +44,22 @@ class BE_Appointments extends WP_List_Table {
         return esc_html( $item['email'] ?? '' );
     }
 	public function column_status( $item ) {
-        return sprintf( '<span class="be-status">%s</span>', esc_html( $item['status'] ?? '' ) );
+        return sprintf( '<span class="be-status">%s</span>', esc_html( $item['appointment_status'] ?? '' ) );
     }
     public function column_date( $item ) {
         return $item['appointment_date'] ?? '';
     }
 	public function column_type( $item ) {
 		$meta             = be_appointment_meta_query( $item['ID'] );
-		$appointment_week = $meta['be_appointment_booking_week'] ?? '';
-		$service_id  = $meta['be_appointment_service_id'] ?? '';
-		$type = get_post_meta($service_id, 'be_services_appointment_time_types', true);
-		$max_booking = '';
+		$appointment_data = $meta['be_appointment_data'];
+		$appointment_week = $appointment_data['booking_week'] ?? '';
+		$service_id       = $appointment_data['service_id'] ?? '';
+		$type             = get_post_meta($service_id, 'be_services_appointment_time_types', true);
+		$max_booking      = '';
 		if ( $type === 'custom' ) {
 			$slots = get_post_meta($service_id, 'be_service_weeks_timing', true);
 			$custom_time_slot_rows = ! empty( $slots[ $appointment_week ] ) ? $slots[ $appointment_week ] : array();// for custom slots, get specific week rows.
-			$from_time = $meta['be_appointment_booking_date_slot_from_time'] ?? '';
+			$from_time = $appointment_data['slot_from_time'] ?? '';
 			if ( ! empty( $custom_time_slot_rows ) ) {
 				foreach( $custom_time_slot_rows as $row ) {
 					if ( $row['from'] === $from_time ) {
@@ -78,7 +79,8 @@ class BE_Appointments extends WP_List_Table {
     }
 	public function column_provider( $item ) {
 		$meta     = be_appointment_meta_query( $item['ID'] );
-		$provider = $meta['be_appointment_meeting_provider'] ?? '';
+		$appointment_data = $meta['be_appointment_data'];
+		$provider = get_the_title( $appointment_data['provider_id'] ) ?? '';
         return $provider;
     }
     public function get_columns() {

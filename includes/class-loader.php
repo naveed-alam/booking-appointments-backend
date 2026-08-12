@@ -31,6 +31,7 @@ if ( !class_exists( 'WPB_Loader' ) ) {
 //             require_once WPB_DIR_PATH . 'helper/queries.php';
             require_once WPB_DIR_PATH . 'helper/data.php';
             require_once WPB_DIR_PATH . 'integration/interfaces.php';
+			require_once WPB_DIR_PATH . 'integration/payment-gateways/class-be-webhooks.php';
 //             payment gateways
             require_once WPB_DIR_PATH . 'integration/payment-gateways/class-be-payment-manager.php';
             require_once WPB_DIR_PATH . 'integration/payment-gateways/class-be-paypal-gateway.php';
@@ -40,8 +41,7 @@ if ( !class_exists( 'WPB_Loader' ) ) {
 			
 			require_once WPB_DIR_PATH . 'integration/apps/class-google-provider.php';
 			require_once WPB_DIR_PATH . 'integration/apps/class-zoom-provider.php';
-			require_once WPB_DIR_PATH . 'integration/apps/class-microsoft-provider.php';
-			
+
 			/////
             require_once WPB_DIR_PATH . 'includes/class-enqueue-scripts.php';
     		require_once WPB_DIR_PATH . 'includes/class-posttype.php';

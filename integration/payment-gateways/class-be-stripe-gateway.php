@@ -28,11 +28,11 @@ class BE_Stripe_Gateway {
 		$stripe_settings = $stripe_settings['stripe'] ?? array();
 		$success_url = $stripe_settings['success_url'] ?? '';
 		$success_url = add_query_arg('session_id', '{CHECKOUT_SESSION_ID}', $success_url);
-		$cancel_url = $stripe_settings['cancel_url'] ?? '';
+// 		$cancel_url = $stripe_settings['cancel_url'] ?? '';
 		$body = array(
 			'mode' => 'payment',
 			'success_url' => $success_url,
-			'cancel_url' => $cancel_url,
+// 			'cancel_url' => $cancel_url,
 			'line_items[0][quantity]' => $quantity,
 			'line_items[0][price_data][currency]' => $currency,
 			'line_items[0][price_data][unit_amount]' => $amount,
@@ -40,15 +40,6 @@ class BE_Stripe_Gateway {
 			'metadata[source]' => 'wordpress',
 			'metadata[site_url]' => home_url('/'),
 		);
-		// 			if ($description !== '') {
-		// 				$body['line_items[0][price_data][product_data][description]'] = $description;
-		// 			}
-		// 			if ($settings['collect_billing_address'] === '1') {
-		// 				$body['billing_address_collection'] = 'required';
-		// 			}
-		// 			if ($settings['allow_promotion_codes'] === '1') {
-		// 				$body['allow_promotion_codes'] = 'true';
-		// 			}
 		$response = wp_remote_post('https://api.stripe.com/v1/checkout/sessions', [
 			'timeout' => 30,
 			'headers' => [

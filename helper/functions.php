@@ -12,6 +12,19 @@ if ( ! function_exists('be_currency_format') ) {
 		return $price;
 	}
 }
+// function be_call_payment_gateway( $appointment_id, $payment_method, $payment_order_id = '' ) {
+// 	if ( ! in_array( $payment_method, array( 'paypal', 'stripe' ) ) ) {
+// 		return 'pending';
+// 	}
+// 	$obj = BE_Payment_Manager::payments( $payment_method );
+// 	$result = $obj->be_stripe_capture_order($payment_order_id);
+// 	if ( $result['payment_status'] === 'paid' ) {
+// 		$status = 'paid';
+// 	} else {
+// 		$status = 'pending';
+// 	}
+// 	return $status;
+// }
 function be_appointment_notifications( $type, $appointment_id ) {
 	return;
 	$email_settings = get_option('be_all_email_settings');
@@ -235,26 +248,26 @@ if ( ! function_exists( 'get_providers' ) ) {
 // meeting link
 if ( ! function_exists( 'be_handle_date_meeting_link' ) ) {
 	function be_handle_date_meeting_link( $data ) {
-		$service_id = $data['service_id'] ?? '';
-		$max_booking = get_post_meta( $service_id, 'be_interval_max_capacity', true );
-		$max_booking = ! empty( $max_booking ) ? $max_booking : 1;
-		$meeting_provider = get_option( 'be_settings_integration_provider' );
-		$meeting_provider = $meeting_provider ?? 'google';
+		if ( empty( $data['meeting_provider'] ) ) {
+			return;
+		}
+		$meeting_provider = $data['meeting_provider'];
 		$provider = \WPB_BOOKING\MeetingManager::get_provider( $meeting_provider );
 // 		$provider = $data['meeting_provider'];
 // 		for one-on-one meeting
+		$max_booking = ! empty( $data['max_booking'] ) ? $data['max_booking'] : 1;
 		if ( $max_booking === 1 ) {
 			return $provider->create_meeting( $data );
 		}
 // 		for group meeting
-		$date_string = $data['date'] ?? '';
+		$date_string       = $data['booking_date'] ?? '';
 		$similar_date_rows = get_date_rows( $date_string );
-		$meeting_link = null;
-		$appointment_ids = array();
+		$meeting_link      = null;
+		$appointment_ids   = array();
 		foreach ($similar_date_rows as $row) {
 			$appointment_ids[] = $row->ID;
-			$meta = be_appointment_meta_query( $row->ID );
-			$meeting_link     = $meta['be_meeting_link'] ?? '';
+			$meta              = be_appointment_meta_query( $row->ID );
+			$meeting_link      = $meta['be_meeting_link'] ?? '';
 			if ( ! empty($meeting_link)) {
 				$meeting_link = $meeting_link;
 				break;
@@ -271,23 +284,21 @@ if ( ! function_exists( 'be_handle_date_meeting_link' ) ) {
 if ( ! function_exists( 'be_handle_time_slots_meeting_link' ) ) {
 	function be_handle_time_slots_meeting_link( $data ) {
 		$max_booking = $data['max_booking'];
-		$max_booking = ! empty( $max_booking ) ? $max_booking : 1;
-		$meeting_provider = get_option( 'be_settings_integration_provider' );
-		$meeting_provider = $meeting_provider ?? 'google';
+		$meeting_provider = $data['meeting_provider'];
 		$provider = \WPB_BOOKING\MeetingManager::get_provider($meeting_provider);
 // 		for one-on-one meeting
 		if ( $max_booking === 1 ) {
 			return $provider->create_meeting( $data );
 		}
 // 		for group meeting
-		$date_string = $data['date'] ?? '';
-		$from        = $data['from'] ?? '';
-		$to          = $data['to'] ?? '';
-		$CTfrom        = $data['ctfrom'] ?? ''; // timezone conversion time.
-		$CTto          = $data['ctto'] ?? ''; // timezone conversion time.
+		$date_string       = $data['booking_date'] ?? '';
+		$from              = $data['slot_from_time'] ?? '';
+		$to                = $data['slot_to_time'] ?? '';
+		$CTfrom            = $data['timezone_converted_from_time'] ?? ''; // timezone conversion time.
+		$CTto              = $data['timezone_converted_to_time'] ?? ''; // timezone conversion time.
 		$similar_date_rows = get_time_slots_rows( $date_string, $from, $to ); // use either CTfrom or from
-		$meeting_link = null;
-		$appointment_ids = array();
+		$meeting_link      = null;
+		$appointment_ids   = array();
 		foreach ($similar_date_rows as $row) {
 			$appointment_ids[] = $row->ID;
 			$meta = be_appointment_meta_query( $row->ID );
@@ -333,4 +344,182 @@ function be_parse_id( $id ) {
 	// Sanitize properly (IDs = integers)
 	$ids = array_map('intval', $ids);
 	return $ids;
+}
+function be_parse_form_data( $formData, $form_id ) {
+	if ( empty($formData ) ) {
+		return;
+	}
+	if ( get_post_status( $form_id ) === 'publish' ) {
+		$fields  = get_post_meta( $form_id, 'wpb_fields_configs', true );
+	}
+	if ( empty( $fields ) ) {
+		return;
+	}
+// 	$formfields = $formAllFields['formfields'];
+// 	$formData = $formAllFields['formData'];
+	$form_submissions = array();
+	foreach( $fields as $key => $formfield ) {
+		$formfield['value'] = ! empty( $formData[ "form_field_$key" ] ) ? $formData[ "form_field_$key" ] : '';
+		$form_submissions[ $key ] = $formfield;
+	}
+	return json_encode( $form_submissions );
+}
+
+function be_appointment_submission( $submittedData ) {
+	$form_id          = sanitize_text_field( wp_unslash( $submittedData['form_id'] ?? '' ) );
+	$formData         = json_decode(wp_unslash( $submittedData['formData'] ?? '' ), true);
+	$formFieldsData   = be_parse_form_data( $formData, $form_id );
+	$providerData     = json_decode(wp_unslash( $submittedData['providerData'] ?? '' ), true);
+	$provider_id      = $providerData['selectedProvider'];
+	$servicesData     = json_decode(wp_unslash( $submittedData['servicesData'] ?? '' ), true);
+// 	$selected_service = $servicesData['selectedServices'];
+	$service_id       = $servicesData['selectedServices'];//$selected_service['id'];
+	$time_zone        = $servicesData['timezone'];
+	$miscellaneous    = json_decode(wp_unslash( $submittedData['miscellaneous'] ?? '' ), true);
+	$appointment_ids  = $miscellaneous['appointmentids'];
+	$BookingObj       = json_decode(wp_unslash( $submittedData['BookingData'] ?? '' ), true);
+	$BookingData      = $BookingObj['bookingdata'];
+	$selectedDate     = $BookingObj['selectedDate'];
+	$SelectedCalender = $BookingObj['selectedcalender'];
+	$week             = $SelectedCalender['week'];//sanitize_text_field( $_POST['selected_week'] ?? '' );
+	$type             = get_post_meta($service_id, 'be_services_appointment_time_types', true);
+	$dateBookings     = array('year' => $SelectedCalender['year'], 'month' => $SelectedCalender['month'] + 1, 'date' => $selectedDate);
+	if ( $type === 'date' ) {
+		$dateBookings = array('year' => $SelectedCalender['year'], 'month' => $SelectedCalender['month'] + 1);
+	}
+	$dateBookings = array('year' => $SelectedCalender['year'], 'month' => $SelectedCalender['month'] + 1, 'date' => $selectedDate);
+	$customer_id  = sanitize_text_field( wp_unslash( $submittedData['current_user'] ?? '' ) );
+
+	if ( empty($service_id) || empty($provider_id) ) {
+		return array('message' => __( 'No service or provider selected', 'book-easy' ) );
+	}
+	
+	$slots                 = get_post_meta($service_id, 'be_service_weeks_timing', true);
+	$custom_time_slot_rows = $slots[$week] ?? array();// for custom slots, get specific week rows.
+	$appointmentIds   = be_parse_id( $appointment_ids ); //$_POST['appointmentIds']
+	$price            = get_post_meta($service_id, 'be_service_price', true);
+	$dateData         = $dateBookings;//$booking_slot['date'];
+	$year             = $dateData['year'] ?? '';
+	$day              = $dateData['date'] ?? '';
+	$day              = ($day < 10) ? '0' . $day : $day;
+	$month            = $dateData['month'] ?? '';
+	$month            = ($month < 10) ? '0' . $month : $month;
+	$slotsData        = $BookingData;//! empty( $booking_slot['slotsData'] ) ? $booking_slot['slotsData'] : array();
+	$meeting_link     = null;
+	$appointment_ids  = array();
+	$meeting_provider = get_option( 'be_settings_integration_provider' );
+	$meeting_provider = $meeting_provider ?? 'google';
+	$max_booking      = get_post_meta( $service_id, 'be_interval_max_capacity', true );
+	$max_booking      = ! empty( $max_booking ) ? $max_booking : 1;
+	if ( $type === 'date' ) {
+		if ( !empty($slotsData) ) {
+			foreach ( $slotsData as $index => $data ) {
+				if ( ! empty( $appointmentIds[ $index ] ) ) {
+					$appointment_id = $appointmentIds[ $index ];
+				} else {
+					$appointment_id = be_add_appointment( $customer_id );// add new appointment
+				}
+				$appointment_ids[] = $appointment_id;
+				$date              = $data['date'] ?? '';
+				$date              = ($date < 10) ? '0' . $date : $date;
+				$date_string       = $year . "-" . $month . "-" . $date;
+				$appointment_data  = array(
+					'summary'                      => get_the_title( $service_id ),
+					'booking_date'                 => $date_string,
+					'slot_from_time'               => '00:00',
+					'slot_to_time'                 => '23:59',
+					'timezone_converted_from_time' => '00:00',
+					'timezone_converted_to_time'   => '23:59',
+					'booking_timezone' => $time_zone,
+					'provider_id'      => $provider_id,
+					'max_booking'      => $max_booking,
+// 					not require for meeting link generation
+					'meeting_provider' => $meeting_provider,
+					'form_data'        => $formFieldsData,
+					'price'            => $price,
+					'booking_week'     => $week,
+					'timing_type'      => $type
+				);
+				be_update_meta( $appointment_id, 'be_appointment_data', json_encode( $appointment_data ) );
+				update_post_meta( $provider_id, 'be_provider_appointment', $appointment_id );
+				be_update_meta( $appointment_id, 'payment_status', 'pending' );
+			}
+		}
+	} else {
+		$date_string = $year . "-" . $month . "-" . $day;
+		$service     = get_post_meta($service_id, 'be_service_weeks_timing', true);
+		$type        = get_post_meta($service_id, 'be_services_appointment_time_types', true);
+		if ( ! empty( $slotsData ) ) {
+			foreach ( $slotsData as $index => $slot ) {
+				if ( $type === 'custom' ) {
+					$price       = $custom_time_slot_rows[ $index] ['price'] ?? 0;
+					$max_booking = $custom_time_slot_rows[ $index] ['capacity'] ?? 0;
+				}
+				$from   = $slot['from'] ?? '';
+				$to     = $slot['to'] ?? '';
+				$CTfrom = $slot['ctfrom'] ?? ''; // timezone conversion time.
+				$CTto   = $slot['ctto'] ?? ''; // timezone conversion time.
+				if ( ! empty( $appointmentIds[ $index ] ) ) {
+					$appointment_id = $appointmentIds[ $index ];
+					be_appointment_notifications( 'reschedule', $appointment_id );
+				} else {
+					$appointment_id = be_add_appointment( $customer_id ); // add new appointment
+				}
+				$appointment_ids[] = $appointment_id;
+				$appointment_data = array(
+					'summary'                      => get_the_title( $service_id ),
+					'booking_date'                 => $date_string,
+					'slot_from_time'               => $from,
+					'slot_to_time'                 => $to,
+					'timezone_converted_from_time' => $CTfrom,
+					'timezone_converted_to_time'   => $CTto,
+					'booking_timezone' => $time_zone,
+					'provider_id'      => $provider_id,
+					'max_booking'      => $max_booking,
+// 					not require for link generation
+					'meeting_provider' => $meeting_provider,
+					'service_id'       => $service_id,
+					'form_data'        => $formFieldsData,
+					'booking_timezone' => $time_zone,
+					'price'            => $price,
+					'booking_week'     => $week,
+					'timing_type'      => $type
+				);
+				be_update_meta( $appointment_id, 'be_appointment_data', json_encode( $appointment_data ) );
+				update_post_meta( $provider_id, 'be_provider_appointment', $appointment_id );
+				be_update_meta( $appointment_id, 'payment_status', 'pending' );
+			}
+		}
+	}
+	return array( 'appointment_ids' => $appointment_ids );
+// 	return array( 'meeting_link' => '$meeting_link', 'appointment_ids' => $appointment_ids );
+}
+function be_appointment_last_stage( $appointmentids, $previous_appointment_ids, $paymentMethod, $order_id = '' ) {
+	foreach( $appointmentids as $appointment_id ) {
+		$meta = be_appointment_meta_query( $appointment_id );
+		$meeting_link = ! empty( $meta['be_appointment_data'] ) ? be_handle_date_meeting_link( $meta['be_appointment_data'] ) : ''; // if meeting rescheduled, then remove the previous one.
+		$appointment_status = be_payment_and_appointment_status( $appointment_id, $paymentMethod, $order_id );
+		be_update_meta( $appointment_id, 'payment_method', $paymentMethod );
+		be_update_meta( $appointment_id, 'be_meeting_link', $meeting_link );
+		if ( in_array( $appointment_id, $previous_appointment_ids ) ) {
+			be_appointment_notifications( 'reschedule', $appointment_id );
+		} else {
+			be_appointment_notifications( 'confirmation', $appointment_id );
+		}
+		$data['appointment_status'] = $appointment_status;
+		$data['appointment_id'] = $appointment_id;
+		be_update_appointment_data( $data );
+	}
+	return array( 'meeting_link' => $meeting_link );
+}
+function be_payment_and_appointment_status( $appointment_id, $paymentMethod, $order_id ) {
+	if ( in_array( $paymentMethod, array( 'stripe', 'paypal' ) ) ) {
+		be_update_meta( $appointment_id, 'payment_status', 'paid' );
+		be_update_meta( $appointment_id, 'payment_order_id', $order_id );
+		$appointment_status = 'processing';
+	} else {
+		be_update_meta( $appointment_id, 'payment_status', 'pending' );
+		$appointment_status = 'pending';
+	}
+	return $appointment_status;
 }
