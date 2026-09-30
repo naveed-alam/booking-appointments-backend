@@ -9,7 +9,7 @@ class BE_Stripe_Gateway {
 		$live_secret = $stripe_settings['secret_key'] ?? '';
 		return $mode === 'live' ? $live_secret : $test_secret;
 	}
-	public static function create($amount) {
+	public static function create( $amount, $appointment_ids = array() ) {
 
 		$secret_key = self::be_secret_key();
 		if ($secret_key === '') {
@@ -39,6 +39,7 @@ class BE_Stripe_Gateway {
 			'line_items[0][price_data][product_data][name]' => $name,
 			'metadata[source]' => 'wordpress',
 			'metadata[site_url]' => home_url('/'),
+			'metadata[appointment_ids]' => wp_json_encode(  $appointment_ids['appointment_ids'] )
 		);
 		$response = wp_remote_post('https://api.stripe.com/v1/checkout/sessions', [
 			'timeout' => 30,

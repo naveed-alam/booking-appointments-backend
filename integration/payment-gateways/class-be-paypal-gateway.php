@@ -1,7 +1,7 @@
 <?php
 class BE_Paypal_Gateway {
 
-	public function create( $amount ) {
+	public function create( $amount, $appointment_ids = array() ) {
 		$amount = number_format($amount, 2, '.', '');
 		$settings = get_option('be_payment_settings');
 		$paypal   = $settings['paypal'];
@@ -27,9 +27,7 @@ class BE_Paypal_Gateway {
 // 				'cancel_url' => 'http://localhost:5173/?payment-status=cancel'
 			]
 		];
-		$url = ($mode === 'live')
-		? 'https://api-m.paypal.com/v2/checkout/orders'
-		: 'https://api-m.sandbox.paypal.com/v2/checkout/orders';
+		$url = ($mode === 'live') ? 'https://api-m.paypal.com/v2/checkout/orders' : 'https://api-m.sandbox.paypal.com/v2/checkout/orders';
 		$response = wp_remote_post( $url, [
 			'headers' => [
 				'Authorization' => 'Bearer '.$access_token,

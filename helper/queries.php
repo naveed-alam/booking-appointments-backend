@@ -192,11 +192,6 @@ if ( ! function_exists( 'be_add_appointment' ) ) {
 }
 function be_update_appointment_data( $data ) {
 	global $wpdb;
-// 	array(
-// 			'name'   => sanitize_text_field( $data['be_name'] ?? '' ),
-// 			'email'  => sanitize_email( $data['be_email'] ?? '' ),
-// 			'appointment_status' => sanitize_text_field( $data['appointment_status'] ?? '' ),
-// 		)
 	if ( ! empty( $data['be_name'] ) ) {
 		$args['name'] = sanitize_text_field( $data['be_name'] );
 	}

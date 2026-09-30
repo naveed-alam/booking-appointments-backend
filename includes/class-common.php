@@ -56,7 +56,7 @@ if ( !class_exists( 'WPB_Common' ) ) {
 			$appointment_ids = be_appointment_submission( $_POST );			
 			$amount = isset($_POST['amount']) ? absint($_POST['amount']) : 0;
 			$obj    = BE_Payment_Manager::payments($payment_method);
-			$data = $obj->create($amount);
+			$data = $obj->create($amount, $appointment_ids);
 			wp_send_json_success(
 				array(
 					'approve_link' => esc_url_raw($data['url']),

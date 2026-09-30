@@ -64,26 +64,17 @@ class BE_Webhooks {
 // 		error_log( json_encode($event) );
 		switch ( $event['type'] ) {
 			case 'checkout.session.completed':
-// 				$session = $event['data']['object'];
-// 				$session['payment_status']
-// 					$session['status']
-				$booking_id = absint( $session['metadata']['booking_id'] ?? 0 );
-				$payment_intent = sanitize_text_field(
-					$session['payment_intent'] ?? ''
-				);
-// 				if ( ! $booking_id ) {
-// 					return;
-// 				}
-				// Update booking status.
-// 				update_post_meta( $booking_id, '_payment_status', 'paid' );
-// 				// Save Stripe payment intent.
-// 				update_post_meta( $booking_id, '_stripe_payment_intent', $payment_intent );
-				// Save checkout session id.
-// 				update_post_meta(
-// 					$booking_id,
-// 					'_stripe_checkout_session',
-// 					$session['id']
-// 				);
+// 				update_post_meta(38, 'app_id', $event);
+				$session = $event['data']['object'];
+				if ( $session['payment_status'] === 'paid' ) {
+					$session_id = $session['id'];
+					$appointment_ids = json_decode( $session['metadata']['appointment_ids'] ?? '[]', true );
+					if ( ! empty( $appointment_ids ) ) {
+						foreach( $appointment_ids as $appointment_id ) {
+							be_payment_and_appointment_status( $appointment_id, 'stripe', $session_id );
+						}
+					}
+				}
 				break;
 		}
 	}

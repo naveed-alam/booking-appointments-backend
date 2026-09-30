@@ -44,7 +44,9 @@ class BE_Appointments extends WP_List_Table {
         return esc_html( $item['email'] ?? '' );
     }
 	public function column_status( $item ) {
-        return sprintf( '<span class="be-status">%s</span>', esc_html( $item['appointment_status'] ?? '' ) );
+		$meta             = be_appointment_meta_query( $item['ID'] );
+		$appointment_status = $meta['appointment_status'];
+        return sprintf( '<span class="be-status">%s</span>', esc_html( $appointment_status ?? '' ) );
     }
     public function column_date( $item ) {
         return $item['appointment_date'] ?? '';

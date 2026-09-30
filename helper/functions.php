@@ -494,11 +494,11 @@ function be_appointment_submission( $submittedData ) {
 	return array( 'appointment_ids' => $appointment_ids );
 // 	return array( 'meeting_link' => '$meeting_link', 'appointment_ids' => $appointment_ids );
 }
-function be_appointment_last_stage( $appointmentids, $previous_appointment_ids, $paymentMethod, $order_id = '' ) {
+function be_appointment_last_stage( $appointmentids, $previous_appointment_ids, $paymentMethod, $session_id = '' ) {
 	foreach( $appointmentids as $appointment_id ) {
 		$meta = be_appointment_meta_query( $appointment_id );
 		$meeting_link = ! empty( $meta['be_appointment_data'] ) ? be_handle_date_meeting_link( $meta['be_appointment_data'] ) : ''; // if meeting rescheduled, then remove the previous one.
-		$appointment_status = be_payment_and_appointment_status( $appointment_id, $paymentMethod, $order_id );
+		be_payment_and_appointment_status( $appointment_id, $paymentMethod, $session_id );
 		be_update_meta( $appointment_id, 'payment_method', $paymentMethod );
 		be_update_meta( $appointment_id, 'be_meeting_link', $meeting_link );
 		if ( in_array( $appointment_id, $previous_appointment_ids ) ) {
@@ -506,20 +506,20 @@ function be_appointment_last_stage( $appointmentids, $previous_appointment_ids, 
 		} else {
 			be_appointment_notifications( 'confirmation', $appointment_id );
 		}
-		$data['appointment_status'] = $appointment_status;
-		$data['appointment_id'] = $appointment_id;
-		be_update_appointment_data( $data );
+// 		$data['appointment_status'] = $appointment_status;
+// 		$data['appointment_id'] = $appointment_id;
+// 		be_update_appointment_data( $data );
 	}
 	return array( 'meeting_link' => $meeting_link );
 }
-function be_payment_and_appointment_status( $appointment_id, $paymentMethod, $order_id ) {
+function be_payment_and_appointment_status( $appointment_id, $paymentMethod, $session_id ) {
 	if ( in_array( $paymentMethod, array( 'stripe', 'paypal' ) ) ) {
 		be_update_meta( $appointment_id, 'payment_status', 'paid' );
-		be_update_meta( $appointment_id, 'payment_order_id', $order_id );
-		$appointment_status = 'processing';
+		be_update_meta( $appointment_id, 'payment_order_id', $session_id );
+		be_update_meta( $appointment_id, 'appointment_status', 'processing');
 	} else {
+		be_update_meta( $appointment_id, 'appointment_status', 'pending');
 		be_update_meta( $appointment_id, 'payment_status', 'pending' );
-		$appointment_status = 'pending';
 	}
-	return $appointment_status;
+// 	return $appointment_status;
 }

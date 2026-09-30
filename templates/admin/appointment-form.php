@@ -32,6 +32,7 @@ $date             = $appointment_data['booking_date'] ?? '';
 $payment_order_id = $meta['payment_order_id'] ?? '';
 $payment_status   = $meta['payment_status'] ?? '';
 $payment_method   = $meta['payment_method'] ?? '';
+$appointment_status = $meta['appointment_status'] ?? '';
 $services         = get_posts( array( 'post_type' => 'be_services', 'post_status' => 'publish', 'posts_per_page' => -1 ) );
 $providers        = get_posts( array( 'post_type' => 'be_providers', 'post_status' => 'publish', 'posts_per_page' => -1 ) );
 $all_settings     = get_option('be_general_settings');
