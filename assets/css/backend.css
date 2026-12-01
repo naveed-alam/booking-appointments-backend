@@ -1,64 +1,64 @@
-.toplevel_page_be-booking-calender .nav-tab-wrapper, .toplevel_page_be-booking-calender .nav-tab-wrapper a{
+.toplevel_page_wpmajesty-booking-calender .nav-tab-wrapper, .toplevel_page_wpmajesty-booking-calender .nav-tab-wrapper a{
 	background:#fff;
 	border:none;
 }
-.toplevel_page_be-booking-calender .nav-tab-wrapper .nav-tab-active {
+.toplevel_page_wpmajesty-booking-calender .nav-tab-wrapper .nav-tab-active {
   border-bottom: 2px solid #007cba;
   color: #070707;
 }
-.toplevel_page_be-booking-calender .subsubsub {
+.toplevel_page_wpmajesty-booking-calender .subsubsub {
   margin-bottom: 27px;
   width: 100%;
 }
-.toplevel_page_be-booking-calender a:focus {
+.toplevel_page_wpmajesty-booking-calender a:focus {
   box-shadow: none!important;
 }
 
 .wp-list-table.widefat.fixed.striped.table-view-list.appointments th#select{
 	width:20px;
 }
-.be_quick_help{
+.wpmajesty_quick_help{
     margin: 15px;
     overflow: hidden;
 }
-.be_quick_help h3{
+.wpmajesty_quick_help h3{
     margin-left: 15px;
 }
-.be_quick_help div{
+.wpmajesty_quick_help div{
     margin: 20px;
 }
-.be_remove_slot, .be_remove_date{
+.wpmajesty_remove_slot, .wpmajesty_remove_date{
     color: red;
     cursor: pointer;
 }
-table.be_single_slot{
+table.wpmajesty_single_slot{
 	table-layout:auto;
 }
-table.be_single_slot th{
+table.wpmajesty_single_slot th{
 	padding-left:5px;
 }
-.be_add_slot, .be_add_date{
+.wpmajesty_add_slot, .wpmajesty_add_date{
     color: #007cba;
     cursor: pointer;
 }
-.be_services_weeks, .be_interval_tr, .be_int-date_tr{
+.wpmajesty_services_weeks, .wpmajesty_interval_tr, .wpmajesty_int-date_tr{
     display: none;
 }
-p.be_table_label{
+p.wpmajesty_table_label{
     width: 110px;
     float: left;
 }
-.be_field_options p a {
+.wpmajesty_field_options p a {
     text-decoration: none;
 }
-.be_field_options p a span.dashicons-dismiss{
+.wpmajesty_field_options p a span.dashicons-dismiss{
 	background: #d00;
 	color: #fff;
 	width: 26px;
     height: 26px;
 	line-height: 26px;
 }
-.be_field_options p a span.dashicons-plus-alt{
+.wpmajesty_field_options p a span.dashicons-plus-alt{
 	background: green;
 	color: #fff;
 	width: 26px;
@@ -141,7 +141,7 @@ ul li{list-style:none;}
     overflow: hidden;
     cursor: pointer;
 }
-#wpb-droppable .wpb_header_text {
+#wpb-droppable .wpmajesty_header_text {
     float: left;
 	font-weight:700;
 }
@@ -166,14 +166,14 @@ ul li{list-style:none;}
     font-size: 16px;
     padding: 7px;
 }
-#wpb_dragged_fields_key .inside, #wpb_form_fields_key .inside{
+#wpmajesty_dragged_fields_key .inside, #wpmajesty_form_fields_key .inside{
     overflow: hidden;
 }
-.wpb_add_options{
+.wpmajesty_add_options{
     cursor: pointer;
     color: green;
 }
-.wpb_remove_options{
+.wpmajesty_remove_options{
     cursor: pointer;
     color: red;
 }

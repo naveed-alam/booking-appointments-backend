@@ -1,18 +1,19 @@
 <?php
-$settings = get_option('be_email_display_all_settings', array());
-$body_bg_color         = ! empty($settings['be_email_body_bg_color']) ? $settings['be_email_body_bg_color'] : '#f5f6fa';
-$body_text_color       = ! empty($settings['be_email_body_text_color']) ? $settings['be_email_body_text_color'] : '#333333';
-$header_bg_color       = ! empty($settings['be_email_header_bg_color']) ? $settings['be_email_header_bg_color'] : '#ffffff';
-$header_text_color     = ! empty($settings['be_email_header_text_color']) ? $settings['be_email_header_text_color'] : '#111111';
-$template_border_color = ! empty($settings['be_email_border_color']) ? $settings['be_email_border_color'] : '#e5e7eb';
-$footer_bg_color       = ! empty($settings['be_email_footer_bg_color']) ? $settings['be_email_footer_bg_color'] : '#f9fafb';
-$footer_text_color     = ! empty($settings['be_email_footer_text_color']) ? $settings['be_email_footer_text_color'] : '#666666';
+if ( ! defined( 'ABSPATH' ) ) exit; 
+$settings = get_option('wpmajesty_email_display_all_settings', array());
+$body_bg_color         = ! empty($settings['wpmajesty_email_body_bg_color']) ? $settings['wpmajesty_email_body_bg_color'] : '#f5f6fa';
+$body_text_color       = ! empty($settings['wpmajesty_email_body_text_color']) ? $settings['wpmajesty_email_body_text_color'] : '#333333';
+$header_bg_color       = ! empty($settings['wpmajesty_email_header_bg_color']) ? $settings['wpmajesty_email_header_bg_color'] : '#ffffff';
+$header_text_color     = ! empty($settings['wpmajesty_email_header_text_color']) ? $settings['wpmajesty_email_header_text_color'] : '#111111';
+$template_border_color = ! empty($settings['wpmajesty_email_border_color']) ? $settings['wpmajesty_email_border_color'] : '#e5e7eb';
+$footer_bg_color       = ! empty($settings['wpmajesty_email_footer_bg_color']) ? $settings['wpmajesty_email_footer_bg_color'] : '#f9fafb';
+$footer_text_color     = ! empty($settings['wpmajesty_email_footer_text_color']) ? $settings['wpmajesty_email_footer_text_color'] : '#666666';
 ?>
 <!DOCTYPE html>
 <html>
 	<head>
 		<meta charset="utf-8">
-		<title>Booking Confirmation</title>
+		<title><?php echo esc_html( $subject ?? '' ); ?></title>
 	</head>
 	<body style="margin:0; padding:0; background-color: <?php echo esc_attr($body_bg_color); ?>; font-family: Arial, sans-serif;">
 
@@ -24,14 +25,14 @@ $footer_text_color     = ! empty($settings['be_email_footer_text_color']) ? $set
 						<tr>
 							<td style="background: <?php echo esc_attr($header_bg_color); ?>; text-align:center; padding:20px; border-bottom:1px solid <?php echo esc_attr($template_border_color); ?>; color: <?php echo esc_attr($header_text_color); ?>;">
 							<?php
-							$logo_id = ! empty($settings['be_email_logo']) ? $settings['be_email_logo'] : '';
+							$logo_id = ! empty($settings['wpmajesty_email_logo']) ? $settings['wpmajesty_email_logo'] : '';
 							if ( $logo_id ) {
 								$logo_url = wp_get_attachment_url($logo_id);
 								if ( $logo_url ) {
 									echo '<img src="'.esc_url($logo_url).'" style="max-width:180px; margin-bottom:10px;" width="70" />';
 								}
 							}
-							$header_text = ! empty($settings['be_email_header_text']) ? $settings['be_email_header_text'] : '';
+							$header_text = ! empty($settings['wpmajesty_email_header_text']) ? $settings['wpmajesty_email_header_text'] : '';
 							if ( $header_text ) {
 								echo '<div style="font-size:18px; font-weight:600;">'.wp_kses_post($header_text).'</div>';
 							}
@@ -44,7 +45,7 @@ $footer_text_color     = ! empty($settings['be_email_footer_text_color']) ? $set
 							</td>
 						</tr>
 						<?php
-						$footer_text = ! empty($settings['be_email_footer_text']) ? $settings['be_email_footer_text'] : '';
+						$footer_text = ! empty($settings['wpmajesty_email_footer_text']) ? $settings['wpmajesty_email_footer_text'] : '';
 						if ( $footer_text ) :
 						?>
 						<tr>
