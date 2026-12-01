@@ -1,5 +1,5 @@
 <?php
-namespace WPB_BOOKING;
+namespace WPMAJESTY_BOOKING;
 if (!defined('ABSPATH')) exit;
 
 class MeetingManager {

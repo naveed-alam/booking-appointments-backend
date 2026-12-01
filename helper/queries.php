@@ -1,10 +1,10 @@
 <?php
 defined( 'ABSPATH' ) || exit;
-if ( ! function_exists('be_appointment_meta_query') ) {
-	function be_appointment_meta_query( $appointment_id ) {
+if ( ! function_exists('wpmajesty_appointment_meta_query') ) {
+	function wpmajesty_appointment_meta_query( $appointment_id ) {
 		global $wpdb;
 		$meta_rows = $wpdb->get_results(
-			$wpdb->prepare("SELECT meta_key, meta_value FROM {$wpdb->prefix}appointments_meta WHERE ID = %d", $appointment_id), ARRAY_A
+			$wpdb->prepare("SELECT meta_key, meta_value FROM {$wpdb->prefix}wpmajesty_appointments_meta WHERE ID = %d", $appointment_id), ARRAY_A
 		);
 		$meta = array();
 		if ( ! empty( $meta_rows ) ) {
@@ -18,13 +18,13 @@ if ( ! function_exists('be_appointment_meta_query') ) {
 	}
 }
 
-if ( ! function_exists( 'create_appointments_table' ) ) {
-	function create_appointments_table() {
+if ( ! function_exists( 'wpmajesty_create_appointments_table' ) ) {
+	function wpmajesty_create_appointments_table() {
 		global $wpdb;
 		$charset_collate = $wpdb->get_charset_collate();
 		$prefix = $wpdb->prefix;
 		require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
-		$sql = "CREATE TABLE {$prefix}appointments (
+		$sql = "CREATE TABLE {$prefix}wpmajesty_appointments (
 				ID BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 				name VARCHAR(100),
 				email VARCHAR(100),
@@ -34,7 +34,7 @@ if ( ! function_exists( 'create_appointments_table' ) ) {
 				PRIMARY KEY (ID)
 			) $charset_collate;";
 		dbDelta( $sql );
-		$sql = "CREATE TABLE {$prefix}appointments_meta (
+		$sql = "CREATE TABLE {$prefix}wpmajesty_appointments_meta (
 				meta_id BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
 				ID BIGINT(20) UNSIGNED NOT NULL,
 				meta_key VARCHAR(255),
@@ -46,19 +46,19 @@ if ( ! function_exists( 'create_appointments_table' ) ) {
 		dbDelta( $sql );
 	}
 }
-if ( ! function_exists( 'get_dates_capacity' ) ) {
-	function get_dates_capacity( $date ) {
+if ( ! function_exists( 'wpmajesty_get_dates_capacity' ) ) {
+	function wpmajesty_get_dates_capacity( $date ) {
 		global $wpdb;
 		$capacity = $wpdb->get_var(
 			$wpdb->prepare("
 				SELECT COUNT(*)
-				FROM {$wpdb->prefix}appointments p
-				INNER JOIN {$wpdb->prefix}appointments_meta d 
+				FROM {$wpdb->prefix}wpmajesty_appointments p
+				INNER JOIN {$wpdb->prefix}wpmajesty_appointments_meta d 
 					ON p.ID = d.ID 
-					AND d.meta_key = 'be_appointment_booking_date'
-				INNER JOIN {$wpdb->prefix}appointments_meta tt
+					AND d.meta_key = 'wpmajesty_appointment_booking_date'
+				INNER JOIN {$wpdb->prefix}wpmajesty_appointments_meta tt
 					ON p.ID = tt.ID
-					AND tt.meta_key = 'be_appointment_timing_type'
+					AND tt.meta_key = 'wpmajesty_appointment_timing_type'
 				WHERE p.status != 'cancelled'
 				  AND d.meta_value = %s
 				  AND tt.meta_value = 'date'
@@ -67,19 +67,19 @@ if ( ! function_exists( 'get_dates_capacity' ) ) {
 		return $capacity;
 	}
 }
-if ( ! function_exists( 'get_date_rows' ) ) { // return date slot rows.
-	function get_date_rows( $date ) {
+if ( ! function_exists( 'wpmajesty_get_date_rows' ) ) { // return date slot rows.
+	function wpmajesty_get_date_rows( $date ) {
 		global $wpdb;
 		$rows = $wpdb->get_results(
 			$wpdb->prepare("
 				SELECT *
-				FROM {$wpdb->prefix}appointments p
-				INNER JOIN {$wpdb->prefix}appointments_meta d 
+				FROM {$wpdb->prefix}wpmajesty_appointments p
+				INNER JOIN {$wpdb->prefix}wpmajesty_appointments_meta d 
 					ON p.ID = d.ID 
-					AND d.meta_key = 'be_appointment_booking_date'
-				INNER JOIN {$wpdb->prefix}appointments_meta tt
+					AND d.meta_key = 'wpmajesty_appointment_booking_date'
+				INNER JOIN {$wpdb->prefix}wpmajesty_appointments_meta tt
 					ON p.ID = tt.ID
-					AND tt.meta_key = 'be_appointment_timing_type'
+					AND tt.meta_key = 'wpmajesty_appointment_timing_type'
 				WHERE p.status != 'cancelled'
 				  AND d.meta_value = %s
 				  AND tt.meta_value = 'date'
@@ -88,37 +88,37 @@ if ( ! function_exists( 'get_date_rows' ) ) { // return date slot rows.
 		return $rows;
 	}
 }
-if ( ! function_exists( 'get_time_slots_capacity' ) ) {
-	function get_time_slots_capacity( $year, $month, $date, $start_time, $end_time ) {
+if ( ! function_exists( 'wpmajesty_get_time_slots_capacity' ) ) {
+	function wpmajesty_get_time_slots_capacity( $year, $month, $date, $start_time, $end_time ) {
 		$dateString = sprintf('%04d-%02d-%02d', $year, $month, $date);
 		global $wpdb;
 		$capacity = $wpdb->get_var(
 			$wpdb->prepare("
 				SELECT COUNT(*)
-				FROM {$wpdb->prefix}appointments p
+				FROM {$wpdb->prefix}wpmajesty_appointments p
 				WHERE p.status != 'cancelled'
 
 				AND EXISTS (
 					SELECT 1
-					FROM {$wpdb->prefix}appointments_meta d
+					FROM {$wpdb->prefix}wpmajesty_appointments_meta d
 					WHERE d.ID = p.ID
-					AND d.meta_key = 'be_appointment_booking_date'
+					AND d.meta_key = 'wpmajesty_appointment_booking_date'
 					AND d.meta_value = %s
 				)
 
 				AND EXISTS (
 					SELECT 1
-					FROM {$wpdb->prefix}appointments_meta f
+					FROM {$wpdb->prefix}wpmajesty_appointments_meta f
 					WHERE f.ID = p.ID
-					AND f.meta_key = 'be_appointment_booking_date_slot_from_time'
+					AND f.meta_key = 'wpmajesty_appointment_booking_date_slot_from_time'
 					AND f.meta_value = %s
 				)
 
 				AND EXISTS (
 					SELECT 1
-					FROM {$wpdb->prefix}appointments_meta t
+					FROM {$wpdb->prefix}wpmajesty_appointments_meta t
 					WHERE t.ID = p.ID
-					AND t.meta_key = 'be_appointment_booking_date_slot_to_time'
+					AND t.meta_key = 'wpmajesty_appointment_booking_date_slot_to_time'
 					AND t.meta_value = %s
 				)
 			",
@@ -130,22 +130,22 @@ if ( ! function_exists( 'get_time_slots_capacity' ) ) {
 		return $capacity;
 	}
 }
-if ( ! function_exists( 'get_time_slots_rows' ) ) {
-	function get_time_slots_rows( $date, $start_time, $end_time ) { // return slot rows
+if ( ! function_exists( 'wpmajesty_get_time_slots_rows' ) ) {
+	function wpmajesty_get_time_slots_rows( $date, $start_time, $end_time ) { // return slot rows
 		global $wpdb;
 		$rows = $wpdb->get_results(
 			$wpdb->prepare("
 				SELECT *
-				FROM {$wpdb->prefix}appointments p
-				INNER JOIN {$wpdb->prefix}appointments_meta d 
+				FROM {$wpdb->prefix}wpmajesty_appointments p
+				INNER JOIN {$wpdb->prefix}wpmajesty_appointments_meta d 
 					ON p.ID = d.ID 
-					AND d.meta_key = 'be_appointment_booking_date'
-				INNER JOIN {$wpdb->prefix}appointments_meta f 
+					AND d.meta_key = 'wpmajesty_appointment_booking_date'
+				INNER JOIN {$wpdb->prefix}wpmajesty_appointments_meta f 
 					ON p.ID = f.ID 
-					AND f.meta_key = 'be_appointment_booking_date_slot_from_time'
-				INNER JOIN {$wpdb->prefix}appointments_meta t 
+					AND f.meta_key = 'wpmajesty_appointment_booking_date_slot_from_time'
+				INNER JOIN {$wpdb->prefix}wpmajesty_appointments_meta t 
 					ON p.ID = t.ID 
-					AND t.meta_key = 'be_appointment_booking_date_slot_to_time'
+					AND t.meta_key = 'wpmajesty_appointment_booking_date_slot_to_time'
 				WHERE p.status != 'cancelled'
 				  AND d.meta_value = %s
 				  AND f.meta_value = %s
@@ -155,13 +155,13 @@ if ( ! function_exists( 'get_time_slots_rows' ) ) {
 		return $rows;
 	}
 }
-if ( ! function_exists( 'be_add_appointment' ) ) {
-	function be_add_appointment( $customer_id ) {
+if ( ! function_exists( 'wpmajesty_add_appointment' ) ) {
+	function wpmajesty_add_appointment( $customer_id ) {
 // 		if ( in_array( $payment_method, array( 'cash', 'easypaisa', 'jazzcash', 'bank' ) ) ) {
 // 			$status = 'pending';
 // 		} else {
-// 			$obj = BE_Payment_Manager::payments('stripe');
-// 			$result = $obj->be_stripe_capture_order($payment_order_id);
+// 			$obj = WPMAJESTY_Payment_Manager::payments('stripe');
+// 			$result = $obj->wpmajesty_stripe_capture_order($payment_order_id);
 // 			if ($result['payment_status'] === 'paid') {
 // 				$status = 'processing';
 // 			} else {
@@ -169,8 +169,8 @@ if ( ! function_exists( 'be_add_appointment' ) ) {
 // 			}
 // 		}
 		$status = 'pending';
-		$name  = esc_html__( 'guest', 'book-easy' );
-		$email = esc_html__( 'guest@gmail.com', 'book-easy' );
+		$name  = esc_html__( 'guest', 'booking-and-appointment' );
+		$email = esc_html__( 'guest@gmail.com', 'booking-and-appointment' );
 		if ( ! empty( $customer_id ) ) {
 			$customer = get_user_by( 'id', $customer_id );
 			$name     = $customer->display_name;
@@ -178,7 +178,7 @@ if ( ! function_exists( 'be_add_appointment' ) ) {
 		}
 		global $wpdb;
 		$wpdb->insert(
-			"{$wpdb->prefix}appointments",
+			"{$wpdb->prefix}wpmajesty_appointments",
 			array(
 				'name'    => $name,
 				'email'   => $email,
@@ -190,24 +190,25 @@ if ( ! function_exists( 'be_add_appointment' ) ) {
 		return $wpdb->insert_id;
 	}
 }
-function be_update_appointment_data( $data ) {
+function wpmajesty_update_appointment_data( $data ) {
 	global $wpdb;
-	if ( ! empty( $data['be_name'] ) ) {
-		$args['name'] = sanitize_text_field( $data['be_name'] );
+	if ( ! empty( $data['wpmajesty_name'] ) ) {
+		$args['name'] = sanitize_text_field( $data['wpmajesty_name'] );
 	}
-	if ( ! empty( $data['be_email'] ) ) {
-		$args['email'] = sanitize_text_field( $data['be_email'] );
+	if ( ! empty( $data['wpmajesty_email'] ) ) {
+		$args['email'] = sanitize_text_field( $data['wpmajesty_email'] );
 	}
 	$args['appointment_status'] = sanitize_text_field( $data['appointment_status'] );
 	$wpdb->update(
-		"{$wpdb->prefix}appointments",
+		"{$wpdb->prefix}wpmajesty_appointments",
 		$args,
 		array('ID' => $data['appointment_id'])
 	);
+	wpmajesty_update_meta( (int) $data['appointment_id'], 'appointment_status', $args['appointment_status'] ); // the admin screens read the status from meta.
 }
-function be_update_meta( $id, $key, $value ) {
+function wpmajesty_update_meta( $id, $key, $value ) {
 	global $wpdb;
-	$table = "{$wpdb->prefix}appointments_meta";
+	$table = "{$wpdb->prefix}wpmajesty_appointments_meta";
 	$exists = $wpdb->get_var( $wpdb->prepare("SELECT meta_id FROM {$table} WHERE ID = %d AND meta_key = %s", $id, $key));
 	if ($exists) {
 		$wpdb->update( $table, array( 'meta_value' => $value ),
@@ -219,36 +220,37 @@ function be_update_meta( $id, $key, $value ) {
 		$wpdb->insert( $table, array( 'ID' => $id, 'meta_key' => $key, 'meta_value' => $value ), array( '%d', '%s', '%s' ) );
 	}
 }
-if ( ! function_exists( 'be_delete_appointment_record' ) ) {
-	function be_delete_appointment_record( $id ) {
+if ( ! function_exists( 'wpmajesty_delete_appointment_record' ) ) {
+	function wpmajesty_delete_appointment_record( $id ) {
 		global $wpdb;
-		$deleted = $wpdb->delete("{$wpdb->prefix}appointments", ['ID' => $id]);
+		$deleted = $wpdb->delete("{$wpdb->prefix}wpmajesty_appointments", ['ID' => $id]);
 		if ($deleted !== false ) {
-			$wpdb->delete( "{$wpdb->prefix}appointments_meta", array('ID' => $id ) );
+			$wpdb->delete( "{$wpdb->prefix}wpmajesty_appointments_meta", array('ID' => $id ) );
 			return true;;
 		}
 		return false;
 	}
 }
-if ( ! function_exists( 'be_get_single_appointment' ) ) {
-	function be_get_single_appointment( $id ) {
+if ( ! function_exists( 'wpmajesty_get_single_appointment' ) ) {
+	function wpmajesty_get_single_appointment( $id ) {
 		global $wpdb;
-		return $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wpdb->prefix}appointments WHERE ID = %d", $id), ARRAY_A );
+		return $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wpdb->prefix}wpmajesty_appointments WHERE ID = %d", $id), ARRAY_A );
 	}
 }
-if ( ! function_exists( 'be_count_appointments' ) ) {
-	function be_count_appointments( $user_id, $status ) {
+if ( ! function_exists( 'wpmajesty_count_appointments' ) ) {
+	function wpmajesty_count_appointments( $user_id, $status ) {
 		global $wpdb;
-		return $wpdb->get_var( $wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}appointments WHERE status = %s AND user_id = %d", $status, $user_id));
+		return $wpdb->get_var( $wpdb->prepare("SELECT COUNT(*) FROM {$wpdb->prefix}wpmajesty_appointments WHERE  user_id = %d", $status, $user_id));
 	}
 }
-function update_all_rows_with_link($appointment_ids, $meeting_link) {
+function wpmajesty_update_all_rows_with_link($appointment_ids, $meeting_link) {
     global $wpdb;
     if ( empty( $appointment_ids ) ) return;
+    $meta_table = "{$wpdb->prefix}wpmajesty_appointments_meta";
     foreach ($appointment_ids as $id) {
         $exists = $wpdb->get_var($wpdb->prepare("
-            SELECT meta_id FROM {$wpdb->prefix}appointments_meta
-            WHERE ID = %d AND meta_key = 'be_meeting_link'
+            SELECT meta_id FROM {$wpdb->prefix}wpmajesty_appointments_meta
+            WHERE ID = %d AND meta_key = 'wpmajesty_meeting_link'
         ", $id));
         if ($exists) {
             $wpdb->update(
@@ -259,8 +261,8 @@ function update_all_rows_with_link($appointment_ids, $meeting_link) {
         }
     }
 }
-function get_all_appointments() {
+function wpmajesty_get_all_appointments() {
 	global $wpdb;
-	$sql = "SELECT COUNT(*) FROM {$wpdb->prefix}appointments";
+	$sql = "SELECT COUNT(*) FROM {$wpdb->prefix}wpmajesty_appointments";
 	return $wpdb->get_var( $sql );
 }

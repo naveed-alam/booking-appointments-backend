@@ -1,0 +1,2412 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 17:39+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: helper/data.php:65
+msgid "Afghanistan"
+msgstr ""
+
+#: helper/data.php:66
+msgid "Albania"
+msgstr ""
+
+#: helper/data.php:67
+msgid "Algeria"
+msgstr ""
+
+#: helper/data.php:68
+msgid "American Samoa"
+msgstr ""
+
+#: helper/data.php:69
+msgid "Andorra"
+msgstr ""
+
+#: helper/data.php:70
+msgid "Angola"
+msgstr ""
+
+#: helper/data.php:71
+msgid "Anguilla"
+msgstr ""
+
+#: helper/data.php:72
+msgid "Antarctica"
+msgstr ""
+
+#: helper/data.php:73
+msgid "Antigua and Barbuda"
+msgstr ""
+
+#: helper/data.php:74
+msgid "Argentina"
+msgstr ""
+
+#: helper/data.php:75
+msgid "Armenia"
+msgstr ""
+
+#: helper/data.php:76
+msgid "Aruba"
+msgstr ""
+
+#: helper/data.php:77
+msgid "Australia"
+msgstr ""
+
+#: helper/data.php:78
+msgid "Austria"
+msgstr ""
+
+#: helper/data.php:79
+msgid "Azerbaijan"
+msgstr ""
+
+#: helper/data.php:80
+msgid "Bahamas"
+msgstr ""
+
+#: helper/data.php:81
+msgid "Bahrain"
+msgstr ""
+
+#: helper/data.php:82
+msgid "Bangladesh"
+msgstr ""
+
+#: helper/data.php:83
+msgid "Barbados"
+msgstr ""
+
+#: helper/data.php:84
+msgid "Belarus"
+msgstr ""
+
+#: helper/data.php:85
+msgid "Belgium"
+msgstr ""
+
+#: helper/data.php:86
+msgid "Belize"
+msgstr ""
+
+#: helper/data.php:87
+msgid "Benin"
+msgstr ""
+
+#: helper/data.php:88
+msgid "Bermuda"
+msgstr ""
+
+#: helper/data.php:89
+msgid "Bhutan"
+msgstr ""
+
+#: helper/data.php:90
+msgid "Bolivia"
+msgstr ""
+
+#: helper/data.php:91
+msgid "Bosnia and Herzegovina"
+msgstr ""
+
+#: helper/data.php:92
+msgid "Botswana"
+msgstr ""
+
+#: helper/data.php:93
+msgid "Brazil"
+msgstr ""
+
+#: helper/data.php:94
+msgid "Brunei"
+msgstr ""
+
+#: helper/data.php:95
+msgid "Bulgaria"
+msgstr ""
+
+#: helper/data.php:96
+msgid "Burkina Faso"
+msgstr ""
+
+#: helper/data.php:97
+msgid "Burundi"
+msgstr ""
+
+#: helper/data.php:98
+msgid "Cambodia"
+msgstr ""
+
+#: helper/data.php:99
+msgid "Cameroon"
+msgstr ""
+
+#: helper/data.php:100
+msgid "Canada"
+msgstr ""
+
+#: helper/data.php:101
+msgid "Cape Verde"
+msgstr ""
+
+#: helper/data.php:102
+msgid "Central African Republic"
+msgstr ""
+
+#: helper/data.php:103
+msgid "Chad"
+msgstr ""
+
+#: helper/data.php:104
+msgid "Chile"
+msgstr ""
+
+#: helper/data.php:105
+msgid "China"
+msgstr ""
+
+#: helper/data.php:106
+msgid "Colombia"
+msgstr ""
+
+#: helper/data.php:107
+msgid "Comoros"
+msgstr ""
+
+#: helper/data.php:108
+msgid "Congo (DRC)"
+msgstr ""
+
+#: helper/data.php:109
+msgid "Congo (Republic)"
+msgstr ""
+
+#: helper/data.php:110
+msgid "Costa Rica"
+msgstr ""
+
+#: helper/data.php:111
+msgid "Croatia"
+msgstr ""
+
+#: helper/data.php:112
+msgid "Cuba"
+msgstr ""
+
+#: helper/data.php:113
+msgid "Cyprus"
+msgstr ""
+
+#: helper/data.php:114
+msgid "Czech Republic"
+msgstr ""
+
+#: helper/data.php:115
+msgid "Denmark"
+msgstr ""
+
+#: helper/data.php:116
+msgid "Djibouti"
+msgstr ""
+
+#: helper/data.php:117
+msgid "Dominica"
+msgstr ""
+
+#: helper/data.php:118
+msgid "Dominican Republic"
+msgstr ""
+
+#: helper/data.php:119
+msgid "Ecuador"
+msgstr ""
+
+#: helper/data.php:120
+msgid "Egypt"
+msgstr ""
+
+#: helper/data.php:121
+msgid "El Salvador"
+msgstr ""
+
+#: helper/data.php:122
+msgid "Equatorial Guinea"
+msgstr ""
+
+#: helper/data.php:123
+msgid "Eritrea"
+msgstr ""
+
+#: helper/data.php:124
+msgid "Estonia"
+msgstr ""
+
+#: helper/data.php:125
+msgid "Ethiopia"
+msgstr ""
+
+#: helper/data.php:126
+msgid "Fiji"
+msgstr ""
+
+#: helper/data.php:127
+msgid "Finland"
+msgstr ""
+
+#: helper/data.php:128
+msgid "France"
+msgstr ""
+
+#: helper/data.php:129
+msgid "Gabon"
+msgstr ""
+
+#: helper/data.php:130
+msgid "Gambia"
+msgstr ""
+
+#: helper/data.php:131
+msgid "Georgia"
+msgstr ""
+
+#: helper/data.php:132
+msgid "Germany"
+msgstr ""
+
+#: helper/data.php:133
+msgid "Ghana"
+msgstr ""
+
+#: helper/data.php:134
+msgid "Greece"
+msgstr ""
+
+#: helper/data.php:135
+msgid "Greenland"
+msgstr ""
+
+#: helper/data.php:136
+msgid "Grenada"
+msgstr ""
+
+#: helper/data.php:137
+msgid "Guatemala"
+msgstr ""
+
+#: helper/data.php:138
+msgid "Guinea"
+msgstr ""
+
+#: helper/data.php:139
+msgid "Guinea-Bissau"
+msgstr ""
+
+#: helper/data.php:140
+msgid "Guyana"
+msgstr ""
+
+#: helper/data.php:141
+msgid "Haiti"
+msgstr ""
+
+#: helper/data.php:142
+msgid "Honduras"
+msgstr ""
+
+#: helper/data.php:143
+msgid "Hong Kong"
+msgstr ""
+
+#: helper/data.php:144
+msgid "Hungary"
+msgstr ""
+
+#: helper/data.php:145
+msgid "Iceland"
+msgstr ""
+
+#: helper/data.php:146
+msgid "India"
+msgstr ""
+
+#: helper/data.php:147
+msgid "Indonesia"
+msgstr ""
+
+#: helper/data.php:148
+msgid "Iran"
+msgstr ""
+
+#: helper/data.php:149
+msgid "Iraq"
+msgstr ""
+
+#: helper/data.php:150
+msgid "Ireland"
+msgstr ""
+
+#: helper/data.php:151
+msgid "Israel"
+msgstr ""
+
+#: helper/data.php:152
+msgid "Italy"
+msgstr ""
+
+#: helper/data.php:153
+msgid "Jamaica"
+msgstr ""
+
+#: helper/data.php:154
+msgid "Japan"
+msgstr ""
+
+#: helper/data.php:155
+msgid "Jordan"
+msgstr ""
+
+#: helper/data.php:156
+msgid "Kazakhstan"
+msgstr ""
+
+#: helper/data.php:157
+msgid "Kenya"
+msgstr ""
+
+#: helper/data.php:158
+msgid "Kiribati"
+msgstr ""
+
+#: helper/data.php:159
+msgid "North Korea"
+msgstr ""
+
+#: helper/data.php:160
+msgid "South Korea"
+msgstr ""
+
+#: helper/data.php:161
+msgid "Kuwait"
+msgstr ""
+
+#: helper/data.php:162
+msgid "Kyrgyzstan"
+msgstr ""
+
+#: helper/data.php:163
+msgid "Laos"
+msgstr ""
+
+#: helper/data.php:164
+msgid "Latvia"
+msgstr ""
+
+#: helper/data.php:165
+msgid "Lebanon"
+msgstr ""
+
+#: helper/data.php:166
+msgid "Lesotho"
+msgstr ""
+
+#: helper/data.php:167
+msgid "Liberia"
+msgstr ""
+
+#: helper/data.php:168
+msgid "Libya"
+msgstr ""
+
+#: helper/data.php:169
+msgid "Liechtenstein"
+msgstr ""
+
+#: helper/data.php:170
+msgid "Lithuania"
+msgstr ""
+
+#: helper/data.php:171
+msgid "Luxembourg"
+msgstr ""
+
+#: helper/data.php:172
+msgid "Macao"
+msgstr ""
+
+#: helper/data.php:173
+msgid "Madagascar"
+msgstr ""
+
+#: helper/data.php:174
+msgid "Malawi"
+msgstr ""
+
+#: helper/data.php:175
+msgid "Malaysia"
+msgstr ""
+
+#: helper/data.php:176
+msgid "Maldives"
+msgstr ""
+
+#: helper/data.php:177
+msgid "Mali"
+msgstr ""
+
+#: helper/data.php:178
+msgid "Malta"
+msgstr ""
+
+#: helper/data.php:179
+msgid "Marshall Islands"
+msgstr ""
+
+#: helper/data.php:180
+msgid "Martinique"
+msgstr ""
+
+#: helper/data.php:181
+msgid "Mauritania"
+msgstr ""
+
+#: helper/data.php:182
+msgid "Mauritius"
+msgstr ""
+
+#: helper/data.php:183
+msgid "Mayotte"
+msgstr ""
+
+#: helper/data.php:184
+msgid "Mexico"
+msgstr ""
+
+#: helper/data.php:185
+msgid "Micronesia"
+msgstr ""
+
+#: helper/data.php:186
+msgid "Moldova"
+msgstr ""
+
+#: helper/data.php:187
+msgid "Monaco"
+msgstr ""
+
+#: helper/data.php:188
+msgid "Mongolia"
+msgstr ""
+
+#: helper/data.php:189
+msgid "Montenegro"
+msgstr ""
+
+#: helper/data.php:190
+msgid "Montserrat"
+msgstr ""
+
+#: helper/data.php:191
+msgid "Morocco"
+msgstr ""
+
+#: helper/data.php:192
+msgid "Mozambique"
+msgstr ""
+
+#: helper/data.php:193
+msgid "Myanmar"
+msgstr ""
+
+#: helper/data.php:194
+msgid "Namibia"
+msgstr ""
+
+#: helper/data.php:195
+msgid "Nauru"
+msgstr ""
+
+#: helper/data.php:196
+msgid "Nepal"
+msgstr ""
+
+#: helper/data.php:197
+msgid "Netherlands"
+msgstr ""
+
+#: helper/data.php:198
+msgid "New Zealand"
+msgstr ""
+
+#: helper/data.php:199
+msgid "Nicaragua"
+msgstr ""
+
+#: helper/data.php:200
+msgid "Niger"
+msgstr ""
+
+#: helper/data.php:201
+msgid "Nigeria"
+msgstr ""
+
+#: helper/data.php:202
+msgid "Norway"
+msgstr ""
+
+#: helper/data.php:203
+msgid "Oman"
+msgstr ""
+
+#: helper/data.php:204
+msgid "Pakistan"
+msgstr ""
+
+#: helper/data.php:205
+msgid "Panama"
+msgstr ""
+
+#: helper/data.php:206
+msgid "Papua New Guinea"
+msgstr ""
+
+#: helper/data.php:207
+msgid "Paraguay"
+msgstr ""
+
+#: helper/data.php:208
+msgid "Peru"
+msgstr ""
+
+#: helper/data.php:209
+msgid "Philippines"
+msgstr ""
+
+#: helper/data.php:210
+msgid "Poland"
+msgstr ""
+
+#: helper/data.php:211
+msgid "Portugal"
+msgstr ""
+
+#: helper/data.php:212
+msgid "Qatar"
+msgstr ""
+
+#: helper/data.php:213
+msgid "Romania"
+msgstr ""
+
+#: helper/data.php:214
+msgid "Russia"
+msgstr ""
+
+#: helper/data.php:215
+msgid "Rwanda"
+msgstr ""
+
+#: helper/data.php:216
+msgid "Saudi Arabia"
+msgstr ""
+
+#: helper/data.php:217
+msgid "Senegal"
+msgstr ""
+
+#: helper/data.php:218
+msgid "Serbia"
+msgstr ""
+
+#: helper/data.php:219
+msgid "Singapore"
+msgstr ""
+
+#: helper/data.php:220
+msgid "Slovakia"
+msgstr ""
+
+#: helper/data.php:221
+msgid "Slovenia"
+msgstr ""
+
+#: helper/data.php:222
+msgid "Solomon Islands"
+msgstr ""
+
+#: helper/data.php:223
+msgid "Somalia"
+msgstr ""
+
+#: helper/data.php:224
+msgid "South Africa"
+msgstr ""
+
+#: helper/data.php:225
+msgid "Spain"
+msgstr ""
+
+#: helper/data.php:226
+msgid "Sri Lanka"
+msgstr ""
+
+#: helper/data.php:227
+msgid "Sudan"
+msgstr ""
+
+#: helper/data.php:228
+msgid "Suriname"
+msgstr ""
+
+#: helper/data.php:229
+msgid "Eswatini"
+msgstr ""
+
+#: helper/data.php:230
+msgid "Sweden"
+msgstr ""
+
+#: helper/data.php:231
+msgid "Switzerland"
+msgstr ""
+
+#: helper/data.php:232
+msgid "Syria"
+msgstr ""
+
+#: helper/data.php:233
+msgid "Taiwan"
+msgstr ""
+
+#: helper/data.php:234
+msgid "Tajikistan"
+msgstr ""
+
+#: helper/data.php:235
+msgid "Tanzania"
+msgstr ""
+
+#: helper/data.php:236
+msgid "Thailand"
+msgstr ""
+
+#: helper/data.php:237
+msgid "Timor-Leste"
+msgstr ""
+
+#: helper/data.php:238
+msgid "Togo"
+msgstr ""
+
+#: helper/data.php:239
+msgid "Tonga"
+msgstr ""
+
+#: helper/data.php:240
+msgid "Trinidad and Tobago"
+msgstr ""
+
+#: helper/data.php:241
+msgid "Tunisia"
+msgstr ""
+
+#: helper/data.php:242
+msgid "Turkey"
+msgstr ""
+
+#: helper/data.php:243
+msgid "Turkmenistan"
+msgstr ""
+
+#: helper/data.php:244
+msgid "Uganda"
+msgstr ""
+
+#: helper/data.php:245
+msgid "Ukraine"
+msgstr ""
+
+#: helper/data.php:246
+msgid "United Arab Emirates"
+msgstr ""
+
+#: helper/data.php:247
+msgid "United Kingdom"
+msgstr ""
+
+#: helper/data.php:248
+msgid "United States"
+msgstr ""
+
+#: helper/data.php:249
+msgid "Uruguay"
+msgstr ""
+
+#: helper/data.php:250
+msgid "Uzbekistan"
+msgstr ""
+
+#: helper/data.php:251
+msgid "Vanuatu"
+msgstr ""
+
+#: helper/data.php:252
+msgid "Venezuela"
+msgstr ""
+
+#: helper/data.php:253
+msgid "Vietnam"
+msgstr ""
+
+#: helper/data.php:254
+msgid "Yemen"
+msgstr ""
+
+#: helper/data.php:255
+msgid "Zambia"
+msgstr ""
+
+#: helper/data.php:256
+msgid "Zimbabwe"
+msgstr ""
+
+#: helper/functions.php:192
+msgid "Min"
+msgstr ""
+
+#: helper/functions.php:194
+msgid "Max"
+msgstr ""
+
+#: helper/functions.php:206
+msgid "Placeholder"
+msgstr ""
+
+#: helper/functions.php:219
+msgid "Enable Multiselect?"
+msgstr ""
+
+#: helper/functions.php:231
+msgid "Label"
+msgstr ""
+
+#: helper/functions.php:232
+msgid "Value"
+msgstr ""
+
+#: helper/functions.php:487
+msgid "No service or provider selected"
+msgstr ""
+
+#: helper/queries.php:172
+msgid "guest"
+msgstr ""
+
+#: helper/queries.php:173
+msgid "guest@gmail.com"
+msgstr ""
+
+#: includes/class-admin.php:10
+msgid "Booking"
+msgstr ""
+
+#: includes/class-admin.php:11 includes/class-settings.php:28
+#: includes/class-settings.php:748
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:12 includes/class-appointments.php:12
+#: includes/class-appointments.php:18 includes/class-frontend.php:77
+msgid "Appointments"
+msgstr ""
+
+#: includes/class-appointments.php:11
+msgid "Appointment"
+msgstr ""
+
+#: includes/class-appointments.php:18
+msgid "Add New"
+msgstr ""
+
+#: includes/class-appointments.php:22
+msgid "Bulk Actions"
+msgstr ""
+
+#: includes/class-appointments.php:23 includes/class-appointments.php:51
+msgid "Delete"
+msgstr ""
+
+#: includes/class-appointments.php:25
+msgid "Apply"
+msgstr ""
+
+#: includes/class-appointments.php:28
+msgid "Search"
+msgstr ""
+
+#: includes/class-appointments.php:32
+msgid "No appointment avaliable."
+msgstr ""
+
+#: includes/class-appointments.php:51
+msgid "Edit"
+msgstr ""
+
+#: includes/class-appointments.php:86
+msgid "Group Meeting"
+msgstr ""
+
+#: includes/class-appointments.php:86
+msgid "One-on-One Meeting"
+msgstr ""
+
+#: includes/class-appointments.php:101 templates/admin/appointment-form.php:82
+msgid "Name"
+msgstr ""
+
+#: includes/class-appointments.php:102
+#: includes/class-booking-form-backend.php:28
+#: templates/admin/appointment-form.php:86
+msgid "Email"
+msgstr ""
+
+#: includes/class-appointments.php:103 templates/appointments.php:19
+msgid "Status"
+msgstr ""
+
+#: includes/class-appointments.php:104 templates/appointments.php:15
+msgid "Type"
+msgstr ""
+
+#: includes/class-appointments.php:105 includes/class-roles.php:11
+#: templates/appointments.php:14
+msgid "Provider"
+msgstr ""
+
+#: includes/class-appointments.php:106
+#: includes/class-booking-form-backend.php:11
+#: includes/class-providers-backend.php:11
+#: includes/class-services-backend.php:14
+#: includes/class-services-backend.php:59 templates/appointments.php:16
+#: templates/admin/appointment-form.php:103
+#: templates/admin/appointment-form.php:134
+msgid "Date"
+msgstr ""
+
+#: includes/class-appointments.php:162
+msgid "Error: Delete denied."
+msgstr ""
+
+#: includes/class-appointments.php:165
+msgid "appointments deleted successfully: "
+msgstr ""
+
+#: includes/class-booking-form-backend.php:10 includes/class-posttype.php:136
+msgid "Shortcode"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:27
+msgid "Text"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:29
+msgid "Textarea"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:30
+msgid "Select"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:31
+msgid "Number"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:32
+msgid "Checkbox"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:33
+msgid "Radio Buttons"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:34
+msgid "File"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:35
+msgid "Password"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:36
+msgid "URL"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:37
+msgid "TEL"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:38
+msgid "HTML"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:39
+msgid "Color"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:40
+msgid "Range"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:60
+#: includes/class-booking-form-backend.php:109
+msgid "Field Label"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:62
+#: includes/class-booking-form-backend.php:111
+msgid "Field Width"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:64
+#: includes/class-booking-form-backend.php:113
+msgid "Full"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:65
+#: includes/class-booking-form-backend.php:114
+msgid "Half"
+msgstr ""
+
+#: includes/class-booking-form-backend.php:67
+#: includes/class-booking-form-backend.php:116
+msgid "Description "
+msgstr ""
+
+#: includes/class-booking-form-backend.php:73
+#: includes/class-booking-form-backend.php:123
+msgid "Required?"
+msgstr ""
+
+#: includes/class-common.php:53
+msgid "Payment method missing"
+msgstr ""
+
+#: includes/class-common.php:57
+msgid "Invalid payment method"
+msgstr ""
+
+#: includes/class-common.php:61
+msgid "The appointment could not be created."
+msgstr ""
+
+#: includes/class-common.php:70
+msgid "Invalid amount"
+msgstr ""
+
+#: includes/class-common.php:75
+msgid "The payment could not be started."
+msgstr ""
+
+#: includes/class-common.php:178
+msgid "Profile successfully updated"
+msgstr ""
+
+#: includes/class-common.php:183 includes/class-common.php:192
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-common.php:255
+msgid "Appointment updated successfully."
+msgstr ""
+
+#: includes/class-common.php:426
+msgid "Cancellation is not allowed."
+msgstr ""
+
+#: includes/class-common.php:440
+msgid "Failed to delete record."
+msgstr ""
+
+#: includes/class-common.php:442
+msgid "Record deleted successfully."
+msgstr ""
+
+#: includes/class-common.php:469
+msgid "Date not selected"
+msgstr ""
+
+#: includes/class-frontend.php:56
+msgid "Login first to access profile"
+msgstr ""
+
+#: includes/class-frontend.php:67
+msgid "Dashboard"
+msgstr ""
+
+#: includes/class-frontend.php:72
+msgid "Account Detail"
+msgstr ""
+
+#: includes/class-frontend.php:82
+msgid "Logout"
+msgstr ""
+
+#: includes/class-frontend.php:105 includes/class-providers-backend.php:184
+#: includes/class-services-backend.php:190 includes/class-settings.php:1285
+msgid "Upload"
+msgstr ""
+
+#: includes/class-frontend.php:106
+msgid "Submit"
+msgstr ""
+
+#: includes/class-posttype.php:33 includes/class-posttype.php:34
+msgctxt "Custom post type name"
+msgid "Services"
+msgstr ""
+
+#: includes/class-posttype.php:35
+msgid "Add New Service"
+msgstr ""
+
+#: includes/class-posttype.php:36
+msgid "New Service"
+msgstr ""
+
+#: includes/class-posttype.php:37
+msgid "View Service"
+msgstr ""
+
+#: includes/class-posttype.php:38
+msgid "View Services"
+msgstr ""
+
+#: includes/class-posttype.php:39 includes/class-posttype.php:138
+#: includes/class-providers-backend.php:10
+msgid "Services"
+msgstr ""
+
+#: includes/class-posttype.php:40
+msgid "Search Service"
+msgstr ""
+
+#: includes/class-posttype.php:41
+msgid "Edit Service"
+msgstr ""
+
+#: includes/class-posttype.php:42
+msgid "Update Service"
+msgstr ""
+
+#: includes/class-posttype.php:43
+msgid "Service Not Found"
+msgstr ""
+
+#: includes/class-posttype.php:44
+msgid "Service not Found in Trash"
+msgstr ""
+
+#: includes/class-posttype.php:48 includes/class-posttype.php:80
+#: includes/class-posttype.php:117
+msgid "Description."
+msgstr ""
+
+#: includes/class-posttype.php:65 includes/class-posttype.php:66
+#: includes/class-posttype.php:67
+msgctxt "Custom post type name"
+msgid "Providers"
+msgstr ""
+
+#: includes/class-posttype.php:68
+msgid "Add New Provider"
+msgstr ""
+
+#: includes/class-posttype.php:69
+msgid "New Provider"
+msgstr ""
+
+#: includes/class-posttype.php:70
+msgid "View Provider"
+msgstr ""
+
+#: includes/class-posttype.php:71 includes/class-posttype.php:137
+msgid "Providers"
+msgstr ""
+
+#: includes/class-posttype.php:72
+msgid "Search Provider"
+msgstr ""
+
+#: includes/class-posttype.php:73
+msgid "Edit Provider"
+msgstr ""
+
+#: includes/class-posttype.php:74
+msgid "Update Provider"
+msgstr ""
+
+#: includes/class-posttype.php:75
+msgid "Provider Not Found"
+msgstr ""
+
+#: includes/class-posttype.php:76
+msgid "Provider not Found in Trash"
+msgstr ""
+
+#: includes/class-posttype.php:102 includes/class-posttype.php:103
+msgctxt "Custom post type name"
+msgid "Booking Form"
+msgstr ""
+
+#: includes/class-posttype.php:104
+msgid "Add Booking Form"
+msgstr ""
+
+#: includes/class-posttype.php:105
+msgid "Add New Booking Form"
+msgstr ""
+
+#: includes/class-posttype.php:106
+msgid "New Booking Form"
+msgstr ""
+
+#: includes/class-posttype.php:107
+msgid "View Booking Form"
+msgstr ""
+
+#: includes/class-posttype.php:108
+msgid "Booking Forms"
+msgstr ""
+
+#: includes/class-posttype.php:109
+msgid "Search Booking Form"
+msgstr ""
+
+#: includes/class-posttype.php:110
+msgid "Edit Booking Form"
+msgstr ""
+
+#: includes/class-posttype.php:111
+msgid "Update Booking Form"
+msgstr ""
+
+#: includes/class-posttype.php:112
+msgid "Booking Form Not Found"
+msgstr ""
+
+#: includes/class-posttype.php:113
+msgid "Booking Form not Found in Trash"
+msgstr ""
+
+#: includes/class-posttype.php:134
+msgid "General Fields"
+msgstr ""
+
+#: includes/class-posttype.php:135
+msgid "Drag here"
+msgstr ""
+
+#: includes/class-providers-backend.php:9
+msgid "Customer"
+msgstr ""
+
+#: includes/class-providers-backend.php:44
+msgid "Set Customer"
+msgstr ""
+
+#: includes/class-providers-backend.php:47
+msgid "Choose provider"
+msgstr ""
+
+#: includes/class-providers-backend.php:63
+msgid "Set Services"
+msgstr ""
+
+#: includes/class-providers-backend.php:88
+msgid "Time Schedule Slots (for Interval types Only)"
+msgstr ""
+
+#: includes/class-providers-backend.php:99
+msgid "to"
+msgstr ""
+
+#: includes/class-providers-backend.php:121
+msgid "Breaks Schedule (for Interval types Only)"
+msgstr ""
+
+#: includes/class-providers-backend.php:133
+#: includes/class-services-backend.php:82
+msgid "Starting Time"
+msgstr ""
+
+#: includes/class-providers-backend.php:134
+#: includes/class-services-backend.php:83
+msgid "Ending Time"
+msgstr ""
+
+#: includes/class-providers-backend.php:135
+#: includes/class-services-backend.php:86 templates/appointments.php:20
+msgid "Action"
+msgstr ""
+
+#: includes/class-providers-backend.php:157
+msgid "Holidays"
+msgstr ""
+
+#: includes/class-providers-backend.php:175
+msgid "Avatar"
+msgstr ""
+
+#: includes/class-providers-backend.php:185
+#: includes/class-services-backend.php:191 includes/class-settings.php:1286
+msgid "Remove"
+msgstr ""
+
+#: includes/class-services-backend.php:9
+msgid "Timing Type"
+msgstr ""
+
+#: includes/class-services-backend.php:10
+#: includes/class-services-backend.php:114
+msgid "Duration"
+msgstr ""
+
+#: includes/class-services-backend.php:11
+#: includes/class-services-backend.php:84
+msgid "Capacity"
+msgstr ""
+
+#: includes/class-services-backend.php:12
+#: includes/class-services-backend.php:143
+msgid "Multiple Booking"
+msgstr ""
+
+#: includes/class-services-backend.php:13
+#: includes/class-services-backend.php:85
+#: includes/class-services-backend.php:120 templates/appointments.php:18
+#: templates/admin/appointment-form.php:138
+msgid "Price"
+msgstr ""
+
+#: includes/class-services-backend.php:40
+msgid "No"
+msgstr ""
+
+#: includes/class-services-backend.php:55
+msgid "Appointment Time Types"
+msgstr ""
+
+#: includes/class-services-backend.php:57
+msgid "Interval"
+msgstr ""
+
+#: includes/class-services-backend.php:58
+msgid "Custom"
+msgstr ""
+
+#: includes/class-services-backend.php:63
+msgid "Time Slots"
+msgstr ""
+
+#: includes/class-services-backend.php:116
+#: includes/class-services-backend.php:127
+msgid "Set number in minutes"
+msgstr ""
+
+#: includes/class-services-backend.php:125
+msgid "Cleanup"
+msgstr ""
+
+#: includes/class-services-backend.php:131
+msgid "Max Capacity"
+msgstr ""
+
+#: includes/class-services-backend.php:133
+msgid "Set maximum number of customers to book that service."
+msgstr ""
+
+#: includes/class-services-backend.php:137
+msgid "Show Time In Range"
+msgstr ""
+
+#: includes/class-services-backend.php:139
+msgid "Show ending time of an appointment."
+msgstr ""
+
+#: includes/class-services-backend.php:145
+msgid "Enable/disable multiple bookings."
+msgstr ""
+
+#: includes/class-services-backend.php:149
+#: includes/class-services-backend.php:162
+msgid "Time Format"
+msgstr ""
+
+#: includes/class-services-backend.php:152
+msgid "12 Hours"
+msgstr ""
+
+#: includes/class-services-backend.php:153
+msgid "24 Hours"
+msgstr ""
+
+#: includes/class-services-backend.php:166
+msgid "Choose Form"
+msgstr ""
+
+#: includes/class-services-backend.php:181
+msgid "Logo"
+msgstr ""
+
+#: includes/class-settings.php:9
+msgid "General Settings"
+msgstr ""
+
+#: includes/class-settings.php:10
+msgid "Labels"
+msgstr ""
+
+#: includes/class-settings.php:11 includes/class-settings.php:221
+msgid "Display Settings"
+msgstr ""
+
+#: includes/class-settings.php:12
+msgid "App Integrations"
+msgstr ""
+
+#: includes/class-settings.php:13
+msgid "Payment Integrations"
+msgstr ""
+
+#: includes/class-settings.php:14 includes/class-settings.php:24
+msgid "Notification Settings"
+msgstr ""
+
+#: includes/class-settings.php:15 includes/class-settings.php:1363
+msgid "Quick Help"
+msgstr ""
+
+#: includes/class-settings.php:25
+msgid "Email Template"
+msgstr ""
+
+#: includes/class-settings.php:29 includes/class-settings.php:755
+msgid "Google"
+msgstr ""
+
+#: includes/class-settings.php:30 includes/class-settings.php:756
+msgid "Zoom"
+msgstr ""
+
+#: includes/class-settings.php:33
+msgid "Paypal"
+msgstr ""
+
+#: includes/class-settings.php:34
+msgid "Stripe"
+msgstr ""
+
+#: includes/class-settings.php:35 includes/class-settings.php:1067
+msgid "Bank Transfer"
+msgstr ""
+
+#: includes/class-settings.php:36
+msgid "Cash on Arrival"
+msgstr ""
+
+#: includes/class-settings.php:37 includes/class-settings.php:1180
+msgid "Jazz Cash"
+msgstr ""
+
+#: includes/class-settings.php:38 includes/class-settings.php:1224
+msgid "Easy Paisa"
+msgstr ""
+
+#: includes/class-settings.php:152
+msgid "Booking Calender Basic Settings"
+msgstr ""
+
+#: includes/class-settings.php:156
+msgid "Set Month Starting Week"
+msgstr ""
+
+#: includes/class-settings.php:158
+msgid "Sunday"
+msgstr ""
+
+#: includes/class-settings.php:159
+msgid "Monday"
+msgstr ""
+
+#: includes/class-settings.php:160
+msgid "Tuesday"
+msgstr ""
+
+#: includes/class-settings.php:161
+msgid "Wednesday"
+msgstr ""
+
+#: includes/class-settings.php:162
+msgid "Thursday"
+msgstr ""
+
+#: includes/class-settings.php:163
+msgid "Friday"
+msgstr ""
+
+#: includes/class-settings.php:164
+msgid "Saturday"
+msgstr ""
+
+#: includes/class-settings.php:170
+msgid "Calender Header Weeks Labels"
+msgstr ""
+
+#: includes/class-settings.php:172 includes/class-settings.php:182
+msgid "Full Labels"
+msgstr ""
+
+#: includes/class-settings.php:173 includes/class-settings.php:183
+msgid "Short Labels"
+msgstr ""
+
+#: includes/class-settings.php:179
+msgid "Month Labels"
+msgstr ""
+
+#: includes/class-settings.php:189
+msgid "Set Currency Symbol"
+msgstr ""
+
+#: includes/class-settings.php:199
+msgid "Set Currency Position"
+msgstr ""
+
+#: includes/class-settings.php:201
+msgid "Left"
+msgstr ""
+
+#: includes/class-settings.php:202
+msgid "Right"
+msgstr ""
+
+#: includes/class-settings.php:208
+msgid "Allow Cancellation"
+msgstr ""
+
+#: includes/class-settings.php:210
+msgid "Enable this option to allow customers to cancel their booking"
+msgstr ""
+
+#: includes/class-settings.php:223
+msgid " Calendar Header"
+msgstr ""
+
+#: includes/class-settings.php:226
+msgid "Header Color"
+msgstr ""
+
+#: includes/class-settings.php:232
+msgid "Header Text Color"
+msgstr ""
+
+#: includes/class-settings.php:238
+msgid "Navigation Color"
+msgstr ""
+
+#: includes/class-settings.php:244
+msgid "Navigation Hover Color"
+msgstr ""
+
+#: includes/class-settings.php:248
+msgid " Calendar Body"
+msgstr ""
+
+#: includes/class-settings.php:251
+msgid "Date Slots Color"
+msgstr ""
+
+#: includes/class-settings.php:257
+msgid "Date Slots Text Color"
+msgstr ""
+
+#: includes/class-settings.php:263
+msgid "Date Slots Hover Color"
+msgstr ""
+
+#: includes/class-settings.php:269
+msgid "Date Slots Hover Text Color"
+msgstr ""
+
+#: includes/class-settings.php:275
+msgid "Unavailable Date Slots Color"
+msgstr ""
+
+#: includes/class-settings.php:281
+msgid "Unavailable Date Slots Text Color"
+msgstr ""
+
+#: includes/class-settings.php:287
+msgid "Current Date Color"
+msgstr ""
+
+#: includes/class-settings.php:293
+msgid "Current Date Text Color"
+msgstr ""
+
+#: includes/class-settings.php:299
+msgid "Selected Date Background Color"
+msgstr ""
+
+#: includes/class-settings.php:305
+msgid "Selecetd Date Text Color"
+msgstr ""
+
+#: includes/class-settings.php:311
+msgid "Timing Slots Color"
+msgstr ""
+
+#: includes/class-settings.php:317
+msgid "Timing Slots Text Color"
+msgstr ""
+
+#: includes/class-settings.php:323
+msgid "Time Slot Selected Color"
+msgstr ""
+
+#: includes/class-settings.php:329
+msgid "Time Slot Selected Text Color"
+msgstr ""
+
+#: includes/class-settings.php:335
+msgid "Timing Slot Hover Background Color"
+msgstr ""
+
+#: includes/class-settings.php:341
+msgid "Timing Slot Hover Text Color"
+msgstr ""
+
+#: includes/class-settings.php:345
+msgid " Calendar Footer"
+msgstr ""
+
+#: includes/class-settings.php:348
+msgid "Submit Button Color"
+msgstr ""
+
+#: includes/class-settings.php:354
+msgid "Submit Button Text Color"
+msgstr ""
+
+#: includes/class-settings.php:360
+msgid "Loader Color"
+msgstr ""
+
+#: includes/class-settings.php:372
+msgid "Label Settings"
+msgstr ""
+
+#: includes/class-settings.php:376
+msgid "Booking Cost Label"
+msgstr ""
+
+#: includes/class-settings.php:382
+msgid "Price Label"
+msgstr ""
+
+#: includes/class-settings.php:388
+msgid "Submit Booking Label"
+msgstr ""
+
+#: includes/class-settings.php:394
+msgid "Change AM Label"
+msgstr ""
+
+#: includes/class-settings.php:400
+msgid "Change PM Label"
+msgstr ""
+
+#: includes/class-settings.php:404
+msgid "Week Short Labels"
+msgstr ""
+
+#: includes/class-settings.php:407
+msgid "Monday Short Label"
+msgstr ""
+
+#: includes/class-settings.php:413
+msgid "Tuesday Short Label"
+msgstr ""
+
+#: includes/class-settings.php:419
+msgid "Wednesday Short Label"
+msgstr ""
+
+#: includes/class-settings.php:425
+msgid "Thursday Short Label"
+msgstr ""
+
+#: includes/class-settings.php:431
+msgid "Friday Short Label"
+msgstr ""
+
+#: includes/class-settings.php:437
+msgid "Saturday Short Label"
+msgstr ""
+
+#: includes/class-settings.php:443
+msgid "Sunday Short Label"
+msgstr ""
+
+#: includes/class-settings.php:447
+msgid "Week Full Labels"
+msgstr ""
+
+#: includes/class-settings.php:450
+msgid "Monday Full Label"
+msgstr ""
+
+#: includes/class-settings.php:456
+msgid "Tuesday Full Label"
+msgstr ""
+
+#: includes/class-settings.php:462
+msgid "Wednesday Full Label"
+msgstr ""
+
+#: includes/class-settings.php:468
+msgid "Thursday Full Label"
+msgstr ""
+
+#: includes/class-settings.php:474
+msgid "Friday Full Label"
+msgstr ""
+
+#: includes/class-settings.php:480
+msgid "Saturday Full Label"
+msgstr ""
+
+#: includes/class-settings.php:486
+msgid "Sunday Full Label"
+msgstr ""
+
+#: includes/class-settings.php:490
+msgid "Month Short Labels"
+msgstr ""
+
+#: includes/class-settings.php:493
+msgid "January Short Label"
+msgstr ""
+
+#: includes/class-settings.php:499
+msgid "February Short Label"
+msgstr ""
+
+#: includes/class-settings.php:505
+msgid "March Short Label"
+msgstr ""
+
+#: includes/class-settings.php:511
+msgid "April Short Label"
+msgstr ""
+
+#: includes/class-settings.php:517
+msgid "May Short Label"
+msgstr ""
+
+#: includes/class-settings.php:523
+msgid "June Short Label"
+msgstr ""
+
+#: includes/class-settings.php:529
+msgid "July Short Label"
+msgstr ""
+
+#: includes/class-settings.php:535
+msgid "August Short Label"
+msgstr ""
+
+#: includes/class-settings.php:541
+msgid "September Short Label"
+msgstr ""
+
+#: includes/class-settings.php:547
+msgid "October Short Label"
+msgstr ""
+
+#: includes/class-settings.php:553
+msgid "November Short Label"
+msgstr ""
+
+#: includes/class-settings.php:559
+msgid "December Short Label"
+msgstr ""
+
+#: includes/class-settings.php:563
+msgid "Month Full Labels"
+msgstr ""
+
+#: includes/class-settings.php:566
+msgid "January Full Label"
+msgstr ""
+
+#: includes/class-settings.php:572
+msgid "February Full Label"
+msgstr ""
+
+#: includes/class-settings.php:578
+msgid "March Full Label"
+msgstr ""
+
+#: includes/class-settings.php:584
+msgid "April Full Label"
+msgstr ""
+
+#: includes/class-settings.php:590
+msgid "May Full Label"
+msgstr ""
+
+#: includes/class-settings.php:596
+msgid "June Full Label"
+msgstr ""
+
+#: includes/class-settings.php:602
+msgid "July Full Label"
+msgstr ""
+
+#: includes/class-settings.php:608
+msgid "August Full Label"
+msgstr ""
+
+#: includes/class-settings.php:614
+msgid "September Full Label"
+msgstr ""
+
+#: includes/class-settings.php:620
+msgid "October Full Label"
+msgstr ""
+
+#: includes/class-settings.php:626
+msgid "November Full Label"
+msgstr ""
+
+#: includes/class-settings.php:632
+msgid "December Full Label"
+msgstr ""
+
+#: includes/class-settings.php:638
+msgid "Booking Successful Message"
+msgstr ""
+
+#: includes/class-settings.php:644
+msgid "Booking Failure Message"
+msgstr ""
+
+#: includes/class-settings.php:656
+msgid "Booking Emails"
+msgstr ""
+
+#: includes/class-settings.php:658
+msgid "Appointment Confirmation Email For Client"
+msgstr ""
+
+#: includes/class-settings.php:661 includes/class-settings.php:682
+#: includes/class-settings.php:703 includes/class-settings.php:724
+#: includes/class-settings.php:854 includes/class-settings.php:946
+#: includes/class-settings.php:1071 includes/class-settings.php:1147
+#: includes/class-settings.php:1184 includes/class-settings.php:1228
+msgid "Enable"
+msgstr ""
+
+#: includes/class-settings.php:663
+msgid "Enable this option to send email when the appointment is confirmed."
+msgstr ""
+
+#: includes/class-settings.php:668 includes/class-settings.php:689
+#: includes/class-settings.php:710 includes/class-settings.php:731
+msgid "Email Subject"
+msgstr ""
+
+#: includes/class-settings.php:673 includes/class-settings.php:694
+#: includes/class-settings.php:715 includes/class-settings.php:736
+msgid "Email Body"
+msgstr ""
+
+#: includes/class-settings.php:679
+msgid "Appointment Reminder Email"
+msgstr ""
+
+#: includes/class-settings.php:684
+msgid "Enable this option to send reminder email."
+msgstr ""
+
+#: includes/class-settings.php:700
+msgid "Appointment Cancellation Email"
+msgstr ""
+
+#: includes/class-settings.php:705
+msgid "Enable this option to send email on cancellation."
+msgstr ""
+
+#: includes/class-settings.php:721
+msgid "Appointment Reschedule Email"
+msgstr ""
+
+#: includes/class-settings.php:726
+msgid "Enable this option to send email on appointment reschedule."
+msgstr ""
+
+#: includes/class-settings.php:752
+msgid "Choose Provider"
+msgstr ""
+
+#: includes/class-settings.php:772
+msgid "Google Settings"
+msgstr ""
+
+#: includes/class-settings.php:776 includes/class-settings.php:820
+#: includes/class-settings.php:868
+msgid "Client ID"
+msgstr ""
+
+#: includes/class-settings.php:783 includes/class-settings.php:827
+#: includes/class-settings.php:875
+msgid "Client Secret"
+msgstr ""
+
+#: includes/class-settings.php:789 includes/class-settings.php:792
+msgid "Connect Google"
+msgstr ""
+
+#: includes/class-settings.php:796
+msgid "Connected as"
+msgstr ""
+
+#: includes/class-settings.php:798 includes/class-settings.php:838
+msgid "Connected"
+msgstr ""
+
+#: includes/class-settings.php:816
+msgid "Zoom Settings"
+msgstr ""
+
+#: includes/class-settings.php:833 includes/class-settings.php:836
+msgid "Connect Zoom"
+msgstr ""
+
+#: includes/class-settings.php:850
+msgid "Paypal Settings"
+msgstr ""
+
+#: includes/class-settings.php:861 includes/class-settings.php:964
+#: includes/class-settings.php:1078 includes/class-settings.php:1154
+#: includes/class-settings.php:1191 includes/class-settings.php:1235
+#: templates/appointments.php:12
+msgid "Title"
+msgstr ""
+
+#: includes/class-settings.php:882 includes/class-settings.php:1047
+#: includes/class-settings.php:1085 includes/class-settings.php:1161
+#: includes/class-settings.php:1205 includes/class-settings.php:1249
+msgid "Instructions"
+msgstr ""
+
+#: includes/class-settings.php:889 includes/class-settings.php:954
+msgid "Mode"
+msgstr ""
+
+#: includes/class-settings.php:892
+msgid "Sandbox"
+msgstr ""
+
+#: includes/class-settings.php:893 includes/class-settings.php:958
+msgid "Live"
+msgstr ""
+
+#: includes/class-settings.php:899
+msgid "Webhook ID"
+msgstr ""
+
+#: includes/class-settings.php:902
+msgid ""
+"Shown in the PayPal developer dashboard (My Apps & Credentials > your app > "
+"Webhooks) after you add the webhook URL below. Use the one of the mode "
+"selected here."
+msgstr ""
+
+#: includes/class-settings.php:906 includes/class-settings.php:1016
+msgid "Webhook URL"
+msgstr ""
+
+#: includes/class-settings.php:909
+msgid ""
+"Add this URL in PayPal and subscribe it to these events: CHECKOUT.ORDER."
+"APPROVED and PAYMENT.CAPTURE.COMPLETED."
+msgstr ""
+
+#: includes/class-settings.php:914
+msgid "Return URL"
+msgstr ""
+
+#: includes/class-settings.php:917
+msgid ""
+"The page with the booking form, where the customer comes back after paying. "
+"Leave empty to use the Stripe success URL (or the home page)."
+msgstr ""
+
+#: includes/class-settings.php:922 includes/class-settings.php:1031
+msgid "Cancel URL"
+msgstr ""
+
+#: includes/class-settings.php:925
+msgid ""
+"Where the customer lands when they cancel on PayPal. Leave empty to use the "
+"same page as the return URL."
+msgstr ""
+
+#: includes/class-settings.php:930 includes/class-settings.php:1054
+#: includes/class-settings.php:1131 includes/class-settings.php:1168
+#: includes/class-settings.php:1212 includes/class-settings.php:1256
+msgid "is Recommended?"
+msgstr ""
+
+#: includes/class-settings.php:942
+msgid "Stripe Settings"
+msgstr ""
+
+#: includes/class-settings.php:949
+msgid "Enable stripe payment."
+msgstr ""
+
+#: includes/class-settings.php:957
+msgid "Test"
+msgstr ""
+
+#: includes/class-settings.php:971
+msgid "Test Secret Key"
+msgstr ""
+
+#: includes/class-settings.php:978
+msgid "Test Publishable Key"
+msgstr ""
+
+#: includes/class-settings.php:985
+msgid "Live Secret Key"
+msgstr ""
+
+#: includes/class-settings.php:992
+msgid "Live Publishable Key"
+msgstr ""
+
+#: includes/class-settings.php:999
+msgid "Test Webhook Signing Secret"
+msgstr ""
+
+#: includes/class-settings.php:1006
+msgid "Live Webhook Signing Secret"
+msgstr ""
+
+#: includes/class-settings.php:1009
+msgid ""
+"The signing secret (whsec_...) of the webhook endpoint in the Stripe "
+"dashboard, for the mode selected above."
+msgstr ""
+
+#: includes/class-settings.php:1011
+msgid ""
+"No signing secret saved yet: Stripe webhook requests are rejected until you "
+"paste it here."
+msgstr ""
+
+#: includes/class-settings.php:1019
+msgid "Subscribe this endpoint to the event: checkout.session.completed."
+msgstr ""
+
+#: includes/class-settings.php:1024
+msgid "Success URL"
+msgstr ""
+
+#: includes/class-settings.php:1034
+msgid ""
+"Where the customer returns to when they leave the Stripe page without "
+"paying. Leave empty to show no back link."
+msgstr ""
+
+#: includes/class-settings.php:1039
+msgid "Product Name"
+msgstr ""
+
+#: includes/class-settings.php:1042
+msgid "The line item name shown on the Stripe checkout page."
+msgstr ""
+
+#: includes/class-settings.php:1057
+msgid "Is this payment gateway recommended?"
+msgstr ""
+
+#: includes/class-settings.php:1092
+msgid "Bank Name"
+msgstr ""
+
+#: includes/class-settings.php:1099 includes/class-settings.php:1198
+#: includes/class-settings.php:1242
+msgid "Account Number"
+msgstr ""
+
+#: includes/class-settings.php:1106
+msgid "IBAN"
+msgstr ""
+
+#: includes/class-settings.php:1113
+msgid "SWIFT"
+msgstr ""
+
+#: includes/class-settings.php:1120
+msgid "Country"
+msgstr ""
+
+#: includes/class-settings.php:1143
+msgid "Cash Payment"
+msgstr ""
+
+#: includes/class-settings.php:1269
+msgid "Email Settings"
+msgstr ""
+
+#: includes/class-settings.php:1276
+msgid "Template Logo"
+msgstr ""
+
+#: includes/class-settings.php:1292
+msgid "Email From Name"
+msgstr ""
+
+#: includes/class-settings.php:1298
+msgid "From Email"
+msgstr ""
+
+#: includes/class-settings.php:1304
+msgid "Email Header Background Color"
+msgstr ""
+
+#: includes/class-settings.php:1311
+msgid "Email Header Text Color"
+msgstr ""
+
+#: includes/class-settings.php:1318
+msgid "Email Body Color"
+msgstr ""
+
+#: includes/class-settings.php:1325
+msgid "Email Body Text Color"
+msgstr ""
+
+#: includes/class-settings.php:1332
+msgid "Email Footer Background Color"
+msgstr ""
+
+#: includes/class-settings.php:1339
+msgid "Email Footer Text Color"
+msgstr ""
+
+#: includes/class-settings.php:1346
+msgid "Email Template Header Text"
+msgstr ""
+
+#: includes/class-settings.php:1353
+msgid "Email Template Footer Text"
+msgstr ""
+
+#: includes/class-settings.php:1364
+msgid ""
+"Add {wpmajesty_booking_calendar} to display calender for bookings and "
+"appointments."
+msgstr ""
+
+#: includes/class-settings.php:1365
+msgid ""
+"Add {wpmajesty_booking_profile} to display profile page of the customer."
+msgstr ""
+
+#: includes/class-settings.php:1367
+msgid "Customer name."
+msgstr ""
+
+#: includes/class-settings.php:1369
+msgid "Appointment date."
+msgstr ""
+
+#: includes/class-settings.php:1371
+msgid "Starting time of appointment."
+msgstr ""
+
+#: includes/class-settings.php:1373
+msgid "Ending time of appointment."
+msgstr ""
+
+#: includes/class-settings.php:1375
+msgid "Connected service meeting link."
+msgstr ""
+
+#: includes/class-settings.php:1377
+msgid "Provider Name."
+msgstr ""
+
+#: includes/class-settings.php:1379
+msgid "Service title."
+msgstr ""
+
+#: integration/payment-gateways/class-be-paypal-gateway.php:50
+#: integration/payment-gateways/class-be-stripe-gateway.php:55
+msgid "Invalid payment data."
+msgstr ""
+
+#: integration/payment-gateways/class-be-paypal-gateway.php:76
+msgid "PayPal could not create the order."
+msgstr ""
+
+#: integration/payment-gateways/class-be-paypal-gateway.php:86
+msgid "PayPal did not return an approval link."
+msgstr ""
+
+#: integration/payment-gateways/class-be-paypal-gateway.php:153
+msgid "PayPal credentials are missing or invalid."
+msgstr ""
+
+#: integration/payment-gateways/class-be-paypal-gateway.php:177
+msgid "PayPal request failed."
+msgstr ""
+
+#: integration/payment-gateways/class-be-stripe-gateway.php:49
+msgid "Stripe is not configured."
+msgstr ""
+
+#: integration/payment-gateways/class-be-stripe-gateway.php:89
+msgid "Stripe could not create a Checkout Session."
+msgstr ""
+
+#: templates/account-detail.php:9
+msgid "First Name"
+msgstr ""
+
+#: templates/account-detail.php:13
+msgid "Last Name"
+msgstr ""
+
+#: templates/account-detail.php:17
+msgid "Nick Name"
+msgstr ""
+
+#: templates/account-detail.php:21
+msgid "Website"
+msgstr ""
+
+#: templates/account-detail.php:25
+msgid "About Yourself"
+msgstr ""
+
+#: templates/account-detail.php:26
+msgid "Biographical Info"
+msgstr ""
+
+#: templates/account-detail.php:30
+msgid "Current password"
+msgstr ""
+
+#: templates/account-detail.php:32 templates/account-detail.php:37
+msgid "leave blank to leave unchanged"
+msgstr ""
+
+#: templates/account-detail.php:35
+msgid "New password"
+msgstr ""
+
+#: templates/account-detail.php:41
+msgid "Save changes"
+msgstr ""
+
+#: templates/appointments.php:13
+msgid "Service"
+msgstr ""
+
+#: templates/appointments.php:17
+msgid "Time"
+msgstr ""
+
+#: templates/appointments.php:47
+msgid "No appointments"
+msgstr ""
+
+#: templates/archive-wpmajesty_services.php:35
+#: templates/archive-wpmajesty_services.php:47
+msgid "Minutes"
+msgstr ""
+
+#: templates/archive-wpmajesty_services.php:50
+msgid "slot has no time set"
+msgstr ""
+
+#: templates/archive-wpmajesty_services.php:57
+msgid "A day"
+msgstr ""
+
+#: templates/archive-wpmajesty_services.php:64
+msgid "View Details"
+msgstr ""
+
+#: templates/dashboard.php:14
+#, php-format
+msgid "Hello %1$s (not %1$s? <a href=\"%2$s\">Log out</a>)"
+msgstr ""
+
+#: templates/dashboard.php:35 templates/admin/appointment-form.php:177
+msgid "Processing"
+msgstr ""
+
+#: templates/dashboard.php:38
+msgid "Confirm"
+msgstr ""
+
+#: templates/dashboard.php:41 templates/admin/appointment-form.php:180
+msgid "Completed"
+msgstr ""
+
+#: templates/dashboard.php:44
+msgid "Cancelled"
+msgstr ""
+
+#: templates/dashboard.php:47
+msgid "Failed"
+msgstr ""
+
+#: templates/dashboard.php:50
+msgid "Refunded"
+msgstr ""
+
+#: templates/dashboard.php:53 templates/admin/appointment-form.php:72
+#: templates/admin/appointment-form.php:176
+msgid "Pending"
+msgstr ""
+
+#: templates/admin/appointment-form.php:46
+msgid "Edit Appointment"
+msgstr ""
+
+#: templates/admin/appointment-form.php:49
+msgid "ID"
+msgstr ""
+
+#: templates/admin/appointment-form.php:53
+msgid "Reminder 1"
+msgstr ""
+
+#: templates/admin/appointment-form.php:55
+#: templates/admin/appointment-form.php:61
+msgid "Reminder sent."
+msgstr ""
+
+#: templates/admin/appointment-form.php:55
+#: templates/admin/appointment-form.php:61
+msgid "No Reminder sent."
+msgstr ""
+
+#: templates/admin/appointment-form.php:59
+msgid "Reminder 2"
+msgstr ""
+
+#: templates/admin/appointment-form.php:65
+msgid "Payment Method"
+msgstr ""
+
+#: templates/admin/appointment-form.php:69
+msgid "Payment Status"
+msgstr ""
+
+#: templates/admin/appointment-form.php:73
+msgid "Paid"
+msgstr ""
+
+#: templates/admin/appointment-form.php:78
+msgid "Payment Order ID"
+msgstr ""
+
+#: templates/admin/appointment-form.php:90
+msgid "Booking Date"
+msgstr ""
+
+#: templates/admin/appointment-form.php:94
+msgid "Meeting Link"
+msgstr ""
+
+#: templates/admin/appointment-form.php:98
+msgid "Date Type"
+msgstr ""
+
+#: templates/admin/appointment-form.php:101
+msgid "Custom Time Slot"
+msgstr ""
+
+#: templates/admin/appointment-form.php:102
+msgid "Interval Time Slot"
+msgstr ""
+
+#: templates/admin/appointment-form.php:108
+msgid "Service ID"
+msgstr ""
+
+#: templates/admin/appointment-form.php:120
+msgid "Provider ID"
+msgstr ""
+
+#: templates/admin/appointment-form.php:143
+#: templates/admin/appointment-form.php:147
+#: templates/admin/appointment-form.php:152
+msgid "Start Time"
+msgstr ""
+
+#: templates/admin/appointment-form.php:156
+msgid "End Time"
+msgstr ""
+
+#: templates/admin/appointment-form.php:161
+msgid "Timezone"
+msgstr ""
+
+#: templates/admin/appointment-form.php:166
+msgid "Appointment User"
+msgstr ""
+
+#: templates/admin/appointment-form.php:173
+msgid "Appointment Status"
+msgstr ""
+
+#: templates/admin/appointment-form.php:178
+msgid "Confirmed"
+msgstr ""
+
+#: templates/admin/appointment-form.php:185
+msgid "Form Data"
+msgstr ""
+
+#: templates/admin/appointment-form.php:227
+msgid "View"
+msgstr ""
+
+#: templates/admin/appointment-form.php:245
+msgid "Save"
+msgstr ""

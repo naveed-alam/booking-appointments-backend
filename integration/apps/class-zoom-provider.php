@@ -1,11 +1,11 @@
 <?php
-namespace WPB_BOOKING;
+namespace WPMAJESTY_BOOKING;
 
 if (!defined('ABSPATH')) exit;
 
-use MeetingProvider;
+use WPMAJESTY_Meeting_Provider;
 
-class ZoomProvider implements MeetingProvider {
+class ZoomProvider implements WPMAJESTY_Meeting_Provider {
 
     private $token_service;
 
@@ -65,14 +65,14 @@ class ZoomProvider implements MeetingProvider {
     }
 
     public function is_connected() {
-        return (bool) get_option('zoom_access_token');
+        return (bool) get_option('wpmajesty_zoom_access_token');
     }
 	
 	function get_zoom_access_token() {
-		$access_token  = get_option('zoom_access_token');
-		$refresh_token = get_option('zoom_refresh_token');
-		$token_time    = (int) get_option('zoom_token_time', 0);
-		$expires_in    = (int) get_option('zoom_expires_in', 0);
+		$access_token  = get_option('wpmajesty_zoom_access_token');
+		$refresh_token = get_option('wpmajesty_zoom_refresh_token');
+		$token_time    = (int) get_option('wpmajesty_zoom_token_time', 0);
+		$expires_in    = (int) get_option('wpmajesty_zoom_expires_in', 0);
 
 		// safety buffer (60 seconds)
 		$is_expired = (time() > ($token_time + $expires_in - 60));
@@ -83,8 +83,8 @@ class ZoomProvider implements MeetingProvider {
 		}
 
 		// ❌ 2. If expired → refresh token
-		$client_id     = get_option('be_zoom_client_id');
-		$client_secret = get_option('be_zoom_secret_id');
+		$client_id     = get_option('wpmajesty_zoom_client_id');
+		$client_secret = get_option('wpmajesty_zoom_secret_id');
 
 		$response = wp_remote_post('https://zoom.us/oauth/token', [
 			'headers' => [
@@ -103,10 +103,10 @@ class ZoomProvider implements MeetingProvider {
 		}
 
 		// ✅ Save new tokens (IMPORTANT: Zoom rotates refresh token)
-		update_option('zoom_access_token', $body['access_token']);
-		update_option('zoom_refresh_token', $body['refresh_token']);
-		update_option('zoom_token_time', time());
-		update_option('zoom_expires_in', $body['expires_in']);
+		update_option('wpmajesty_zoom_access_token', $body['access_token']);
+		update_option('wpmajesty_zoom_refresh_token', $body['refresh_token']);
+		update_option('wpmajesty_zoom_token_time', time());
+		update_option('wpmajesty_zoom_expires_in', $body['expires_in']);
 
 		return $body['access_token'];
 	}
@@ -120,8 +120,8 @@ class ZoomOAuthHandler {
 
     public function zoom_maybe_handle() {
          if ( isset( $_GET['code'] ) && $_GET['state'] === 'zoom' ) {
-			$client_id = get_option( 'be_zoom_client_id' );
-			$client_secret = get_option( 'be_zoom_secret_id' );
+			$client_id = get_option( 'wpmajesty_zoom_client_id' );
+			$client_secret = get_option( 'wpmajesty_zoom_secret_id' );
 			$code  = sanitize_text_field($_GET['code']);
 			$response = wp_remote_post('https://zoom.us/oauth/token', [
 				'headers' => [
@@ -139,13 +139,13 @@ class ZoomOAuthHandler {
 			}
 			$body = wp_remote_retrieve_body($response);
 			$data = json_decode($body, true); 
-			update_option('zoom_access_token', $data['access_token']);
-			update_option('zoom_refresh_token', $data['refresh_token']);
-			update_option('zoom_token_time', time());
-			update_option('zoom_api_url', $data['api_url']);
-			update_option('zoom_expires_in', $data['expires_in']); 
+			update_option('wpmajesty_zoom_access_token', $data['access_token']);
+			update_option('wpmajesty_zoom_refresh_token', $data['refresh_token']);
+			update_option('wpmajesty_zoom_token_time', time());
+			update_option('wpmajesty_zoom_api_url', $data['api_url']);
+			update_option('wpmajesty_zoom_expires_in', $data['expires_in']); 
 			$redirect_back = add_query_arg(array(
-				'page'          => 'be-booking-calender',
+				'page'          => 'wpmajesty-booking-calender',
 				'tab'           => 'app-integrations',
 				'section' => 'zoom'
 			), admin_url( 'admin.php' ) );
@@ -158,7 +158,7 @@ class ZoomOAuthHandler {
 
 		return "https://zoom.us/oauth/authorize?" . http_build_query(array(
             'response_type' => 'code',
-            'client_id'     => get_option( 'be_zoom_client_id' ),
+            'client_id'     => get_option( 'wpmajesty_zoom_client_id' ),
             'redirect_uri'  => site_url(),
 			'state' => 'zoom'
         ));

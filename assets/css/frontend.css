@@ -1,19 +1,19 @@
-.be_user_profile_page{
+.wpmajesty_user_profile_page{
   	overflow:hidden;
   	width: 100%;
 	display:flex;
 	gap:5px;
 }
-.be_cancel_appointment{
+.wpmajesty_cancel_appointment{
 	cursor:pointer;
 }
-span.be_password_error {
+span.wpmajesty_password_error {
     color: #d00;
 }
-.be_profile_endpoints ul{
+.wpmajesty_profile_endpoints ul{
   list-style: none;
 }
-.be_user_profile_endpoints{
+.wpmajesty_user_profile_endpoints{
     width: 100%;
     float: none;
     overflow: hidden;
@@ -21,20 +21,20 @@ span.be_password_error {
 .be-clear {
     clear: both;
 }
-.be-position-top span.be_dashicon {
+.be-position-top span.wpmajesty_dashicon {
     margin-left: 10px;
 }
-.be_profile_endpoints ul{
+.wpmajesty_profile_endpoints ul{
 	background: #ffffff;
 	list-style: none;
 	margin: 0;
 	border: 1px solid #ccc;
 	padding: 0;
 }
-.be_profile_endpoints li {
+.wpmajesty_profile_endpoints li {
     border-bottom: 1px solid #ccc;
 }
-.be_profile_endpoints li a {
+.wpmajesty_profile_endpoints li a {
     color: black;
     padding: 10px;
     text-decoration: none;
@@ -42,28 +42,28 @@ span.be_password_error {
     line-height: 28px;
     font-size: 16px;
 }
-.be_dashicon {
+.wpmajesty_dashicon {
     float: right;
     line-height: 30px;
 }
-.be_custom_avatar {
+.wpmajesty_custom_avatar {
     position: relative;
     margin-bottom: 15px;
 }
-.be_custom_avatar img {
+.wpmajesty_custom_avatar img {
     max-width: 150px;
     display: block;
     margin: 0 auto;
     margin-bottom: 15px;
 }
-.be_custom_avatar form {
+.wpmajesty_custom_avatar form {
     margin: 0 auto;
     text-align: center;
 }
-.be_submit:hover{
+.wpmajesty_submit:hover{
   box-shadow: none;
 }
-input#be_file{
+input#wpmajesty_file{
   height: 0;
   overflow: hidden;
   width: 0;
@@ -92,28 +92,28 @@ label.be-button {
   display: block;
 }
 /* account detail */
-p.be_fields:nth-child(odd) {
+p.wpmajesty_fields:nth-child(odd) {
     margin-right: 15px;
 }
-.be_input_field {
+.wpmajesty_input_field {
     width: 97%;
     color: #000;
 }
 /* media queries */
 @media screen and ( max-width : 767px ) {
-    .be_user_profile_endpoints {
+    .wpmajesty_user_profile_endpoints {
         padding-top: 15px;
         clear: both;
     }
-    p.be_fields:nth-child(odd) {
+    p.wpmajesty_fields:nth-child(odd) {
         margin-right: 0;
     }
 }
 @media screen and ( min-width : 768px ) {
-    .be_user_profile_endpoints{
+    .wpmajesty_user_profile_endpoints{
         width: 67%;
     }
-    .be_custom_avatar {
+    .wpmajesty_custom_avatar {
         width: 30%;
     }
     .be-fields-half {
@@ -121,39 +121,40 @@ p.be_fields:nth-child(odd) {
         float: left;
 		margin-right: 2%;
     }
-    .be-position-right .be_custom_avatar {
+    .be-position-right .wpmajesty_custom_avatar {
         float: right;
     }
-    be-position-top .be_custom_avatar {
+    be-position-top .wpmajesty_custom_avatar {
         margin: 15px auto;
     }
-    .be-position-top .be_profile_endpoints, .be-position-top .be_user_profile_endpoints {
+    .be-position-top .wpmajesty_profile_endpoints, .be-position-top .wpmajesty_user_profile_endpoints {
         width: 100%;
         overflow: hidden;
     }
     .be-position-top ul li {
         float: left;
     }
-    .be-position-top .be_profile_endpoints ul {
+    .be-position-top .wpmajesty_profile_endpoints ul {
         overflow: hidden;
     }
 }
 @media screen and ( min-width : 1000px ) {
-    .be_profile_endpoints {
+    .wpmajesty_profile_endpoints {
         width: 20%;
     }
-    .be_user_profile_endpoints{
+    .wpmajesty_user_profile_endpoints{
         width: 77%;
     }
-    .be_custom_avatar {
+    .wpmajesty_custom_avatar {
         width: 20%;
     }
 }
-.be_profile_endpoints li i{
+.wpmajesty_profile_endpoints li i,
+.wpmajesty_profile_endpoints li .dashicons{
       float: right;
       line-height: 1.6;
   }
-  .be_loading {
+  .wpmajesty_loading {
       display:none;
 	-webkit-animation: rotation 1s infinite linear;
 }
@@ -165,7 +166,7 @@ p.be_fields:nth-child(odd) {
 		-webkit-transform: rotate(359deg);
 	}
 }
-.be_my_bookings_status.booking_row div {
+.wpmajesty_my_bookings_status.booking_row div {
     padding: 18px;
     margin: 6px;
 }

@@ -1,8 +1,8 @@
 <?php
-namespace WPB_BOOKING;
+namespace WPMAJESTY_BOOKING;
 if (!defined('ABSPATH')) exit;
-use MeetingProvider;
-class GoogleProvider implements MeetingProvider {
+use WPMAJESTY_Meeting_Provider;
+class GoogleProvider implements WPMAJESTY_Meeting_Provider {
     
     private $token_service;
 
@@ -69,25 +69,25 @@ class GoogleProvider implements MeetingProvider {
 		return $link;
     }
     public function is_connected() {
-// 		update_option("be_google_connected_{$user_id}", '');
-        return (bool) get_option("be_google_refresh_token");
+// 		update_option("wpmajesty_google_connected_{$user_id}", '');
+        return (bool) get_option("wpmajesty_google_refresh_token");
     }
 }
 // new GoogleProvider();
 class GoogleTokenService {
     public static function get_access_token() {
-        $stored = get_option('be_google_access_token');
+        $stored = get_option('wpmajesty_google_access_token');
 		if ( !empty($stored['token']) && $stored['expires'] > time() ) {
 			return $stored['token'];
 		}
-		$refresh_token = get_option( 'be_google_refresh_token' ); // token generated when try to connect to google account.
+		$refresh_token = get_option( 'wpmajesty_google_refresh_token' ); // token generated when try to connect to google account.
 		if ( empty($refresh_token) ) {
 			return false;
 		}
 		$response = wp_remote_post('https://oauth2.googleapis.com/token', array(
 			'body' => array(
-				'client_id'     => get_option('be_google_client_id'),
-				'client_secret' => get_option('be_google_secret_id'),
+				'client_id'     => get_option('wpmajesty_google_client_id'),
+				'client_secret' => get_option('wpmajesty_google_secret_id'),
 				'refresh_token' => $refresh_token,
 				'grant_type'    => 'refresh_token',
 			)
@@ -99,7 +99,7 @@ class GoogleTokenService {
 		if ( empty($body['access_token']) ) {
 			return false;
 		}
-		update_option('be_google_access_token', array(
+		update_option('wpmajesty_google_access_token', array(
 			'token'   => $body['access_token'],
 			'expires' => time() + $body['expires_in'] - 60
 		) );
@@ -115,14 +115,14 @@ class GoogleOAuthHandler {
 
     public function maybe_handle() {
         if ( isset( $_GET['code'] ) && $_GET['state'] === 'google' ) {
-			$client_id = get_option( 'be_google_client_id' );
-			$client_secret = get_option( 'be_google_secret_id' );
+			$client_id = get_option( 'wpmajesty_google_client_id' );
+			$client_secret = get_option( 'wpmajesty_google_secret_id' );
 			$code  = sanitize_text_field($_GET['code']);
 			$response = wp_remote_post('https://oauth2.googleapis.com/token', array(
 				'body' => array(
 					'code'          => $code,
-					'client_id'     => get_option( 'be_google_client_id' ),
-					'client_secret' => get_option( 'be_google_secret_id' ),
+					'client_id'     => get_option( 'wpmajesty_google_client_id' ),
+					'client_secret' => get_option( 'wpmajesty_google_secret_id' ),
 					'redirect_uri'  => site_url(),
 					'grant_type'    => 'authorization_code'
 				),
@@ -139,13 +139,13 @@ class GoogleOAuthHandler {
 			]);
 			$user_data = json_decode(wp_remote_retrieve_body($user), true);
 			if (!empty($body['refresh_token'])) {
-				update_option( 'be_google_refresh_token', sanitize_text_field( $body['refresh_token'] ) );
+				update_option( 'wpmajesty_google_refresh_token', sanitize_text_field( $body['refresh_token'] ) );
 			}
 			if (!empty($user_data['email'])) {
-				update_option( 'be_google_user_email', sanitize_text_field( $user_data['email'] ) );
+				update_option( 'wpmajesty_google_user_email', sanitize_text_field( $user_data['email'] ) );
 			}
 			$redirect_back = add_query_arg(array(
-				'page'    => 'be-booking-calender',
+				'page'    => 'wpmajesty-booking-calender',
 				'tab'     => 'app-integrations',
 				'section' => 'google'
 			), admin_url( 'admin.php' ) );
@@ -156,7 +156,7 @@ class GoogleOAuthHandler {
     public static function get_connect_url() {
         return "https://accounts.google.com/o/oauth2/v2/auth?" . http_build_query(array(
             'response_type' => 'code',
-            'client_id'     => get_option( 'be_google_client_id' ),
+            'client_id'     => get_option( 'wpmajesty_google_client_id' ),
             'redirect_uri'  => site_url(),
 			'scope'         => implode(' ', array(
 				'https://www.googleapis.com/auth/calendar',

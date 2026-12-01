@@ -2,57 +2,57 @@
 if( !defined( 'ABSPATH' ) ) {
     die();
 }
-if( !class_exists( 'BE_Booking_Post_Types' ) ) {
- 	class BE_Booking_Post_Types {
+if( !class_exists( 'WPMAJESTY_Booking_Post_Types' ) ) {
+ 	class WPMAJESTY_Booking_Post_Types {
  		public function __construct() {
-            add_action( 'init', array( __CLASS__, 'wpb_register_post_types' ) );
-            add_action( 'add_meta_boxes', array( __CLASS__, 'be_booking_meta_box') );
+            add_action( 'init', array( __CLASS__, 'wpmajesty_register_post_types' ) );
+            add_action( 'add_meta_boxes', array( __CLASS__, 'wpmajesty_booking_meta_box') );
             
             
-            add_filter('manage_wpb-booking-form_posts_columns', array('Booking_Create_Forms', 'wpb_booking_column'), 10, 1);
-            add_filter('manage_wpb-booking-form_posts_custom_column', array('Booking_Create_Forms', 'wpb_booking_column_data'), 10, 2);
+            add_filter('manage_wpmajesty_form_posts_columns', array('WPMAJESTY_Booking_Create_Forms', 'wpmajesty_booking_column'), 10, 1);
+            add_filter('manage_wpmajesty_form_posts_custom_column', array('WPMAJESTY_Booking_Create_Forms', 'wpmajesty_booking_column_data'), 10, 2);
             
-            add_filter( 'manage_be_providers_posts_columns', array('BE_Booking_Providers_Backend', 'be_providers_column'), 10, 1);
-            add_filter( 'manage_be_providers_posts_custom_column', array('BE_Booking_Providers_Backend', 'be_providers_column_data'), 10, 2);
+            add_filter( 'manage_wpmajesty_providers_posts_columns', array('WPMAJESTY_Booking_Providers_Backend', 'wpmajesty_providers_column'), 10, 1);
+            add_filter( 'manage_wpmajesty_providers_posts_custom_column', array('WPMAJESTY_Booking_Providers_Backend', 'wpmajesty_providers_column_data'), 10, 2);
             
-            add_filter( 'manage_be_services_posts_columns', array('BE_Booking_Services_Backend', 'be_services_column'), 10, 1);
-            add_filter( 'manage_be_services_posts_custom_column', array('BE_Booking_Services_Backend', 'be_services_column_data'), 10, 2);
+            add_filter( 'manage_wpmajesty_services_posts_columns', array('WPMAJESTY_Booking_Services_Backend', 'wpmajesty_services_column'), 10, 1);
+            add_filter( 'manage_wpmajesty_services_posts_custom_column', array('WPMAJESTY_Booking_Services_Backend', 'wpmajesty_services_column_data'), 10, 2);
             
-            add_action( 'save_post_wpb-booking-form', array('Booking_Create_Forms', 'wpb_fields_save_data'));
-            add_action( 'save_post_be_providers', array( 'BE_Booking_Providers_Backend', 'be_providers_save_rules' ) );
-            add_action( 'save_post_be_services', array( 'BE_Booking_Services_Backend', 'be_services_save_rules' ) );
+            add_action( 'save_post_wpmajesty_form', array('WPMAJESTY_Booking_Create_Forms', 'wpmajesty_fields_save_data'));
+            add_action( 'save_post_wpmajesty_providers', array( 'WPMAJESTY_Booking_Providers_Backend', 'wpmajesty_providers_save_rules' ) );
+            add_action( 'save_post_wpmajesty_services', array( 'WPMAJESTY_Booking_Services_Backend', 'wpmajesty_services_save_rules' ) );
 			
-			add_action( 'trashed_post', array( 'BE_Booking_Services_Backend', 'be_service_trashed' ), 10, 1 );
-			add_filter( 'post_row_actions', array( 'BE_Booking_Services_Backend', 'be_service_quick_action_link' ), 10, 2 );
+			add_action( 'trashed_post', array( 'WPMAJESTY_Booking_Services_Backend', 'wpmajesty_service_trashed' ), 10, 1 );
+			add_filter( 'post_row_actions', array( 'WPMAJESTY_Booking_Services_Backend', 'wpmajesty_service_quick_action_link' ), 10, 2 );
 			
-			add_action( 'trashed_post', array( 'BE_Booking_Providers_Backend', 'be_providers_trashed' ), 10, 1 );
-			add_filter( 'post_row_actions', array( 'BE_Booking_Providers_Backend', 'be_providers_quick_action_link' ), 10, 2 );
+			add_action( 'trashed_post', array( 'WPMAJESTY_Booking_Providers_Backend', 'wpmajesty_providers_trashed' ), 10, 1 );
+			add_filter( 'post_row_actions', array( 'WPMAJESTY_Booking_Providers_Backend', 'wpmajesty_providers_quick_action_link' ), 10, 2 );
         }
- 		public static function wpb_register_post_types() {
+ 		public static function wpmajesty_register_post_types() {
             $labels = array(
-                'name'               => esc_html_x( 'Services', 'Custom post type name', 'book-easy'),
-                'singular_name'      => esc_html_x( 'Services', 'Custom post type name', 'book-easy'),
-				'add_new_item'       => esc_html__( 'Add New Service', 'book-easy'),
-				'new_item'           => esc_html__( 'New Service', 'book-easy'),
-                'view_item'          => esc_html__( 'View Service', 'book-easy'),
-				'view_items'         => esc_html__( 'View Services', 'book-easy'),
-                'all_items'          => esc_html__( 'Services', 'book-easy'),
-                'search_item'        => esc_html__( 'Search Service', 'book-easy'),
-                'edit_item'          => esc_html__( 'Edit Service', 'book-easy'),
-                'update_item'        => esc_html__( 'Update Service', 'book-easy'),
-                'not_found'          => esc_html__( 'Service Not Found', 'book-easy'),
-                'not_found_in_trash' => esc_html__( 'Service not Found in Trash', 'book-easy' )
+                'name'               => esc_html_x( 'Services', 'Custom post type name', 'booking-and-appointment'),
+                'singular_name'      => esc_html_x( 'Services', 'Custom post type name', 'booking-and-appointment'),
+				'add_new_item'       => esc_html__( 'Add New Service', 'booking-and-appointment'),
+				'new_item'           => esc_html__( 'New Service', 'booking-and-appointment'),
+                'view_item'          => esc_html__( 'View Service', 'booking-and-appointment'),
+				'view_items'         => esc_html__( 'View Services', 'booking-and-appointment'),
+                'all_items'          => esc_html__( 'Services', 'booking-and-appointment'),
+                'search_item'        => esc_html__( 'Search Service', 'booking-and-appointment'),
+                'edit_item'          => esc_html__( 'Edit Service', 'booking-and-appointment'),
+                'update_item'        => esc_html__( 'Update Service', 'booking-and-appointment'),
+                'not_found'          => esc_html__( 'Service Not Found', 'booking-and-appointment'),
+                'not_found_in_trash' => esc_html__( 'Service not Found in Trash', 'booking-and-appointment' )
             );
             $args = array(
                 'labels'             => $labels,
-                'description'        => esc_html__( 'Description.', 'book-easy' ),
+                'description'        => esc_html__( 'Description.', 'booking-and-appointment' ),
                 'public'             => true,
 				'show_in_rest'       => true,
                 'publicly_queryable' => true,
 				'has_archive' => true,
 				'rewrite' => ['slug' => 'services'],
                 'show_ui'            => true,
-                'show_in_menu'       => 'be-booking-calender',
+                'show_in_menu'       => 'wpmajesty-booking-calender',
                 'query_var'          => true,
                 'map_meta_cap'       => true,
                 'has_archive'        => true,
@@ -60,29 +60,29 @@ if( !class_exists( 'BE_Booking_Post_Types' ) ) {
                 'menu_position'      => null,
                 'supports'           => array( 'title', 'excerpt', 'thumbnail'),
             );
-            register_post_type( 'be_services', $args);
+            register_post_type( 'wpmajesty_services', $args);
             $labels = array(
-                'name'               => esc_html_x( 'Providers', 'Custom post type name', 'book-easy'),
-                'singular_name'      => esc_html_x( 'Providers', 'Custom post type name', 'book-easy'),
-				'menu_name'          => esc_html_x( 'Providers', 'Custom post type name', 'book-easy'),
-				'add_new_item'       => esc_html__( 'Add New Provider', 'book-easy'),
-				'new_item'           => esc_html__( 'New Provider', 'book-easy'),
-                'view_item'          => esc_html__( 'View Provider', 'book-easy'),
-                'all_items'          => esc_html__( 'Providers', 'book-easy'),
-                'search_item'        => esc_html__( 'Search Provider', 'book-easy'),
-                'edit_item'          => esc_html__( 'Edit Provider', 'book-easy'),
-                'update_item'        => esc_html__( 'Update Provider', 'book-easy'),
-                'not_found'          => esc_html__( 'Provider Not Found', 'book-easy'),
-                'not_found_in_trash' => esc_html__( 'Provider not Found in Trash', 'book-easy' )
+                'name'               => esc_html_x( 'Providers', 'Custom post type name', 'booking-and-appointment'),
+                'singular_name'      => esc_html_x( 'Providers', 'Custom post type name', 'booking-and-appointment'),
+				'menu_name'          => esc_html_x( 'Providers', 'Custom post type name', 'booking-and-appointment'),
+				'add_new_item'       => esc_html__( 'Add New Provider', 'booking-and-appointment'),
+				'new_item'           => esc_html__( 'New Provider', 'booking-and-appointment'),
+                'view_item'          => esc_html__( 'View Provider', 'booking-and-appointment'),
+                'all_items'          => esc_html__( 'Providers', 'booking-and-appointment'),
+                'search_item'        => esc_html__( 'Search Provider', 'booking-and-appointment'),
+                'edit_item'          => esc_html__( 'Edit Provider', 'booking-and-appointment'),
+                'update_item'        => esc_html__( 'Update Provider', 'booking-and-appointment'),
+                'not_found'          => esc_html__( 'Provider Not Found', 'booking-and-appointment'),
+                'not_found_in_trash' => esc_html__( 'Provider not Found in Trash', 'booking-and-appointment' )
             );
             $args = array(
                 'labels'             => $labels,
-                'description'        => esc_html__( 'Description.', 'book-easy' ),
+                'description'        => esc_html__( 'Description.', 'booking-and-appointment' ),
                 'public'             => true,
                 'publicly_queryable' => false,
-// 				 'capability_type' => ['be_provider', 'be_providers'],//remove if useless for providers role users
+// 				 'capability_type' => ['wpmajesty_provider', 'wpmajesty_providers'],//remove if useless for providers role users
                 'show_ui'            => true,
-                'show_in_menu'       => 'be-booking-calender',
+                'show_in_menu'       => 'wpmajesty-booking-calender',
 				'show_in_rest'		 => true,
                 'query_var'          => true,
                 'map_meta_cap'       => true,
@@ -93,32 +93,32 @@ if( !class_exists( 'BE_Booking_Post_Types' ) ) {
                 'supports'           => array('title'),
             );
 			$user = wp_get_current_user();
-			if ( in_array('booking-provider', $user->roles) ) {
-				$args['capability_type'] = array('be_providers', 'be_providerss');
+			if ( in_array('wpmajesty_provider', $user->roles) ) {
+				$args['capability_type'] = array('wpmajesty_providers', 'wpmajesty_providerss');
 				$args['show_in_menu']    = true;
 			}
-            register_post_type( 'be_providers', $args);
+            register_post_type( 'wpmajesty_providers', $args);
             $labels = array(
-                'name'               => esc_html_x('Booking Form', 'Custom post type name', 'book-easy'),
-                'singular_name'      => esc_html_x('Booking Form', 'Custom post type name', 'book-easy'),
-                'add_new'            => esc_html__('Add Booking Form', 'book-easy'),
-				'add_new_item'       => esc_html__('Add New Booking Form', 'book-easy'),
-				'new_item'           => esc_html__('New Booking Form', 'book-easy'),
-                'view_item'          => esc_html__('View Booking Form', 'book-easy'),
-                'all_items'          => esc_html__('Booking Forms', 'book-easy'),
-                'search_item'        => esc_html__('Search Booking Form', 'book-easy'),
-                'edit_item'          => esc_html__('Edit Booking Form', 'book-easy'),
-                'update_item'        => esc_html__('Update Booking Form', 'book-easy'),
-                'not_found'          => esc_html__('Booking Form Not Found', 'book-easy'),
-                'not_found_in_trash' => esc_html__('Booking Form not Found in Trash', 'book-easy')
+                'name'               => esc_html_x('Booking Form', 'Custom post type name', 'booking-and-appointment'),
+                'singular_name'      => esc_html_x('Booking Form', 'Custom post type name', 'booking-and-appointment'),
+                'add_new'            => esc_html__('Add Booking Form', 'booking-and-appointment'),
+				'add_new_item'       => esc_html__('Add New Booking Form', 'booking-and-appointment'),
+				'new_item'           => esc_html__('New Booking Form', 'booking-and-appointment'),
+                'view_item'          => esc_html__('View Booking Form', 'booking-and-appointment'),
+                'all_items'          => esc_html__('Booking Forms', 'booking-and-appointment'),
+                'search_item'        => esc_html__('Search Booking Form', 'booking-and-appointment'),
+                'edit_item'          => esc_html__('Edit Booking Form', 'booking-and-appointment'),
+                'update_item'        => esc_html__('Update Booking Form', 'booking-and-appointment'),
+                'not_found'          => esc_html__('Booking Form Not Found', 'booking-and-appointment'),
+                'not_found_in_trash' => esc_html__('Booking Form not Found in Trash', 'booking-and-appointment')
             );
             $args = array(
                 'labels'             => $labels,
-                'description'        => esc_html__('Description.', 'book-easy'),
+                'description'        => esc_html__('Description.', 'booking-and-appointment'),
                 'public'             => true,
                 'publicly_queryable' => false,
                 'show_ui'            => true,
-                'show_in_menu'       => 'be-booking-calender',
+                'show_in_menu'       => 'wpmajesty-booking-calender',
 				'show_in_rest'       => true,
                 'query_var'          => true,
                 'capability_type'    => 'post',
@@ -128,15 +128,15 @@ if( !class_exists( 'BE_Booking_Post_Types' ) ) {
                 'menu_position'      => null,
                 'supports'           => array('title'),
             );
-            register_post_type('wpb-booking-form', $args);
+            register_post_type('wpmajesty_form', $args);
         }
-        public static function be_booking_meta_box() {
-            add_meta_box( 'wpb_form_fields_key', esc_html__('General Fields', 'book-easy'), array('Booking_Create_Forms', 'wpb_general_fields'), 'wpb-booking-form', 'normal');
-			add_meta_box( 'wpb_dragged_fields_key', esc_html__('Drag here', 'book-easy'), array('Booking_Create_Forms', 'wpb_show_box_data'), 'wpb-booking-form', 'normal');
-			add_meta_box( 'wpb_shotrtcode', esc_html__('Shortcode', 'book-easy'), array('Booking_Create_Forms', 'wpb_shotrcode'), 'wpb-booking-form', 'side');
-			add_meta_box( 'be-providers-key', esc_html__('Providers', 'book-easy'), array('BE_Booking_Providers_Backend', 'be_booking_providers_fields'), 'be_providers', 'normal', 'high' );
-			add_meta_box( 'be-services-key', esc_html__('Services', 'book-easy'), array('BE_Booking_Services_Backend', 'be_booking_service_fields'), 'be_services', 'normal', 'high' );
+        public static function wpmajesty_booking_meta_box() {
+            add_meta_box( 'wpmajesty_form_fields_key', esc_html__('General Fields', 'booking-and-appointment'), array('WPMAJESTY_Booking_Create_Forms', 'wpmajesty_general_fields'), 'wpmajesty_form', 'normal');
+			add_meta_box( 'wpmajesty_dragged_fields_key', esc_html__('Drag here', 'booking-and-appointment'), array('WPMAJESTY_Booking_Create_Forms', 'wpmajesty_show_box_data'), 'wpmajesty_form', 'normal');
+			add_meta_box( 'wpmajesty_shotrtcode', esc_html__('Shortcode', 'booking-and-appointment'), array('WPMAJESTY_Booking_Create_Forms', 'wpmajesty_shotrcode'), 'wpmajesty_form', 'side');
+			add_meta_box( 'be-providers-key', esc_html__('Providers', 'booking-and-appointment'), array('WPMAJESTY_Booking_Providers_Backend', 'wpmajesty_booking_providers_fields'), 'wpmajesty_providers', 'normal', 'high' );
+			add_meta_box( 'be-services-key', esc_html__('Services', 'booking-and-appointment'), array('WPMAJESTY_Booking_Services_Backend', 'wpmajesty_booking_service_fields'), 'wpmajesty_services', 'normal', 'high' );
         }
  	}
- 	new BE_Booking_Post_Types();
+ 	new WPMAJESTY_Booking_Post_Types();
 }
