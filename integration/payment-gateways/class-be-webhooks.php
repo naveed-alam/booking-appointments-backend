@@ -18,7 +18,7 @@ class BE_Webhooks {
 	public function be_stripe_webhook( WP_REST_Request $request ) {
 		$payload           = $request->get_body();
 		$signature_header  = $_SERVER['HTTP_STRIPE_SIGNATURE'] ?? '';
-		$endpoint_secret   = 'whsec_4iOvG8KdWy7LOB2cHX7AU9zWuC0438Jr';
+		$endpoint_secret   = '----';
 		if ( empty( $signature_header ) ) {
 			return new WP_REST_Response(array( 'error' => 'Missing Stripe signature.' ), 400);
 		}
